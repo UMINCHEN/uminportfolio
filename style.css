@@ -209,7 +209,7 @@ body::before {
 .dash__col { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
 .dash__row { display: grid; gap: 8px; }
 .dash__row--stats { flex: none; grid-template-columns: 1fr 1fr; }
-.dash__row--minor { flex: 0.8 1 0; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
+.dash__row--minor { flex: 1.15 1 0; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
 .dash .ph { flex: 1; min-height: 0; border: 0; padding: 12px; gap: 8px; }
 
 /* ---- intro window ---- */
@@ -246,9 +246,9 @@ body::before {
 .tile--sm .ph::before { width: 32px; height: 32px; }
 .tile--sm .ph__desc { display: none; }
 
-.stat { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 22px; border: 2px solid var(--line); box-shadow: var(--shadow); font-family: var(--font-pixel-cjk); font-size: 1.1rem; line-height: 1.4; }
+.stat { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 10px 16px; border: 2px solid var(--line); box-shadow: var(--shadow); font-family: var(--font-pixel-cjk); font-size: 1.1rem; line-height: 1.4; }
 .stat::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--corner-studs); }
-.stat__num { font-size: 2.3rem; color: var(--accent); }
+.stat__num { font-size: 1.8rem; color: var(--accent); }
 
 /* English runs longer: smaller captions on the three small tiles so they do not crowd out the images */
 @media (min-width: 521px) {
@@ -261,8 +261,8 @@ body::before {
 
 /* short desktop screens: tighten the text blocks so project images keep some height */
 @media (min-width: 961px) and (max-height: 760px) {
-  .stat { padding: 12px 16px; gap: 6px; }
-  .stat__num { font-size: 1.7rem; }
+  .stat { padding: 6px 16px; }
+  .stat__num { font-size: 1.5rem; }
   .tile__cap { padding-top: 6px; padding-bottom: 6px; }
 }
 
@@ -366,7 +366,7 @@ body::before {
   .btn--sq { width: 40px; height: 40px; }
   .win__foot { flex-direction: column; align-items: stretch; }
   .win__foot .btn { justify-content: center; }
-  .stat { padding: 18px 14px; font-size: 1rem; letter-spacing: 0; }
+  .stat { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 14px; font-size: 1rem; letter-spacing: 0; }
   .stat__num { font-size: 1.8rem; }
   .dash__row--minor { grid-template-columns: 1fr; }
   .tile.tile--sm .ph { aspect-ratio: 16 / 9; }
@@ -427,10 +427,10 @@ body::before {
 [data-theme="win95"] .confirm-box__title { background: #000080; color: #FFFFFF; margin: 0 -17px 18px; padding: 4px 10px; }
 
 /* 開發者模式 snackbar */
-.snackbar { position: fixed; left: 0; right: 0; bottom: 32px; z-index: 1000; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
-.snackbar__box { display: flex; align-items: center; gap: 24px; padding: 12px 12px 12px 20px; color: var(--ink); background: var(--surface); border: 2px solid; border-color: var(--raised-bd); box-shadow: var(--raised), 6px 6px 0 rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.35); opacity: 0; visibility: hidden; transition: opacity 0.6s var(--ease), visibility 0s 0.6s; }
+.snackbar { position: fixed; left: 0; right: 0; bottom: 24px; z-index: 1000; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
+.snackbar__box { display: flex; align-items: center; gap: 20px; padding: 8px 8px 8px 14px; color: var(--ink); background: var(--surface); border: 1px solid; border-color: var(--raised-bd); box-shadow: var(--raised); opacity: 0; visibility: hidden; transition: opacity 0.6s var(--ease), visibility 0s 0.6s; }
 .snackbar__box.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.2s var(--ease); }
-.snackbar__msg { font-family: var(--font-pixel-cjk); font-size: 1rem; white-space: nowrap; }
+.snackbar__msg { font-family: var(--font-pixel-cjk); font-size: 0.9rem; white-space: nowrap; }
 [data-theme="win95"] .snackbar__close { width: 24px; height: 22px; padding: 0; display: grid; place-items: center; flex: none; }
 .snackbar__close svg { width: 8px; height: 7px; }
 
