@@ -287,7 +287,7 @@ body::before {
   .tile--sm:hover .tile__cap, .tile--sm:focus-visible .tile__cap { opacity: 1; }
 }
 
-.id-line { display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.7; padding: 2px 3px; background: var(--accent); font-family: var(--font-pixel-cjk); font-weight: 700; letter-spacing: 0.03em; color: var(--bg); font-size: 1.15rem; }
+.id-line { display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.7; padding: 2px 3px; background: var(--accent); font-family: var(--font-cjk); font-weight: 700; letter-spacing: 0.03em; color: var(--bg); font-size: 1.15rem; }
 [data-theme="win95"] .id-line { color: #FFFFFF; }   /* accent is navy here */
 /* reflective sweep across the block every 5s: hard-edged stripes, same language as the logo shine */
 .id-line {
