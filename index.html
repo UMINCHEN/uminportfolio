@@ -595,6 +595,7 @@
       }
       function closeModal(m) {
         m.classList.remove('is-open');
+        if (!m.classList.contains('modal--confirm')) scramble();   // 關閉滿版彈窗回首頁時重跑
         window.setTimeout(function () { m.hidden = true; syncScrollLock(); }, 180);
         syncScrollLock();
         if (lastFocus && lastFocus.focus) lastFocus.focus();
