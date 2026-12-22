@@ -270,7 +270,7 @@ body::before {
   body { display: flex; flex-direction: column; height: max(100dvh, 600px); }
 }
 
-.id-line { font-weight: 700; letter-spacing: 0.03em; color: var(--accent); font-size: 1.15rem; }
+.id-line { font-family: var(--font-pixel-cjk); font-weight: 400; letter-spacing: 0.03em; color: var(--accent); font-size: 1.15rem; }
 
 /* ============================================================ MODALS (滿版彈窗) ============================================================ */
 .modal { position: fixed; inset: 0; z-index: 100; }
