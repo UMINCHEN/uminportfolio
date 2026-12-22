@@ -172,8 +172,8 @@ body::before {
 /* ============================================================ TOP BAR ============================================================ */
 .nav { position: relative; z-index: 50; flex: none; }
 .nav__inner { max-width: var(--dash-w); margin: 0 auto; padding: 18px var(--dash-pad) 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.nav__brand { display: flex; align-items: baseline; gap: 16px; font-family: var(--font-pixel-cjk); font-weight: 400; line-height: 1.2; }
-.nav__logo { font-size: 1.9rem; letter-spacing: 0.04em; color: var(--ink); text-shadow: 2px 2px 0 var(--accent-deep); }
+.nav__brand { display: flex; align-items: center; gap: 12px; font-family: var(--font-pixel-cjk); font-weight: 400; line-height: 1.2; }
+.nav__logo { width: 46px; height: 46px; image-rendering: pixelated; }
 .nav__role { font-size: 1.1rem; color: var(--ink-mid); }
 .nav__tools { display: flex; gap: 12px; }
 .btn--sq { width: 46px; height: 46px; padding: 0; justify-content: center; }
@@ -320,8 +320,8 @@ body::before {
 
 @media (max-width: 520px) {
   :root { --dash-pad: 18px; }
-  .nav__brand { flex-direction: column; gap: 0; }
-  .nav__logo { font-size: 1.3rem; }
+  .nav__brand { gap: 6px; }
+  .nav__logo { width: 40px; height: 40px; }
   .nav__role { font-size: 0.72rem; white-space: nowrap; }
   .nav__tools { gap: 8px; }
   .btn--sq { width: 40px; height: 40px; }
@@ -338,6 +338,7 @@ body::before {
 
 @media (max-width: 380px) {
   .nav__inner { gap: 10px; }
+  .nav__logo { width: 36px; height: 36px; }
   .nav__role { font-size: 0.66rem; }
   .nav__tools { gap: 6px; }
   .btn--sq { width: 36px; height: 36px; }
