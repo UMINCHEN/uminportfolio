@@ -427,7 +427,7 @@ body::before {
 [data-theme="win95"] .confirm-box__title { background: #000080; color: #FFFFFF; margin: 0 -17px 18px; padding: 4px 10px; }
 
 /* 開發者模式 snackbar */
-.snackbar { position: fixed; left: 0; right: 0; bottom: 24px; z-index: 1000; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
+.snackbar { position: fixed; left: 0; right: 0; top: 16px; z-index: 1000; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
 .snackbar__box { display: flex; align-items: center; gap: 20px; padding: 8px 8px 8px 14px; color: var(--ink); background: var(--surface); border: 1px solid; border-color: var(--raised-bd); box-shadow: var(--raised); opacity: 0; visibility: hidden; transition: opacity 0.6s var(--ease), visibility 0s 0.6s; }
 .snackbar__box.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.2s var(--ease); }
 .snackbar__msg { font-family: var(--font-pixel-cjk); font-size: 0.9rem; white-space: nowrap; }

@@ -66,7 +66,7 @@
 - **頂列 `.nav`**：左像素頭像 LOGO（`images/logo.png`，`favicon.ico` 同圖）+ 像素字 `UMIN`，右四顆方形按鈕 `.btn--sq`，順序固定：語言（中文版顯示像素 `i-en`，英文版顯示 `i-zh`）/ LinkedIn / Email（開彈窗）/ 履歷（像素折角文件 `i-doc`）。桌機不固定；`≤960px` sticky，往下捲隱藏、往上捲出現。
 - **介紹視窗 `.win`**：標題列（`umin since 1996.exe` + 裝飾用 － □ ×）、照片區、底部問候 + id-line + `關於我`（一般框線鈕）。只有 `關於我` 可點，開 `m-bio`。
 - **磚 `.tile`**：可點擊的專案磚，圖上標題下（主標 `.tile__title` + 灰字副標 `.tile__sub`），角釘 + 硬陰影，hover / 按下的位移與 `.btn` 相同。`--sm` 為下排小磚（字級、箭頭與大磚相同，`--cap-size`）；左下數據 `.stat` 為純展示，不可點、無箭頭、無 hover。
-- **品牌鈕 `.nav__brand`**：hover / 點擊掃過硬邊反光；連點五次以 0.6 秒淡入淡出切換 win95 淺色版（開發者模式：win95 snackbar，底部置中、4 秒消失、可按 X）。
+- **品牌鈕 `.nav__brand`**：hover / 點擊掃過硬邊反光；連點五次以 0.6 秒淡入淡出切換 win95 淺色版（開發者模式：win95 snackbar，頂部置中、4 秒消失、可按 X）。
 - **未開放項目**：用 `disabled`，扁平無陰影、灰字、`not-allowed` 游標（win95 為經典浮雕灰字）。
 - **全螢幕彈窗 `.modal`**：滿版、不跳頁；Esc / 點背景 / 關閉鈕關閉；**內容區塊水平置中、文字靠左**（`.modal__scroll > *` max-width 760 + `margin:auto`）；`modal__kicker` = 完整專案名（**不含年份**）用 Zpix；標題用 Zpix；`.case__h` 左橘邊。**開啟時鎖背景捲動**（`body.no-scroll { overflow:hidden; overscroll-behavior:contain }`），滾輪只會捲彈窗內容（`.modal__scroll { overscroll-behavior:contain }`），滾到底也不會帶動首頁。
 
