@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=31" />
+  <link rel="stylesheet" href="style.css?v=32" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -70,8 +70,8 @@
     <div class="nav__inner">
       <h1 class="nav__h"><button type="button" class="nav__brand" id="brand"><img class="nav__logo" src="images/logo.png" alt="" width="46" height="46" /> <span class="nav__name">UMIN</span></button></h1>
       <div class="nav__tools">
-        <!-- TODO: 切換英文 功能尚未實作 -->
-        <button type="button" class="btn btn--sq" disabled aria-label="切換英文（尚未開放）" title="切換英文（尚未開放）"><svg class="ico ico--lang ico--to-en" aria-hidden="true"><use href="#i-en"/></svg><svg class="ico ico--lang ico--to-zh" aria-hidden="true"><use href="#i-zh"/></svg></button>
+        <!-- 中 / 英切換：英文字典在 i18n-en.js -->
+        <button type="button" class="btn btn--sq" id="langToggle" aria-label="Switch to English" title="Switch to English"><svg class="ico ico--lang ico--to-en" aria-hidden="true"><use href="#i-en"/></svg><svg class="ico ico--lang ico--to-zh" aria-hidden="true"><use href="#i-zh"/></svg></button>
         <a class="btn btn--sq" href="https://www.linkedin.com/in/uminchen/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ico ico--in" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
         <button type="button" class="btn btn--sq" data-modal="m-mail" aria-label="Email" title="Email"><svg class="ico ico--mail" aria-hidden="true"><use href="#i-mail"/></svg></button>
         <a class="btn btn--sq" href="https://drive.google.com/file/d/1GXfioWyQ6EBkZTVLCT1Z5Gu1c9mbMaPH/view?usp=drive_link" target="_blank" rel="noopener" aria-label="下載履歷 CV" title="下載履歷"><svg class="ico ico--doc" aria-hidden="true"><use href="#i-doc"/></svg></a>
@@ -501,6 +501,7 @@
     </div>
   </div>
 
+  <script src="i18n-en.js?v=1"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -512,6 +513,57 @@
       var desc = document.querySelector('meta[name="description"]');
       desc.content = desc.content.replace(/約 \d+ 年/, '約 ' + years + ' 年');
 
+      // 語言：中文直接寫在 HTML，英文以「中文原文」為索引放在 i18n-en.js
+      var EN = window.UMIN_EN || {};
+      var lang = 'zh';
+      var zhText = new WeakMap(), zhAttr = new WeakMap();
+      var zhTitle = document.title, zhDesc = desc.content;
+      function originalText(node) { return zhText.has(node) ? zhText.get(node) : node.nodeValue; }
+      function toLang(zh) {
+        var key = zh.trim();
+        return lang === 'en' ? zh.replace(key, function () { return EN[key]; }) : zh;
+      }
+      function translate(scope) {
+        var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT), node;
+        while ((node = walker.nextNode())) {
+          if (node.parentNode.closest('script, style')) continue;
+          var zh = originalText(node);
+          if (!Object.prototype.hasOwnProperty.call(EN, zh.trim())) continue;
+          zhText.set(node, zh);
+          node.nodeValue = toLang(zh);
+        }
+        [scope].concat(Array.prototype.slice.call(scope.querySelectorAll('[title], [aria-label], [alt]'))).forEach(function (el) {
+          ['title', 'aria-label', 'alt'].forEach(function (name) {
+            var saved = zhAttr.get(el) || {};
+            var zh = name in saved ? saved[name] : el.getAttribute(name);
+            if (zh === null || !Object.prototype.hasOwnProperty.call(EN, zh.trim())) return;
+            saved[name] = zh;
+            zhAttr.set(el, saved);
+            el.setAttribute(name, toLang(zh));
+          });
+        });
+      }
+      var langBtn = document.getElementById('langToggle');
+      function setLang(next) {
+        lang = next;
+        var en = lang === 'en';
+        document.documentElement.lang = en ? 'en' : 'zh-Hant';
+        translate(document.body);
+        document.title = en ? window.UMIN_EN_META.title : zhTitle;
+        desc.content = en ? window.UMIN_EN_META.description.replace('{years}', years) : zhDesc;
+        var label = en ? '切換中文' : 'Switch to English';
+        langBtn.setAttribute('aria-label', label);
+        langBtn.title = label;
+      }
+      langBtn.addEventListener('click', function () {
+        setLang(lang === 'en' ? 'zh' : 'en');
+        try { localStorage.setItem('umin-lang', lang); } catch (e) {}
+      });
+      // 網址加 ?lang=en 可直接分享英文版；否則沿用上次的選擇
+      var wanted = (/[?&]lang=(en|zh)\b/.exec(location.search) || [])[1];
+      try { wanted = wanted || localStorage.getItem('umin-lang'); } catch (e) {}
+      if (wanted === 'en' && window.UMIN_EN) setLang('en');
+
       // 數字亂碼跳：進站、以及每次回到這個頁面（切回分頁 / 上一頁返回）都跑一次
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       var glyphs = '0123456789#%&?@$';
@@ -521,11 +573,11 @@
       function scramble() {
         if (reduceMotion.matches) return;
         numbers.forEach(function (n) {
-          var tick = 0, total = 22;
+          var tick = 0, total = 11, hold = 6;   // 約 0.7 秒
           window.clearInterval(n.timer);
           n.timer = window.setInterval(function () {
             tick += 1;
-            var locked = Math.floor(Math.max(0, tick - 12) / (total - 12) * n.target.length);
+            var locked = Math.floor(Math.max(0, tick - hold) / (total - hold) * n.target.length);
             n.el.textContent = n.target.split('').map(function (c, i) {
               return i < locked ? c : glyphs.charAt(Math.floor(Math.random() * glyphs.length));
             }).join('');
@@ -572,7 +624,8 @@
         var addr = document.getElementById('mailAddr');
         function done() {
           copyBtn.textContent = '已複製';
-          window.setTimeout(function () { copyBtn.textContent = '複製信箱'; }, 1600);
+          translate(copyBtn);
+          window.setTimeout(function () { copyBtn.textContent = '複製信箱'; translate(copyBtn); }, 1600);
         }
         function select() {
           var range = document.createRange();
@@ -600,8 +653,9 @@
             var img = new Image();
             img.onload = function () {
               var desc = ph.querySelector('.ph__desc');
-              img.alt = desc ? desc.textContent : (ph.getAttribute('aria-label') || '');
+              img.alt = desc ? originalText(desc.firstChild) : (ph.getAttribute('aria-label') || '');
               ph.appendChild(img);
+              translate(ph);
               ph.classList.add('has-img');
             };
             img.onerror = function () { next(i + 1); };
