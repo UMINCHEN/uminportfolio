@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=24" />
+  <link rel="stylesheet" href="style.css?v=25" />
 </head>
 <body>
 
@@ -461,6 +461,31 @@
       desc.content = desc.content.replace(/約 \d+ 年/, '約 ' + years + ' 年');
 
       var nav = document.getElementById('nav');
+      // 圖片自動顯示：images/ 裡有和佔位符同名的檔案就換上，副檔名不限、- 和 _ 通用
+      var EXTS = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'PNG', 'JPG', 'JPEG'];
+      function fillImages(root) {
+        Array.prototype.forEach.call(root.querySelectorAll('.ph[data-name]:not([data-tried])'), function (ph) {
+          ph.setAttribute('data-tried', '');
+          var base = ph.getAttribute('data-name').replace(/\.\w+$/, '');
+          var names = [base, base.replace(/-/g, '_')];
+          var urls = [];
+          EXTS.forEach(function (ext) { names.forEach(function (n) { urls.push('images/' + n + '.' + ext); }); });
+          (function next(i) {
+            if (i >= urls.length) return;
+            var img = new Image();
+            img.onload = function () {
+              var desc = ph.querySelector('.ph__desc');
+              img.alt = desc ? desc.textContent : (ph.getAttribute('aria-label') || '');
+              ph.appendChild(img);
+              ph.classList.add('has-img');
+            };
+            img.onerror = function () { next(i + 1); };
+            img.src = urls[i];
+          })(0);
+        });
+      }
+      fillImages(document.querySelector('.dash'));
+
       var lastScrollY = window.scrollY;
       var navHideAt = 64;
       window.addEventListener('scroll', function () {
@@ -483,6 +508,7 @@
         if (!m) return;
         lastFocus = document.activeElement;
         m.hidden = false;
+        fillImages(m);
         requestAnimationFrame(function () { m.classList.add('is-open'); });
         syncScrollLock();
         var closeBtn = m.querySelector('.modal__close');

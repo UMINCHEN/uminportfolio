@@ -167,6 +167,10 @@ body::before {
 }
 .ph__name { font-family: var(--font-pixel); font-size: 0.58rem; line-height: 1.5; color: var(--ink-dim); letter-spacing: 0.01em; word-break: break-all; }
 .ph__desc { font-size: 0.84rem; color: var(--ink-mid); }
+.ph.has-img::before, .ph.has-img > :not(img) { display: none; }
+.ph.has-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph--wide.has-img > img { object-fit: contain; }   /* case-study screenshots are never cropped */
+@media (min-width: 961px) and (max-height: 760px) { .win__photo .ph.has-img > img { object-position: center 25%; } }   /* short screens: keep the face in frame */
 .ph--wide     { aspect-ratio: 16 / 9; margin-top: 26px; margin-bottom: 26px; }
 
 /* ============================================================ TOP BAR ============================================================ */
