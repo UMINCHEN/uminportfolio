@@ -40,6 +40,7 @@
     linear-gradient(var(--stud),var(--stud)) right 5px top 5px/6px 6px no-repeat,
     linear-gradient(var(--stud),var(--stud)) left 5px bottom 5px/6px 6px no-repeat,
     linear-gradient(var(--stud),var(--stud)) right 5px bottom 5px/6px 6px no-repeat;
+  --cap-size:  clamp(1rem, 1.5vw, 1.35rem);   /* project titles, all tiles */
   --dash-w:    1440px;
   --dash-pad:  28px;
   --nav-h:     64px;     /* modal bar */
@@ -161,13 +162,28 @@ body::before {
 /* ============================================================ TOP BAR ============================================================ */
 .nav { position: relative; z-index: 50; flex: none; }
 .nav__inner { max-width: var(--dash-w); margin: 0 auto; padding: 18px var(--dash-pad) 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.nav__brand { display: flex; align-items: center; gap: 12px; font-family: var(--font-pixel-cjk); font-weight: 400; line-height: 1.2; }
+.nav__h { font-weight: 400; }
+.nav__brand {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: 12px; margin-left: -6px; padding: 2px 8px 2px 6px;
+  font-family: var(--font-pixel-cjk); font-size: 1rem; line-height: 1.2; color: inherit;
+  background: none; border: 0; border-radius: var(--radius); cursor: pointer;
+  -webkit-user-select: none; user-select: none; touch-action: manipulation;
+}
+/* reflective sweep on hover / click: hard-edged stripes, no soft gradient */
+.nav__brand::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 60%; pointer-events: none; opacity: 0;
+  background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.55) 20% 55%, transparent 55% 65%, rgba(255,255,255,0.3) 65% 80%, transparent 80%);
+}
+.nav__brand.is-shine::after { animation: brand-shine 0.45s linear; }
+@keyframes brand-shine { from { opacity: 1; transform: translateX(-100%); } to { opacity: 1; transform: translateX(200%); } }
 .nav__logo { width: 46px; height: 46px; image-rendering: pixelated; }
 .nav__name { font-size: 1.7rem; color: var(--ink); text-shadow: 2px 2px 0 var(--accent-deep); }
 .nav__tools { display: flex; gap: 12px; }
 .btn--sq { width: 46px; height: 46px; padding: 0; justify-content: center; }
 .btn--sq .ico { width: 20px; height: 20px; }
 .btn--sq .ico--mail { width: 28px; height: 20px; }
+.btn--sq .ico--in { width: 24px; height: 24px; }
 
 /* disabled: flat, dim, no shadow */
 .btn:disabled, .btn:disabled:hover, .btn:disabled:active {
@@ -193,7 +209,8 @@ body::before {
 /* ---- intro window ---- */
 .win { flex: 1; min-height: 0; display: flex; flex-direction: column; border: 2px solid var(--line); box-shadow: var(--shadow); }
 .win__bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 14px; border-bottom: 2px solid var(--line); font-family: var(--font-pixel-cjk); line-height: 1.4; }
-.win__ctrl { display: flex; gap: 12px; }
+.win__ctrl { display: flex; align-items: center; gap: 12px; }
+.win__x { display: flex; padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 .win__photo { position: relative; flex: 1; min-height: 0; display: flex; border-bottom: 2px solid var(--line); }
 .win__foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 20px; }
 .win__foot .btn { flex: none; }
@@ -210,12 +227,16 @@ body::before {
 .tile::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: var(--corner-studs); }
 .tile:hover { transform: translate(1px, 1px); filter: brightness(1.12); }
 .tile:active { transform: translate(3px, 3px); }
-.tile__cap { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 20px; border-top: 2px solid var(--line); font-family: var(--font-pixel-cjk); font-size: 1.4rem; line-height: 1.4; }
+.tile__cap { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 20px; border-top: 2px solid var(--line); font-family: var(--font-pixel-cjk); font-size: var(--cap-size); line-height: 1.4; word-break: keep-all; }
 .tile__title { text-shadow: 2px 2px 0 var(--accent-deep); }
 .tile__name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .tile__sub { font-size: 0.95rem; color: var(--ink-dim); }
-.tile--sm .tile__cap { justify-content: center; text-align: center; min-height: 66px; padding: 8px 2px; letter-spacing: 0; font-size: clamp(0.75rem, 1.15vw, 1.05rem); }
-.tile--sm .tile__sub { font-size: 0.82rem; }
+.tile--sm .tile__cap { gap: 6px; min-height: calc(var(--cap-size) * 2.8 + 22px); padding-left: 8px; padding-right: 4px; letter-spacing: 0; }
+/* the three small tiles share their rows, so images and captions stay level even if one title wraps */
+@media (min-width: 521px) {
+  .dash__row--minor { grid-template-rows: minmax(0, 1fr) auto; row-gap: 0; }
+  .tile--sm { display: grid; grid-row: span 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 0; }
+}
 .tile--sm .ph::before { width: 32px; height: 32px; }
 .tile--sm .ph__desc { display: none; }
 
@@ -323,7 +344,7 @@ body::before {
 
 @media (max-width: 520px) {
   :root { --dash-pad: 18px; }
-  .nav__brand { gap: 6px; }
+  .nav__brand { gap: 6px; padding-right: 4px; }
   .nav__logo { width: 40px; height: 40px; }
   .nav__name { font-size: 1.15rem; }
   .nav__tools { gap: 8px; }
@@ -372,6 +393,7 @@ body::before {
 [data-theme="win95"] .win__photo .ph { margin: 0; border: 0; }
 [data-theme="win95"] .ph { background-color: #FFFFFF; }
 [data-theme="win95"] .tile__cap { border-top: 0; }
+[data-theme="win95"] .nav__brand { border-radius: 0; }
 
 [data-theme="win95"] :is(.btn, .btn-icon) { color: #000000; background: #C0C0C0; border-color: var(--raised-bd); box-shadow: var(--raised); }
 [data-theme="win95"] :is(.btn, .btn-icon):hover { transform: none; filter: none; box-shadow: var(--raised); }
@@ -395,5 +417,7 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+  .nav__brand.is-shine::after { animation: none; }
+  .nav__brand:hover { filter: brightness(1.25); }
   .btn:hover, .btn:active, .btn-icon:hover, .btn-icon:active, .tile:hover, .tile:active { transform: none; }
 }

@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=27" />
+  <link rel="stylesheet" href="style.css?v=28" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -22,7 +22,6 @@
   <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
     <symbol id="i-min" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="7" width="12" height="2"/></symbol>
     <symbol id="i-max" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill-rule="evenodd" d="M2 2h12v12H2z M4 4v8h8V4z"/></symbol>
-    <symbol id="i-cycle" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M4 0h8v2h-8z M14 0h2v2h-2z M2 2h2v2h-2z M12 2h4v2h-4z M0 4h2v2h-2z M10 4h6v2h-6z M0 6h2v2h-2z M14 8h2v2h-2z M0 10h6v2h-6z M14 10h2v2h-2z M0 12h4v2h-4z M12 12h2v2h-2z M0 14h2v2h-2z M4 14h8v2h-8z"/></symbol>
     <symbol id="i-close" viewBox="0 0 16 16" shape-rendering="crispEdges">
       <rect x="2" y="2" width="2" height="2"/><rect x="4" y="4" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="8" y="8" width="2" height="2"/><rect x="10" y="10" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/>
       <rect x="12" y="2" width="2" height="2"/><rect x="10" y="4" width="2" height="2"/><rect x="6" y="8" width="2" height="2"/><rect x="4" y="10" width="2" height="2"/><rect x="2" y="12" width="2" height="2"/>
@@ -43,6 +42,8 @@
         <path d="M1 8h1V7h1V6h1v1H3v1H2v1H1z M13 8h-1V7h-1V6h-1v1h1v1h1v1h1z"/>
       </g>
     </symbol>
+    <!-- LinkedIn: HackerNoon Pixel Icon Library, CC BY 4.0 https://github.com/hackernoon/pixel-icon-library -->
+    <symbol id="i-linkedin" viewBox="0 0 24 24" shape-rendering="crispEdges"><path d="m22,2v-1H2v1h-1v20h1v1h20v-1h1V2h-1Zm-9,10v8h-3v-11h3v1h1v-1h4v1h1v10h-3v-8h-3Zm-9-4v-3h3v3h-3Zm3,1v11h-3v-11h3Z"/></symbol>
     <symbol id="i-infinity" viewBox="0 0 22 12" shape-rendering="crispEdges">
       <rect x="1" y="1" width="8" height="2"/><rect x="1" y="9" width="8" height="2"/><rect x="1" y="1" width="2" height="10"/><rect x="7" y="1" width="2" height="10"/>
       <rect x="13" y="1" width="8" height="2"/><rect x="13" y="9" width="8" height="2"/><rect x="13" y="1" width="2" height="10"/><rect x="19" y="1" width="2" height="10"/>
@@ -53,12 +54,11 @@
   <!-- ============================================================ 頂列：名稱 + 五顆快捷按鈕 ============================================================ -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <h1 class="nav__brand"><img class="nav__logo" src="images/logo.png" alt="" width="46" height="46" /> <span class="nav__name">UMIN</span></h1>
+      <h1 class="nav__h"><button type="button" class="nav__brand" id="brand"><img class="nav__logo" src="images/logo.png" alt="" width="46" height="46" /> <span class="nav__name">UMIN</span></button></h1>
       <div class="nav__tools">
         <!-- TODO: 切換英文 功能尚未實作 -->
         <button type="button" class="btn btn--sq" disabled aria-label="切換英文（尚未開放）" title="切換英文（尚未開放）">En</button>
-        <button type="button" class="btn btn--sq" id="themeToggle" aria-pressed="false" aria-label="切換淺色版" title="切換淺色版"><svg class="ico" aria-hidden="true"><use href="#i-cycle"/></svg></button>
-        <a class="btn btn--sq" href="https://www.linkedin.com/in/uminchen/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">in</a>
+        <a class="btn btn--sq" href="https://www.linkedin.com/in/uminchen/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ico ico--in" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
         <button type="button" class="btn btn--sq" data-modal="m-mail" aria-label="Email" title="Email"><svg class="ico ico--mail" aria-hidden="true"><use href="#i-mail"/></svg></button>
         <a class="btn btn--sq" href="https://drive.google.com/file/d/1GXfioWyQ6EBkZTVLCT1Z5Gu1c9mbMaPH/view?usp=drive_link" target="_blank" rel="noopener" aria-label="下載履歷 CV" title="下載履歷">CV</a>
       </div>
@@ -73,7 +73,7 @@
       <div class="win">
         <div class="win__bar">
           <span class="win__name">Umin since 1996.exe</span>
-          <span class="win__ctrl" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-min"/></svg><svg class="ico" aria-hidden="true"><use href="#i-max"/></svg><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></span>
+          <span class="win__ctrl"><svg class="ico" aria-hidden="true"><use href="#i-min"/></svg><svg class="ico" aria-hidden="true"><use href="#i-max"/></svg><button type="button" class="win__x" data-modal="m-photo" aria-label="關閉照片"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></span>
         </div>
         <div class="win__photo">
           <figure class="ph" data-name="hero-portrait.jpg">
@@ -84,7 +84,7 @@
         <div class="win__foot">
           <div>
             <p class="win__hi"><span>哩賀!</span> <span>我是 UMIN!</span></p>
-            <p class="id-line">陳宥銘 UMIN | 產品設計師 | Fintech&amp;AIoT UI/UX</p>
+            <p class="id-line">陳宥銘 | 產品設計師(UI/UX) | Fintech&amp;AIoT</p>
           </div>
           <button type="button" class="btn" data-modal="m-bio">關於我 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
@@ -123,21 +123,21 @@
             <span class="ph__name">work-nft-cover.jpg</span>
             <span class="ph__desc">研究流程 / 決策架構圖</span>
           </span>
-          <span class="tile__cap"><span class="tile__name"><span class="tile__title">NFT交易平台</span><span class="tile__sub">UX研究</span></span></span>
+          <span class="tile__cap"><span class="tile__name"><span class="tile__title">NFT<wbr>交易平台</span><span class="tile__sub">UX研究</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
         <button type="button" class="tile tile--sm" data-modal="m-forestry">
           <span class="ph" data-name="work-forestry-cover.jpg">
             <span class="ph__name">work-forestry-cover.jpg</span>
             <span class="ph__desc">前台 RWD / 管理後台畫面</span>
           </span>
-          <span class="tile__cap"><span class="tile__name"><span class="tile__title">社區林業</span><span class="tile__sub">前後台設計</span></span></span>
+          <span class="tile__cap"><span class="tile__name"><span class="tile__title">社區林業</span><span class="tile__sub">前後台設計</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
         <button type="button" class="tile tile--sm" data-confirm-external="https://www.gian-tw.com/about">
           <span class="ph" data-name="work-gian-cover.jpg">
             <span class="ph__name">work-gian-cover.jpg</span>
             <span class="ph__desc">品牌官網主視覺</span>
           </span>
-          <span class="tile__cap"><span class="tile__name"><span class="tile__title">匠家具官方網站</span></span></span>
+          <span class="tile__cap"><span class="tile__name"><span class="tile__title">匠家具<wbr>官方網站</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
       </div>
     </section>
@@ -464,6 +464,29 @@
     </div>
   </div>
 
+  <!-- 連點左上 LOGO 五次切換淺色版 / 點照片視窗的 X -->
+  <div class="modal modal--confirm" id="m-dev" hidden>
+    <div class="modal__scrim" data-close></div>
+    <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="m-dev-t" aria-describedby="m-dev-d">
+      <h3 id="m-dev-t" class="confirm-box__title">開發者模式</h3>
+      <p id="m-dev-d" class="confirm-box__desc">您已進入開發者模式</p>
+      <div class="confirm-box__actions">
+        <button type="button" class="btn btn--primary" data-close data-focus>確定</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal modal--confirm" id="m-photo" hidden>
+    <div class="modal__scrim" data-close></div>
+    <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="m-photo-t" aria-describedby="m-photo-d">
+      <h3 id="m-photo-t" class="confirm-box__title">系統訊息</h3>
+      <p id="m-photo-d" class="confirm-box__desc">帥哥的照片不能關掉!</p>
+      <div class="confirm-box__actions">
+        <button type="button" class="btn btn--primary" data-close data-focus>確認</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -502,24 +525,33 @@
       });
       window.addEventListener('pageshow', function (e) { if (e.persisted) scramble(); });
 
-      // 深色 / Windows 95 淺色
+      // 深色 / Windows 95 淺色：連點左上 LOGO + UMIN 五次切換（兩下之間超過 1.5 秒就重新計算）
       var root = document.documentElement;
-      var themeBtn = document.getElementById('themeToggle');
-      function syncTheme() {
-        var light = root.getAttribute('data-theme') === 'win95';
-        var label = light ? '切換深色版' : '切換淺色版';
-        themeBtn.setAttribute('aria-pressed', light);
-        themeBtn.setAttribute('aria-label', label);
-        themeBtn.title = label;
-        document.querySelector('meta[name="color-scheme"]').content = light ? 'light' : 'dark';
+      var brand = document.getElementById('brand');
+      function syncScheme() {
+        document.querySelector('meta[name="color-scheme"]').content = root.getAttribute('data-theme') === 'win95' ? 'light' : 'dark';
       }
-      themeBtn.addEventListener('click', function () {
+      function shine() {
+        brand.classList.remove('is-shine');
+        void brand.offsetWidth;
+        brand.classList.add('is-shine');
+      }
+      var clicks = 0, lastClick = 0;
+      brand.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') shine(); });
+      brand.addEventListener('click', function () {
+        shine();
+        var now = Date.now();
+        clicks = now - lastClick > 1500 ? 1 : clicks + 1;
+        lastClick = now;
+        if (clicks < 5) return;
+        clicks = 0;
         var light = root.getAttribute('data-theme') !== 'win95';
         if (light) root.setAttribute('data-theme', 'win95'); else root.removeAttribute('data-theme');
         try { localStorage.setItem('umin-theme', light ? 'win95' : 'dark'); } catch (e) {}
-        syncTheme();
+        syncScheme();
+        if (light) openModal('m-dev');
       });
-      syncTheme();
+      syncScheme();
 
       var copyBtn = document.getElementById('copyMail');
       copyBtn.addEventListener('click', function () {
@@ -590,7 +622,7 @@
         fillImages(m);
         requestAnimationFrame(function () { m.classList.add('is-open'); });
         syncScrollLock();
-        var closeBtn = m.querySelector('.modal__close');
+        var closeBtn = m.querySelector('.modal__close, [data-focus]');
         if (closeBtn) closeBtn.focus();
       }
       function closeModal(m) {
