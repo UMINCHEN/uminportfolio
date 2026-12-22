@@ -21,7 +21,7 @@ window.UMIN_EN = {
   "個設計專案": "design projects",
   "App 畫面": "App screens",
   "玉山證券 App": "E.SUN Securities App",
-  "下單&投顧引流設計": "Trading & advisory funnel",
+  "股票下單&投顧引流設計": "Stock trading & advisory funnel",
   "產品主視覺 / 跨平台全家福": "Key visual / all platforms",
   "AIoT 跨平台生態系": "AIoT Cross-Platform Ecosystem",
   "安防與智慧工地": "Security & smart construction",
@@ -53,7 +53,7 @@ window.UMIN_EN = {
   "我的工作風格：喜歡探索新技術與知識並與他人討論；包含在社群發上問卷交流、LinkedIn 寫作、同事評價。": "My working style: I enjoy exploring new technology and ideas and talking them through with others, from community surveys and LinkedIn writing to peer feedback.",
 
   /* E.SUN */
-  "玉山證券 App｜下單&投顧引流設計": "E.SUN Securities App | Trading & advisory funnel",
+  "玉山證券 App｜股票下單&投顧引流設計": "E.SUN Securities App | Stock trading & advisory funnel",
   "參與證券 App 核心交易與投資服務體驗設計，涵蓋下單流程優化、投顧專區整合，結合使用者回饋與產品數據，改善金融服務的操作體驗與資訊架構。": "Designed the core trading and investment experience of a securities app, including order flow improvements and an integrated advisory hub, using user feedback and product data to improve usability and information architecture.",
   "背景與挑戰｜整合交易與投資服務體驗": "Challenge｜Bringing trading and investment services together",
   "負責新推出的玉山證券APP第一版上線與維運，並主導跨單位新需求。": "Owned the launch and upkeep of the first version of the new E.SUN Securities app, and led new cross-department requirements.",
