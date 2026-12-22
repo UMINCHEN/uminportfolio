@@ -248,7 +248,7 @@ body::before {
 
 .stat { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 10px 16px; border: 2px solid var(--line); box-shadow: var(--shadow); font-family: var(--font-pixel-cjk); font-size: 1.1rem; line-height: 1.4; }
 .stat::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--corner-studs); }
-.stat__num { position: relative; top: 0.08em; font-size: 1.8rem; color: var(--accent); }   /* the pixel digits sit high in their box */
+.stat__num { position: relative; top: 0.08em; font-size: 1em; color: var(--accent); }   /* same size as the label; the pixel digits sit high in their box */
 
 /* English runs longer: smaller captions on the three small tiles so they do not crowd out the images */
 @media (min-width: 521px) {
@@ -262,12 +262,15 @@ body::before {
 /* short desktop screens: tighten the text blocks so project images keep some height */
 @media (min-width: 961px) and (max-height: 760px) {
   .stat { padding: 6px 16px; }
-  .stat__num { font-size: 1.5rem; }
   .tile__cap { padding-top: 6px; padding-bottom: 6px; }
 }
 
 @media (min-width: 961px) {
   body { display: flex; flex-direction: column; height: max(100dvh, 600px); }
+  /* the two large tiles: title and subtitle on one line; the basis takes 20px off the small row */
+  .tile--wide { flex-basis: 31.4px; }
+  .tile--wide .tile__cap { padding-left: clamp(12px, 1.4vw, 20px); padding-right: clamp(12px, 1.4vw, 20px); }
+  .tile--wide .tile__name { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
 }
 
 .id-line { font-family: var(--font-pixel-cjk); font-weight: 700; letter-spacing: 0.03em; color: var(--accent); font-size: 1.15rem; }
@@ -367,7 +370,6 @@ body::before {
   .win__foot { flex-direction: column; align-items: stretch; }
   .win__foot .btn { justify-content: center; }
   .stat { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 14px; font-size: 1rem; letter-spacing: 0; }
-  .stat__num { font-size: 1.8rem; }
   .dash__row--minor { grid-template-columns: 1fr; }
   .tile.tile--sm .ph { aspect-ratio: 16 / 9; }
   .tile--sm .tile__cap { padding-left: 20px; padding-right: 20px; min-height: 0; }
