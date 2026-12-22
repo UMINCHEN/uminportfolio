@@ -61,7 +61,7 @@
 - **佔位 `.ph`**：綠面板 + 點陣 + 亮橘像素相片圖示 + 像素檔名 + 說明。變體 `--wide`(16:9，彈窗用)；首頁的佔位會自動填滿所在的磚。替換：把 `<figure class="ph …" data-name="檔名">` 換成 `<img src="images/檔名" alt="…">`。
 - **頂列 `.nav`**：左 `UMIN product designer`，右五顆方形按鈕 `.btn--sq`，順序固定：En / 換主題色 / LinkedIn / 寄信 / CV。桌機不固定；`≤960px` sticky，往下捲隱藏、往上捲出現。
 - **介紹視窗 `.win`**：標題列（`Umin chen since1996.exe` + 裝飾用 － □ ×）、照片區、左下頭像、底部問候 + `About Umin`。整塊可點，開 `m-bio`。
-- **磚 `.tile`**：可點擊的專案 / 數據磚，圖上標題下，角釘 + 硬陰影，hover / 按下的位移與 `.btn` 相同。`--sm` 為下排小磚；`.stat` 為數據磚。
+- **磚 `.tile`**：可點擊的專案磚，圖上標題下，角釘 + 硬陰影，hover / 按下的位移與 `.btn` 相同。`--sm` 為下排小磚；左下數據 `.stat` 為純展示，不可點、無箭頭、無 hover。
 - **未開放項目**：加 `aria-disabled="true"`，外觀不變、不反應。
 - **全螢幕彈窗 `.modal`**：滿版、不跳頁；Esc / 點背景 / 關閉鈕關閉；**內容區塊水平置中、文字靠左**（`.modal__scroll > *` max-width 760 + `margin:auto`）；`modal__kicker` = 完整專案名（**不含年份**）用 Zpix；標題用 Zpix；`.case__h` 左橘邊。**開啟時鎖背景捲動**（`body.no-scroll { overflow:hidden; overscroll-behavior:contain }`），滾輪只會捲彈窗內容（`.modal__scroll { overscroll-behavior:contain }`），滾到底也不會帶動首頁。
 
