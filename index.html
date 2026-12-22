@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=38" />
+  <link rel="stylesheet" href="style.css?v=39" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -478,7 +478,7 @@
     </div>
   </div>
 
-  <!-- 連點左上 LOGO 五次切換淺色版：Win95 snackbar -->
+  <!-- 連點左上 LOGO 五次切換淺色 / 深色版時的 snackbar -->
   <div class="snackbar" id="devSnack" role="status">
     <div class="snackbar__box">
       <p class="snackbar__msg">您已進入開發者模式</p>
@@ -603,8 +603,11 @@
       }
       var snack = document.querySelector('#devSnack .snackbar__box'), snackTimer = 0;
       function hideSnack() { window.clearTimeout(snackTimer); snack.classList.remove('is-open'); }
-      function showSnack() {
+      function showSnack(text) {
         hideSnack();
+        var msg = snack.querySelector('.snackbar__msg');
+        msg.textContent = text;
+        translate(msg);
         snack.classList.add('is-open');
         snackTimer = window.setTimeout(hideSnack, 4000);
       }
@@ -623,7 +626,7 @@
           if (light) root.setAttribute('data-theme', 'win95'); else root.removeAttribute('data-theme');
           syncScheme();
         }
-        function after() { if (light) showSnack(); else hideSnack(); }
+        function after() { showSnack(light ? '您已進入開發者模式' : '您已退出開發者模式'); }
         try { localStorage.setItem('umin-theme', light ? 'win95' : 'dark'); } catch (e) {}
         // 整個畫面淡入淡出換色；不支援的瀏覽器或「減少動態」就直接切換
         if (document.startViewTransition && !reduceMotion.matches) document.startViewTransition(apply).finished.then(after, after);

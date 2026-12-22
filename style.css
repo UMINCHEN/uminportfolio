@@ -431,7 +431,7 @@ body::before {
 .snackbar__box { display: flex; align-items: center; gap: 20px; padding: 8px 8px 8px 14px; color: var(--ink); background: var(--surface); border: 1px solid; border-color: var(--raised-bd); box-shadow: var(--raised); opacity: 0; visibility: hidden; transition: opacity 0.6s var(--ease), visibility 0s 0.6s; }
 .snackbar__box.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.2s var(--ease); }
 .snackbar__msg { font-family: var(--font-pixel-cjk); font-size: 0.9rem; white-space: nowrap; }
-[data-theme="win95"] .snackbar__close { width: 24px; height: 22px; padding: 0; display: grid; place-items: center; flex: none; }
+.snackbar__close { width: 24px; height: 22px; padding: 0; display: grid; place-items: center; flex: none; }
 .snackbar__close svg { width: 8px; height: 7px; }
 
 @media (max-width: 960px) {
