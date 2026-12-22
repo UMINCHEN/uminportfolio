@@ -273,7 +273,7 @@ body::before {
   .tile--wide .tile__name { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
 }
 
-.id-line { font-family: var(--font-pixel-cjk); font-weight: 700; letter-spacing: 0.03em; color: var(--accent); font-size: 1.15rem; }
+.id-line { text-shadow: 1px 1px 0 #FFFFFF; font-family: var(--font-pixel-cjk); font-weight: 700; letter-spacing: 0.03em; color: var(--accent); font-size: 1.15rem; }
 
 /* ============================================================ MODALS (滿版彈窗) ============================================================ */
 .modal { position: fixed; inset: 0; z-index: 100; }
