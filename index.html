@@ -478,18 +478,17 @@
     </div>
   </div>
 
-  <!-- 連點左上 LOGO 五次切換淺色版 / 點照片視窗的 X -->
-  <div class="modal modal--confirm" id="m-dev" hidden>
-    <div class="modal__scrim" data-close></div>
-    <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="m-dev-t" aria-describedby="m-dev-d">
-      <h3 id="m-dev-t" class="confirm-box__title">開發者模式</h3>
-      <p id="m-dev-d" class="confirm-box__desc">您已進入開發者模式</p>
-      <div class="confirm-box__actions">
-        <button type="button" class="btn btn--primary" data-close data-focus>確定</button>
-      </div>
+  <!-- 連點左上 LOGO 五次切換淺色版：Win95 snackbar -->
+  <div class="snackbar" id="devSnack" role="status">
+    <div class="snackbar__box" hidden>
+      <p class="snackbar__msg">您已進入開發者模式</p>
+      <button type="button" class="btn-icon snackbar__close" aria-label="關閉">
+        <svg viewBox="0 0 8 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z"/></svg>
+      </button>
     </div>
   </div>
 
+  <!-- 點照片視窗的 X -->
   <div class="modal modal--confirm" id="m-photo" hidden>
     <div class="modal__scrim" data-close></div>
     <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="m-photo-t" aria-describedby="m-photo-d">
@@ -602,6 +601,14 @@
         void brand.offsetWidth;
         brand.classList.add('is-shine');
       }
+      var snack = document.querySelector('#devSnack .snackbar__box'), snackTimer = 0;
+      function hideSnack() { window.clearTimeout(snackTimer); snack.hidden = true; }
+      function showSnack() {
+        hideSnack();
+        snack.hidden = false;
+        snackTimer = window.setTimeout(hideSnack, 4000);
+      }
+      snack.querySelector('button').addEventListener('click', hideSnack);
       var clicks = 0, lastClick = 0;
       brand.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') shine(); });
       brand.addEventListener('click', function () {
@@ -616,7 +623,7 @@
           if (light) root.setAttribute('data-theme', 'win95'); else root.removeAttribute('data-theme');
           syncScheme();
         }
-        function after() { if (light) openModal('m-dev'); }
+        function after() { if (light) showSnack(); else hideSnack(); }
         try { localStorage.setItem('umin-theme', light ? 'win95' : 'dark'); } catch (e) {}
         // 整個畫面淡入淡出換色；不支援的瀏覽器或「減少動態」就直接切換
         if (document.startViewTransition && !reduceMotion.matches) document.startViewTransition(apply).finished.then(after, after);
