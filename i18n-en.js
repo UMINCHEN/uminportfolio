@@ -147,6 +147,7 @@ window.UMIN_EN = {
   "開啟郵件程式": "Open mail app",
   "開發者模式": "Developer mode",
   "您已進入開發者模式": "You're now in developer mode",
+  "您已退出開發者模式": "You've left developer mode",
   "確定": "OK",
   "系統訊息": "System message",
   "帥哥的照片不能關掉!": "You can't close a handsome guy's photo!",
