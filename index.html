@@ -475,21 +475,32 @@
       var desc = document.querySelector('meta[name="description"]');
       desc.content = desc.content.replace(/約 \d+ 年/, '約 ' + years + ' 年');
 
-      // 數字亂碼跳入場
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var glyphs = '0123456789#%&?@$';
-        Array.prototype.forEach.call(document.querySelectorAll('[data-scramble]'), function (el) {
-          var target = el.textContent, tick = 0, total = 22;
-          var timer = window.setInterval(function () {
+      // 數字亂碼跳：進站、以及每次回到這個頁面（切回分頁 / 上一頁返回）都跑一次
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var glyphs = '0123456789#%&?@$';
+      var numbers = Array.prototype.map.call(document.querySelectorAll('[data-scramble]'), function (el) {
+        return { el: el, target: el.textContent, timer: 0 };
+      });
+      function scramble() {
+        if (reduceMotion.matches) return;
+        numbers.forEach(function (n) {
+          var tick = 0, total = 22;
+          window.clearInterval(n.timer);
+          n.timer = window.setInterval(function () {
             tick += 1;
-            var locked = Math.floor(Math.max(0, tick - 12) / (total - 12) * target.length);
-            el.textContent = target.split('').map(function (c, i) {
+            var locked = Math.floor(Math.max(0, tick - 12) / (total - 12) * n.target.length);
+            n.el.textContent = n.target.split('').map(function (c, i) {
               return i < locked ? c : glyphs.charAt(Math.floor(Math.random() * glyphs.length));
             }).join('');
-            if (tick >= total) { window.clearInterval(timer); el.textContent = target; }
+            if (tick >= total) { window.clearInterval(n.timer); n.el.textContent = n.target; }
           }, 65);
         });
       }
+      scramble();
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') scramble();
+      });
+      window.addEventListener('pageshow', function (e) { if (e.persisted) scramble(); });
 
       // 深色 / Windows 95 淺色
       var root = document.documentElement;
