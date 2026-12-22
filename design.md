@@ -6,7 +6,7 @@
 - **風格定調**：像素 / retro、極簡、色層少
 - **底色 = 深綠**；**主色（唯一強調色）= 亮橘**
 - **色層要少、降低填充**：卡片透明（露出底色綠 + 格線），只有必要面板才填色
-- **動畫**：低。只有按鈕 `:hover`/`:active` 與彈窗淡入；**區塊本身無 hover 特效**；支援 `prefers-reduced-motion`
+- **動畫**：低。只有按鈕 `:hover`/`:active`、彈窗淡入、首頁數字亂碼入場（`[data-scramble]`）；**區塊本身無 hover 特效**；支援 `prefers-reduced-motion`
 - **圓角**：結構容器直角；按鈕與 chips 用 4px（`--radius`，唯一例外）
 - **字體**：內文黑體 Noto Sans TC；**大標題用中文像素字 Zpix**；年份 / 步驟編號用 Press Start 2P
 
@@ -35,6 +35,10 @@
 - **色層要少**：底色綠 + 一個面板綠 + 骨白文字 + 橘強調。卡片透明以降低填充。
 - 亮橘上的文字一律用深色 `--on-accent`（白字在亮橘上對比不足，故 primary 按鈕改深字）。
 
+### 淺色版：Windows 95（`:root[data-theme="win95"]`）
+
+桌面青 `#008080`、視窗灰 `#C0C0C0`、標題列海軍藍 `#000080`（同時是強調色）、黑字、內容區白底。立體邊框：凸起（左上亮、右下暗）/ 凹陷相反；無圓角、無角釘、無格線、無文字浮凸。
+
 ## 2. 字體 Typography
 
 - `--font-cjk: "Noto Sans TC"` - **所有內文與一般標題**（卡片標題、彈窗標題、按鈕）。標題 `font-weight: 900`。
@@ -57,12 +61,12 @@
 
 ## 5. 元件 Components
 - **按鈕 `.btn`**：**像素字體（Zpix）**、直角 2px 邊 + 4px 圓角 + **硬陰影（Windows 98 式色塊陰影，無模糊）`3px 3px 0`，陰影色＝該按鈕自己的邊框色**（`--btn-bd`，深色底上才看得見，不用統一的深色 rgba，否則深底上會幾乎隱形）；按下時位移 3px 抵銷陰影，模擬實體按壓。`--primary`＝亮橘填色 + 深字（邊框/陰影 `--accent-deep`）；預設＝深綠面板 + 骨白字（邊框/陰影 `--line`）；`--sm`＝導航用。`.btn-icon`＝彈窗關閉方鈕（陰影 `--line`）。文字級距：一般 1rem／`--sm` 0.85rem。
-- **chips `.tag`**：**透明無底色、無框**、4px 圓角、**字級與內文一致（1rem）、左右內距縮窄（6px）**，文字前用 CSS `::before` 加**白色 `#`**（`--ink`；HTML 不寫 #，避免重複）。
+- **chips（已移除）**：**透明無底色、無框**、4px 圓角、**字級與內文一致（1rem）、左右內距縮窄（6px）**，文字前用 CSS `::before` 加**白色 `#`**（`--ink`；HTML 不寫 #，避免重複）。
 - **佔位 `.ph`**：綠面板 + 點陣 + 亮橘像素相片圖示 + 像素檔名 + 說明。變體 `--wide`(16:9，彈窗用)；首頁的佔位會自動填滿所在的磚。替換：把 `<figure class="ph …" data-name="檔名">` 換成 `<img src="images/檔名" alt="…">`。
-- **頂列 `.nav`**：左像素頭像 LOGO（`images/logo.png`，`favicon.ico` 同圖）+ `產品設計師`，右五顆方形按鈕 `.btn--sq`，順序固定：En / 換主題色 / LinkedIn / 寄信 / CV。桌機不固定；`≤960px` sticky，往下捲隱藏、往上捲出現。
-- **介紹視窗 `.win`**：標題列（`Umin chen since1996.exe` + 裝飾用 － □ ×）、照片區、底部問候 + id-line + hashtag + `關於我`（一般框線鈕）。整塊可點，開 `m-bio`。
-- **磚 `.tile`**：可點擊的專案磚，圖上標題下，角釘 + 硬陰影，hover / 按下的位移與 `.btn` 相同。`--sm` 為下排小磚；左下數據 `.stat` 為純展示，不可點、無箭頭、無 hover。
-- **未開放項目**：加 `aria-disabled="true"`，外觀不變、不反應。
+- **頂列 `.nav`**：左像素頭像 LOGO（`images/logo.png`，`favicon.ico` 同圖）+ 像素字 `UMIN`，右五顆方形按鈕 `.btn--sq`，順序固定：En（disabled）/ 換主題色 / LinkedIn / Email（開彈窗）/ CV。桌機不固定；`≤960px` sticky，往下捲隱藏、往上捲出現。
+- **介紹視窗 `.win`**：標題列（`Umin since 1996.exe` + 裝飾用 － □ ×）、照片區、底部問候 + id-line + `關於我`（一般框線鈕）。只有 `關於我` 可點，開 `m-bio`。
+- **磚 `.tile`**：可點擊的專案磚，圖上標題下（主標 `.tile__title` + 灰字副標 `.tile__sub`），角釘 + 硬陰影，hover / 按下的位移與 `.btn` 相同。`--sm` 為下排小磚；左下數據 `.stat` 為純展示，不可點、無箭頭、無 hover。
+- **未開放項目**：用 `disabled`，扁平無陰影、灰字、`not-allowed` 游標（win95 為經典浮雕灰字）。
 - **全螢幕彈窗 `.modal`**：滿版、不跳頁；Esc / 點背景 / 關閉鈕關閉；**內容區塊水平置中、文字靠左**（`.modal__scroll > *` max-width 760 + `margin:auto`）；`modal__kicker` = 完整專案名（**不含年份**）用 Zpix；標題用 Zpix；`.case__h` 左橘邊。**開啟時鎖背景捲動**（`body.no-scroll { overflow:hidden; overscroll-behavior:contain }`），滾輪只會捲彈窗內容（`.modal__scroll { overscroll-behavior:contain }`），滾到底也不會帶動首頁。
 
 ## 6. 版面規則
