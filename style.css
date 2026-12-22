@@ -246,9 +246,9 @@ body::before {
 .tile--sm .ph::before { width: 32px; height: 32px; }
 .tile--sm .ph__desc { display: none; }
 
-.stat { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 10px 16px; border: 2px solid var(--line); box-shadow: var(--shadow); font-family: var(--font-pixel-cjk); font-size: 1.1rem; line-height: 1.4; }
+.stat { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 10px 16px; border: 2px solid var(--line); box-shadow: var(--shadow); font-family: var(--font-pixel-cjk); font-size: 1.1rem; line-height: 1.4; }
 .stat::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--corner-studs); }
-.stat__num { font-size: 1.8rem; color: var(--accent); }
+.stat__num { position: relative; top: 0.08em; font-size: 1.8rem; color: var(--accent); }   /* the pixel digits sit high in their box */
 
 /* English runs longer: smaller captions on the three small tiles so they do not crowd out the images */
 @media (min-width: 521px) {
