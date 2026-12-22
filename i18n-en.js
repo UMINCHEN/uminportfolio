@@ -2,7 +2,7 @@
    只在使用者要求時修改。中文原文一改，該句在英文版會顯示中文，直到字典跟著更新。 */
 window.UMIN_EN_META = {
   title: "UMIN｜Product Design Portfolio",
-  description: "Umin Chen, Product Designer. About {years} years of digital product design experience, focused on B2B systems, complex workflows and data-heavy products across Web, Desktop and App."
+  description: "You-ming (Umin) Chen, Product Designer. About {years} years of digital product design experience, focused on B2B systems, complex workflows and data-heavy products across Web, Desktop and App."
 };
 window.UMIN_EN = {
   /* header */
@@ -13,9 +13,9 @@ window.UMIN_EN = {
   "關於我": "About me",
   "關閉照片": "Close photo",
   "形象照 / 工作照": "Portrait / at work",
-  "哩賀!": "Hey there!",
+  "哩賀!": "Li-hó!",
   "我是 UMIN!": "I'm UMIN!",
-  "陳宥銘 | 產品設計師(UI/UX) | Fintech&AIoT": "Umin Chen | Product Designer (UI/UX) | Fintech&AIoT",
+  "陳宥銘 | 產品設計師(UI/UX) | Fintech&AIoT": "You-ming Chen | Product Designer (UI/UX) | Fintech&AIoT",
   "專案": "Projects",
   "年產品設計經驗": "years in product design",
   "個設計專案": "design projects",
@@ -38,7 +38,7 @@ window.UMIN_EN = {
   /* about */
   "經歷與優勢": "Experience & strengths",
   "關閉": "Close",
-  "陳宥銘 Umin｜產品設計師": "Umin Chen｜Product Designer",
+  "陳宥銘 Umin｜產品設計師": "You-ming (Umin) Chen｜Product Designer",
   "具約": "About",
   "年數位產品設計經驗，專注 B2B 系統、複雜流程與資料密集型產品，具 Web、Desktop、App 跨平台產品經驗。": "years of digital product design experience, focused on B2B systems, complex workflows and data-heavy products across Web, Desktop and App.",
   "主導需求收斂、流程設計、介面設計至開發落地": "Lead work from requirement scoping, flow and interface design through to shipping",
