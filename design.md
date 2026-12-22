@@ -63,7 +63,7 @@
 - **按鈕 `.btn`**：**像素字體（Zpix）**、直角 2px 邊 + 4px 圓角 + **硬陰影（Windows 98 式色塊陰影，無模糊）`3px 3px 0`，陰影色＝該按鈕自己的邊框色**（`--btn-bd`，深色底上才看得見，不用統一的深色 rgba，否則深底上會幾乎隱形）；按下時位移 3px 抵銷陰影，模擬實體按壓。`--primary`＝亮橘填色 + 深字（邊框/陰影 `--accent-deep`）；預設＝深綠面板 + 骨白字（邊框/陰影 `--line`）；`--sm`＝導航用。`.btn-icon`＝彈窗關閉方鈕（陰影 `--line`）。文字級距：一般 1rem／`--sm` 0.85rem。
 - **chips（已移除）**：**透明無底色、無框**、4px 圓角、**字級與內文一致（1rem）、左右內距縮窄（6px）**，文字前用 CSS `::before` 加**白色 `#`**（`--ink`；HTML 不寫 #，避免重複）。
 - **佔位 `.ph`**：綠面板 + 點陣 + 亮橘像素相片圖示 + 像素檔名 + 說明。變體 `--wide`(16:9，彈窗用)；首頁的佔位會自動填滿所在的磚。替換：把 `<figure class="ph …" data-name="檔名">` 換成 `<img src="images/檔名" alt="…">`。
-- **頂列 `.nav`**：左像素頭像 LOGO（`images/logo.png`，`favicon.ico` 同圖）+ 像素字 `UMIN`，右四顆方形按鈕 `.btn--sq`，順序固定：En（disabled）/ LinkedIn / Email（開彈窗）/ CV。桌機不固定；`≤960px` sticky，往下捲隱藏、往上捲出現。
+- **頂列 `.nav`**：左像素頭像 LOGO（`images/logo.png`，`favicon.ico` 同圖）+ 像素字 `UMIN`，右四顆方形按鈕 `.btn--sq`，順序固定：En（disabled）/ LinkedIn / Email（開彈窗）/ 履歷（像素折角文件 `i-doc`）。桌機不固定；`≤960px` sticky，往下捲隱藏、往上捲出現。
 - **介紹視窗 `.win`**：標題列（`Umin since 1996.exe` + 裝飾用 － □ ×）、照片區、底部問候 + id-line + `關於我`（一般框線鈕）。只有 `關於我` 可點，開 `m-bio`。
 - **磚 `.tile`**：可點擊的專案磚，圖上標題下（主標 `.tile__title` + 灰字副標 `.tile__sub`），角釘 + 硬陰影，hover / 按下的位移與 `.btn` 相同。`--sm` 為下排小磚（字級、箭頭與大磚相同，`--cap-size`）；左下數據 `.stat` 為純展示，不可點、無箭頭、無 hover。
 - **品牌鈕 `.nav__brand`**：hover / 點擊掃過硬邊反光；連點五次切換 win95 淺色版（開發者模式彈窗）。

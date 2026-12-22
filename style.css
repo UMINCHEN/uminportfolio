@@ -184,6 +184,7 @@ body::before {
 .btn--sq .ico { width: 20px; height: 20px; }
 .btn--sq .ico--mail { width: 28px; height: 20px; }
 .btn--sq .ico--in { width: 24px; height: 24px; }
+.btn--sq .ico--doc { width: 20px; height: 24px; }
 
 /* disabled: flat, dim, no shadow */
 .btn:disabled, .btn:disabled:hover, .btn:disabled:active {
