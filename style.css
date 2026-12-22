@@ -291,13 +291,13 @@ body::before {
 
 .id-line { display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.7; padding: 2px 3px; background: var(--accent); font-family: var(--font-cjk); font-weight: 700; letter-spacing: 0.03em; color: var(--bg); font-size: 1.15rem; }
 [data-theme="win95"] .id-line { color: #FFFFFF; }   /* accent is navy here */
-/* reflective sweep across the block every 5s: hard-edged stripes, same language as the logo shine */
+/* reflective sweep across the block every 10s: hard-edged stripes, same language as the logo shine */
 .id-line {
   background-image: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.55) 20% 55%, transparent 55% 65%, rgba(255,255,255,0.3) 65% 80%, transparent 80%);
   background-repeat: no-repeat; background-size: 70px 100%; background-position: -70px 0;
-  animation: id-shine 5s linear infinite;
+  animation: id-shine 10s linear infinite;
 }
-@keyframes id-shine { 0% { background-position: -70px 0; } 14%, 100% { background-position: calc(100% + 70px) 0; } }
+@keyframes id-shine { 0% { background-position: -70px 0; } 7%, 100% { background-position: calc(100% + 70px) 0; } }
 
 /* ============================================================ MODALS (滿版彈窗) ============================================================ */
 .modal { position: fixed; inset: 0; z-index: 100; }
