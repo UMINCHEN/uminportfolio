@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=33" />
+  <link rel="stylesheet" href="style.css?v=34" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -480,7 +480,7 @@
 
   <!-- 連點左上 LOGO 五次切換淺色版：Win95 snackbar -->
   <div class="snackbar" id="devSnack" role="status">
-    <div class="snackbar__box" hidden>
+    <div class="snackbar__box">
       <p class="snackbar__msg">您已進入開發者模式</p>
       <button type="button" class="btn-icon snackbar__close" aria-label="關閉">
         <svg viewBox="0 0 8 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z"/></svg>
@@ -602,10 +602,10 @@
         brand.classList.add('is-shine');
       }
       var snack = document.querySelector('#devSnack .snackbar__box'), snackTimer = 0;
-      function hideSnack() { window.clearTimeout(snackTimer); snack.hidden = true; }
+      function hideSnack() { window.clearTimeout(snackTimer); snack.classList.remove('is-open'); }
       function showSnack() {
         hideSnack();
-        snack.hidden = false;
+        snack.classList.add('is-open');
         snackTimer = window.setTimeout(hideSnack, 4000);
       }
       snack.querySelector('button').addEventListener('click', hideSnack);
