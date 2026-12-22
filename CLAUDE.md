@@ -73,6 +73,19 @@
 
 ---
 
+## 修改後開預覽（使用者 2026-12-22 指定：每次修改都要做）
+
+使用者要在右側預覽視窗上**標註你改的地方**。每次改完網站，不用問，直接更新下面這個私人預覽頁（artifact），回報時列出「改了哪裡」方便標註。
+
+- **固定頁面**：https://claude.ai/artifact/NsjZmPAtfJibPnm3WHymyh （slug `b12554f8-d9be-4757-ab5b-afa9a2e18f68`，一律更新同一頁，不要開新的）
+- **做法**：把網站複製到暫存資料夾，再用 `publish_files` 更新（帶 slug + base_version；只需傳有改的檔案）。不要改到專案原始檔。
+- **預覽版需要的兩個調整**（只改暫存複本）：
+  1. 預覽頁擋 jsDelivr 的 `gh/` 字體：從 `raw.githubusercontent.com/SolidZORO/zpix-pixel-font/v3.1.11/dist/zpix.ttf` 下載、轉成 `fonts/zpix.woff2`（fontTools + brotli），`style.css` 的 `@font-face` 改指向它。
+  2. `index.html` 的 `<title>` 後面保留 `<meta name="claude:search" …>`。
+- 使用者在預覽頁留言送給 Claude 後，用 `read_comments` 讀、改完用 `reply_comment` 回覆。
+
+---
+
 ## Git 流程
 
 - **預設行為：每次完成修改後直接 commit + push 到 `main`，不需要再問使用者**
