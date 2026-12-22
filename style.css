@@ -355,6 +355,7 @@ body::before {
   .stat__num { font-size: 1.8rem; }
   .dash__row--minor { grid-template-columns: 1fr; }
   .tile.tile--sm .ph { aspect-ratio: 16 / 9; }
+  .tile--sm .tile__cap { padding-left: 20px; padding-right: 20px; min-height: 0; }
   .step { grid-template-columns: 1fr; gap: 10px; }
   .step__n { justify-self: start; }
 }
