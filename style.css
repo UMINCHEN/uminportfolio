@@ -256,6 +256,9 @@ body::before {
   :root[lang="en"] .tile--sm .tile__sub { font-size: 0.85em; }
 }
 
+/* dark <-> win95 cross-fade */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; animation-timing-function: ease-in-out; }
+
 /* short desktop screens: tighten the text blocks so project images keep some height */
 @media (min-width: 961px) and (max-height: 760px) {
   .stat { padding: 12px 16px; gap: 6px; }

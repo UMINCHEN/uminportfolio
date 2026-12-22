@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=32" />
+  <link rel="stylesheet" href="style.css?v=33" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -612,10 +612,15 @@
         if (clicks < 5) return;
         clicks = 0;
         var light = root.getAttribute('data-theme') !== 'win95';
-        if (light) root.setAttribute('data-theme', 'win95'); else root.removeAttribute('data-theme');
+        function apply() {
+          if (light) root.setAttribute('data-theme', 'win95'); else root.removeAttribute('data-theme');
+          syncScheme();
+        }
+        function after() { if (light) openModal('m-dev'); }
         try { localStorage.setItem('umin-theme', light ? 'win95' : 'dark'); } catch (e) {}
-        syncScheme();
-        if (light) openModal('m-dev');
+        // 整個畫面淡入淡出換色；不支援的瀏覽器或「減少動態」就直接切換
+        if (document.startViewTransition && !reduceMotion.matches) document.startViewTransition(apply).finished.then(after, after);
+        else { apply(); after(); }
       });
       syncScheme();
 
