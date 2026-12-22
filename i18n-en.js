@@ -25,6 +25,8 @@ window.UMIN_EN = {
   "產品主視覺 / 跨平台全家福": "Key visual / all platforms",
   "AIoT 跨平台生態系": "AIoT Cross-Platform Ecosystem",
   "安防與智慧工地": "Security & smart construction",
+  "安防系統與智慧工地": "Security systems & smart construction",
+  "品牌前台設計": "Brand website design",
   "研究流程 / 決策架構圖": "Research process / decision map",
   "交易平台": " Marketplace",
   "UX研究": "UX research",

@@ -272,7 +272,19 @@ body::before {
   /* the two large tiles: title and subtitle on one line; the basis takes 20px off the small row */
   .tile--wide { flex-basis: 31.4px; }
   .tile--wide .tile__cap { padding-left: clamp(12px, 1.4vw, 20px); padding-right: clamp(12px, 1.4vw, 20px); }
-  .tile--wide .tile__name { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .tile--wide .tile__name { flex: 1; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .tile--wide .tile__sub { margin-left: auto; }   /* subtitle sits right, next to the arrow */
+  .win__foot { align-items: flex-end; }
+  /* small row is 2/3 of its former height; the two large tiles take the rest */
+  .dash__row--minor { flex-grow: 0.643; }
+}
+/* desktop with a pointer: small tiles are image only, the caption covers the whole card on hover / keyboard focus */
+@media (min-width: 961px) and (hover: hover) {
+  .dash__row--minor { grid-template-rows: minmax(0, 1fr); }
+  .tile--sm { display: flex; grid-row: auto; }
+  .tile--sm .tile__cap { position: absolute; inset: 0; z-index: 3; flex-direction: column; justify-content: center; gap: 12px; min-height: 0; padding: 8px; border: 0; background: var(--surface); text-align: center; opacity: 0; transition: opacity 0.15s var(--ease); }
+  .tile--sm .tile__name { align-items: center; }
+  .tile--sm:hover .tile__cap, .tile--sm:focus-visible .tile__cap { opacity: 1; }
 }
 
 .id-line { display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.7; padding: 2px 3px; background: var(--accent); font-family: var(--font-pixel-cjk); font-weight: 400; letter-spacing: 0.03em; color: var(--bg); font-size: 1.15rem; }
