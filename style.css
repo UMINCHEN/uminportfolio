@@ -185,9 +185,14 @@ body::before {
 .btn--sq .ico--mail { width: 28px; height: 20px; }
 .btn--sq .ico--in { width: 24px; height: 24px; }
 .btn--sq .ico--doc { width: 20px; height: 24px; }
+.btn--sq .ico--lang { width: 24px; height: 24px; }
+/* shows "EN" on the Chinese page, "中" once the page is lang="en" */
+.btn--sq .ico--to-zh, :root[lang="en"] .btn--sq .ico--to-en { display: none; }
+:root[lang="en"] .btn--sq .ico--to-zh { display: block; }
 
 /* disabled: flat, dim, no shadow */
 .btn:disabled, .btn:disabled:hover, .btn:disabled:active {
+  --btn-fill: var(--bg);
   cursor: not-allowed; transform: none; filter: none; box-shadow: none;
   color: var(--ink-dim); background: transparent; border-color: var(--line-soft);
 }
@@ -402,7 +407,8 @@ body::before {
 [data-theme="win95"] :is(.btn, .btn-icon):active { transform: none; border-color: #000000 #FFFFFF #FFFFFF #000000; box-shadow: inset 1px 1px 0 #808080; }
 [data-theme="win95"] .btn--primary { --btn-fill: #000080; color: #FFFFFF; background: #000080; }
 [data-theme="win95"] .btn--primary:hover { background: var(--accent-hi); }
-[data-theme="win95"] .btn:disabled { color: #808080; text-shadow: 1px 1px 0 #FFFFFF; border-color: var(--raised-bd); box-shadow: var(--raised); background: #C0C0C0; }
+[data-theme="win95"] .btn:disabled .ico { filter: drop-shadow(1px 1px 0 #FFFFFF); }
+[data-theme="win95"] .btn:disabled { --btn-fill: #C0C0C0; color: #808080; text-shadow: 1px 1px 0 #FFFFFF; border-color: var(--raised-bd); box-shadow: var(--raised); background: #C0C0C0; }
 
 [data-theme="win95"] .modal__panel { background: #C0C0C0; }
 [data-theme="win95"] .modal__bar { background: #000080; backdrop-filter: none; border-bottom: 0; margin: 3px 3px 0; padding: 0 12px; }

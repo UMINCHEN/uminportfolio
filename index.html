@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=30" />
+  <link rel="stylesheet" href="style.css?v=31" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -49,6 +49,15 @@
       <path d="M0 0h7v1h1v1h1v1h1v9H0z"/>
       <g style="fill: var(--btn-fill)"><path d="M6 1h1v2h2v1H6z M2 5h6v1H2z M2 7h6v1H2z M2 9h4v1H2z"/></g>
     </symbol>
+    <!-- 語言切換：en = 切到英文；zh = 切回中文（12x12 格，2px 一格） -->
+    <symbol id="i-en" viewBox="0 0 12 12" shape-rendering="crispEdges">
+      <rect width="12" height="12"/>
+      <g style="fill: var(--btn-fill)"><path d="M1 3h4v1H2v1h2v1H2v2h3v1H1z M6 3h1v1h1v1h1v1h1V3h1v6h-1V8H9V7H8V6H7v3H6z"/></g>
+    </symbol>
+    <symbol id="i-zh" viewBox="0 0 12 12" shape-rendering="crispEdges">
+      <rect width="12" height="12"/>
+      <g style="fill: var(--btn-fill)"><path fill-rule="evenodd" d="M5 1h2v2h4v6H7v2H5V9H1V3h4z M2 4v4h3V4z M7 4v4h3V4z"/></g>
+    </symbol>
     <symbol id="i-infinity" viewBox="0 0 22 12" shape-rendering="crispEdges">
       <rect x="1" y="1" width="8" height="2"/><rect x="1" y="9" width="8" height="2"/><rect x="1" y="1" width="2" height="10"/><rect x="7" y="1" width="2" height="10"/>
       <rect x="13" y="1" width="8" height="2"/><rect x="13" y="9" width="8" height="2"/><rect x="13" y="1" width="2" height="10"/><rect x="19" y="1" width="2" height="10"/>
@@ -62,7 +71,7 @@
       <h1 class="nav__h"><button type="button" class="nav__brand" id="brand"><img class="nav__logo" src="images/logo.png" alt="" width="46" height="46" /> <span class="nav__name">UMIN</span></button></h1>
       <div class="nav__tools">
         <!-- TODO: 切換英文 功能尚未實作 -->
-        <button type="button" class="btn btn--sq" disabled aria-label="切換英文（尚未開放）" title="切換英文（尚未開放）">En</button>
+        <button type="button" class="btn btn--sq" disabled aria-label="切換英文（尚未開放）" title="切換英文（尚未開放）"><svg class="ico ico--lang ico--to-en" aria-hidden="true"><use href="#i-en"/></svg><svg class="ico ico--lang ico--to-zh" aria-hidden="true"><use href="#i-zh"/></svg></button>
         <a class="btn btn--sq" href="https://www.linkedin.com/in/uminchen/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ico ico--in" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
         <button type="button" class="btn btn--sq" data-modal="m-mail" aria-label="Email" title="Email"><svg class="ico ico--mail" aria-hidden="true"><use href="#i-mail"/></svg></button>
         <a class="btn btn--sq" href="https://drive.google.com/file/d/1GXfioWyQ6EBkZTVLCT1Z5Gu1c9mbMaPH/view?usp=drive_link" target="_blank" rel="noopener" aria-label="下載履歷 CV" title="下載履歷"><svg class="ico ico--doc" aria-hidden="true"><use href="#i-doc"/></svg></a>
