@@ -276,6 +276,7 @@ body::before {
   .tile--wide .tile__name { flex: 1; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
   .tile--wide .tile__sub { margin-left: auto; }   /* subtitle sits right, next to the arrow */
   .win__foot { align-items: flex-end; }
+  .dash { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); }   /* smaller photo, more room for projects */
   /* small row is 2/3 of its former height; the two large tiles take the rest */
   .dash__row--minor { flex-grow: 0.643; }
 }
