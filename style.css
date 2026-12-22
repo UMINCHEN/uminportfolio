@@ -436,6 +436,7 @@ body::before {
 
 @media (max-width: 960px) {
   [data-theme="win95"] .nav { background: #008080; border-bottom-color: #000000; }
+  .snackbar { top: 84px; }   /* below the sticky header */
 }
 
 /* ============================================================ REDUCED MOTION ============================================================ */
