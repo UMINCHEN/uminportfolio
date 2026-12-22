@@ -215,7 +215,9 @@ body::before {
 /* ---- intro window ---- */
 .win { flex: 1; min-height: 0; display: flex; flex-direction: column; border: 2px solid var(--line); box-shadow: var(--shadow); }
 .win__bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 14px; border-bottom: 2px solid var(--line); font-family: var(--font-pixel-cjk); line-height: 1.4; }
-.win__ctrl { display: flex; align-items: center; gap: 12px; }
+.win__name { min-width: 0; overflow: hidden; white-space: nowrap; font-size: 0.85rem; }
+.win__ctrl { flex: none; display: flex; align-items: center; gap: 10px; }
+.win__ctrl .ico { width: 0.8rem; height: 0.8rem; }
 .win__x { display: flex; padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 .win__photo { position: relative; flex: 1; min-height: 0; display: flex; border-bottom: 2px solid var(--line); }
 .win__foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 20px; }
