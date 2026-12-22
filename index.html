@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20" />
+  <link rel="stylesheet" href="style.css?v=21" />
 </head>
 <body>
 
@@ -17,9 +17,9 @@
        PIXEL ICON SPRITE — chunky grid-aligned glyphs, crispEdges.
   ============================================================ -->
   <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-menu" viewBox="0 0 16 16" shape-rendering="crispEdges">
-      <rect x="1" y="3" width="14" height="2"/><rect x="1" y="7" width="14" height="2"/><rect x="1" y="11" width="14" height="2"/>
-    </symbol>
+    <symbol id="i-min" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="7" width="12" height="2"/></symbol>
+    <symbol id="i-max" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill-rule="evenodd" d="M2 2h12v12H2z M4 4v8h8V4z"/></symbol>
+    <symbol id="i-cycle" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M4 0h8v2h-8z M14 0h2v2h-2z M2 2h2v2h-2z M12 2h4v2h-4z M0 4h2v2h-2z M10 4h6v2h-6z M0 6h2v2h-2z M14 8h2v2h-2z M0 10h6v2h-6z M14 10h2v2h-2z M0 12h4v2h-4z M12 12h2v2h-2z M0 14h2v2h-2z M4 14h8v2h-8z"/></symbol>
     <symbol id="i-close" viewBox="0 0 16 16" shape-rendering="crispEdges">
       <rect x="2" y="2" width="2" height="2"/><rect x="4" y="4" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="8" y="8" width="2" height="2"/><rect x="10" y="10" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/>
       <rect x="12" y="2" width="2" height="2"/><rect x="10" y="4" width="2" height="2"/><rect x="6" y="8" width="2" height="2"/><rect x="4" y="10" width="2" height="2"/><rect x="2" y="12" width="2" height="2"/>
@@ -44,176 +44,104 @@
     </symbol>
   </svg>
 
-  <!-- ============================================================ NAV ============================================================ -->
-  <nav class="nav" id="nav">
+  <!-- ============================================================ 頂列：名稱 + 五顆快捷按鈕 ============================================================ -->
+  <header class="nav" id="nav">
     <div class="nav__inner">
-      <a href="#about" class="nav__logo">UMIN</a>
-
-      <button class="nav__toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="navMenu">
-        <svg class="ico ico--menu" aria-hidden="true"><use href="#i-menu"/></svg>
-        <svg class="ico ico--x" aria-hidden="true"><use href="#i-close"/></svg>
-      </button>
-
-      <div class="nav__menu" id="navMenu">
-        <a href="#about" class="nav__link">關於我</a>
-        <a href="#work" class="nav__link">專案</a>
-        <a href="#contact" class="nav__link">聯絡我</a>
-        <a href="https://drive.google.com/file/d/1GXfioWyQ6EBkZTVLCT1Z5Gu1c9mbMaPH/view?usp=drive_link" class="btn btn--sm nav__cta" target="_blank" rel="noopener">
-          下載履歷 <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
-        </a>
+      <h1 class="nav__brand"><span class="nav__logo">UMIN</span> <span class="nav__role">product designer</span></h1>
+      <div class="nav__tools">
+        <!-- TODO: 切換英文、更換主題色 功能尚未實作 -->
+        <button type="button" class="btn btn--sq" aria-disabled="true" aria-label="切換英文（尚未開放）" title="切換英文（尚未開放）">En</button>
+        <button type="button" class="btn btn--sq" aria-disabled="true" aria-label="更換主題色（尚未開放）" title="更換主題色（尚未開放）"><svg class="ico" aria-hidden="true"><use href="#i-cycle"/></svg></button>
+        <a class="btn btn--sq" href="https://www.linkedin.com/in/uminchen/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">in</a>
+        <a class="btn btn--sq" href="mailto:uuu015119@gmail.com" aria-label="聯絡我" title="聯絡我"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></a>
+        <a class="btn btn--sq" href="https://drive.google.com/file/d/1GXfioWyQ6EBkZTVLCT1Z5Gu1c9mbMaPH/view?usp=drive_link" target="_blank" rel="noopener" aria-label="下載履歷 CV" title="下載履歷">CV</a>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <main>
+  <!-- ============================================================ 儀表板：桌機固定一個畫面高，≤960px 改為單欄捲動 ============================================================ -->
+  <main class="dash">
 
-    <!-- ============================================================ HERO / 關於我 ============================================================ -->
-    <header id="about" class="hero">
-      <div class="wrap hero__grid">
-        <div class="hero__text">
-          <p class="hero__hi">哩賀!</p>
-          <h1 class="hero__title">我是 <span class="hero__name">UMIN</span></h1>
-          <p class="id-line">陳宥銘 UMIN | 產品設計師 | Fintech&amp;AIoT</p>
-
-          <ul class="tags hero__tags">
-            <li class="tag">Fintech</li>
-            <li class="tag">B2B</li>
-            <li class="tag">AIoT</li>
-            <li class="tag">跨平台產品</li>
-            <li class="tag">設計系統</li>
-            <li class="tag">LLM</li>
-          </ul>
-
-          <div class="hero__actions">
-            <button class="btn btn--primary" data-modal="m-bio">
-              經歷與優勢 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </button>
-          </div>
+    <!-- 左：介紹總覽 -->
+    <section class="dash__col" aria-label="關於我">
+      <div class="win" data-modal="m-bio">
+        <div class="win__bar">
+          <span class="win__name">Umin chen since1996.exe</span>
+          <span class="win__ctrl" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-min"/></svg><svg class="ico" aria-hidden="true"><use href="#i-max"/></svg><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></span>
         </div>
-
-        <div class="hero__visual">
-          <figure class="ph ph--portrait" data-name="hero-portrait.jpg">
+        <div class="win__photo">
+          <figure class="ph" data-name="hero-portrait.jpg">
             <figcaption class="ph__name">hero-portrait.jpg</figcaption>
             <span class="ph__desc">形象照 / 工作照</span>
           </figure>
+          <div class="ph win__avatar" data-name="hero-avatar.jpg" role="img" aria-label="頭像佔位"></div>
+        </div>
+        <div class="win__foot">
+          <div>
+            <p class="win__hi">Hello!</p>
+            <p class="id-line">陳宥銘 UMIN | 產品設計師 | Fintech&amp;AIoT</p>
+          </div>
+          <button type="button" class="btn btn--primary">About Umin <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
       </div>
-    </header>
 
-    <!-- ============================================================ 專案 ============================================================ -->
-    <section id="work" class="work">
-      <div class="wrap">
-        <div class="work-list">
-
-          <!-- 01 AIoT -->
-          <article class="work-card">
-            <figure class="ph ph--cover" data-name="work-aiot-cover.jpg">
-              <figcaption class="ph__name">work-aiot-cover.jpg</figcaption>
-              <span class="ph__desc">產品主視覺 / 跨平台全家福</span>
-            </figure>
-            <div class="work-card__body">
-              <h3 class="work-card__title">AIoT 產品設計｜安防與智慧工地系統</h3>
-              <ul class="tags">
-                <li class="tag">B2B</li><li class="tag">AIoT</li><li class="tag">LLM</li><li class="tag">設計系統</li>
-              </ul>
-              <p class="work-card__desc">主導 B2B AIoT 產品設計，涵蓋 Web、Desktop 與 App。負責複雜權限、設備控制、即時監控與告警流程，並定義 LLM 功能互動；同時建立跨產品設計系統，降低約 <strong>30%</strong> 開發與迭代成本。</p>
-              <div class="work-card__actions">
-                <button class="btn btn--primary" data-modal="m-aiot">了解更多 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 02 野生動物救傷 -->
-          <article class="work-card work-card--flip">
-            <figure class="ph ph--cover" data-name="work-wildlife-cover.jpg">
-              <figcaption class="ph__name">work-wildlife-cover.jpg</figcaption>
-              <span class="ph__desc">後台系統 / 案件流程畫面</span>
-            </figure>
-            <div class="work-card__body">
-              <h3 class="work-card__title">B2B 系統設計｜野生動物救傷</h3>
-              <ul class="tags">
-                <li class="tag">B2B</li><li class="tag">RWD</li><li class="tag">Scrum</li>
-              </ul>
-              <p class="work-card__desc">透過訪談與業務流程分析收斂需求，建立使用者情境，並以 Scrum 流程完成後台系統與 RWD 設計。</p>
-              <div class="work-card__actions">
-                <button class="btn btn--primary" data-modal="m-wildlife">了解更多 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 03 社區林業計畫 -->
-          <article class="work-card">
-            <figure class="ph ph--cover" data-name="work-forestry-cover.jpg">
-              <figcaption class="ph__name">work-forestry-cover.jpg</figcaption>
-              <span class="ph__desc">前台 RWD / 管理後台畫面</span>
-            </figure>
-            <div class="work-card__body">
-              <h3 class="work-card__title">前後台設計｜社區林業計畫</h3>
-              <ul class="tags">
-                <li class="tag">RWD</li><li class="tag">Accessibility</li>
-              </ul>
-              <p class="work-card__desc">設計林務局社區林業計畫 RWD 前台與管理後台，兼顧大量資訊呈現、操作流程與無障礙需求，產品通過 AA 無障礙標章<a href="https://accessibility.moda.gov.tw/Applications/Detail?category=20260309105658" class="ilink" target="_blank" rel="noopener">認證</a>。</p>
-              <div class="work-card__actions">
-                <a href="https://communityforestry.forest.gov.tw/" class="btn" target="_blank" rel="noopener" data-confirm-external>前往站台 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                <button class="btn btn--primary" data-modal="m-forestry">了解更多 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 04 NFT -->
-          <article class="work-card work-card--flip">
-            <figure class="ph ph--cover" data-name="work-nft-cover.jpg">
-              <figcaption class="ph__name">work-nft-cover.jpg</figcaption>
-              <span class="ph__desc">研究流程 / 決策架構圖</span>
-            </figure>
-            <div class="work-card__body">
-              <h3 class="work-card__title">UX Case Study｜NFT 交易平台</h3>
-              <ul class="tags">
-                <li class="tag">Web3</li><li class="tag">UX Research</li>
-              </ul>
-              <p class="work-card__desc">研究 NFT 交易平台中的信任與決策問題，重新設計資訊架構與交易體驗，協助使用者判斷 NFT 項目價值並提升平台信任感。</p>
-              <div class="work-card__actions">
-                <button class="btn btn--primary" data-modal="m-nft">了解更多 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 05 匠家具 -->
-          <article class="work-card">
-            <figure class="ph ph--cover" data-name="work-gian-cover.jpg">
-              <figcaption class="ph__name">work-gian-cover.jpg</figcaption>
-              <span class="ph__desc">品牌官網主視覺</span>
-            </figure>
-            <div class="work-card__body">
-              <h3 class="work-card__title">品牌網站設計｜匠家具</h3>
-              <ul class="tags">
-                <li class="tag">Brand</li><li class="tag">Web Design</li>
-              </ul>
-              <p class="work-card__desc">負責家具品牌官方網站規劃與設計，建立一致的品牌視覺與內容架構。</p>
-              <div class="work-card__actions">
-                <a href="https://www.gian-tw.com/about" class="btn" target="_blank" rel="noopener" data-confirm-external>前往站台 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </div>
-          </article>
-
-        </div>
+      <div class="dash__row dash__row--stats">
+        <button type="button" class="tile stat" data-modal="m-bio">
+          <span class="pixel-num stat__num">6+</span>
+          <span class="stat__txt">experience in product design</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+        <!-- TODO: 尚無對應頁面 -->
+        <button type="button" class="tile stat" aria-disabled="true">
+          <span class="pixel-num stat__num">10+</span>
+          <span class="stat__txt">projects designed</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
       </div>
     </section>
 
-  </main>
-
-  <!-- ============================================================ 頁尾 / 聯絡 ============================================================ -->
-  <footer id="contact" class="foot">
-    <div class="wrap foot__inner">
-      <h2 class="foot__title">感謝您的時間!<br />歡迎常來逛逛</h2>
-      <p class="id-line foot__id">陳宥銘 UMIN | 產品設計師 | Fintech&amp;AIoT</p>
-      <div class="foot__actions">
-        <a href="mailto:uuu015119@gmail.com" class="btn btn--primary">聯絡我 <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></a>
-        <a href="https://www.linkedin.com/in/uminchen/" class="btn" target="_blank" rel="noopener">LinkedIn <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&amp;list=RDdQw4w9WgXcQ&amp;start_radio=1" class="btn" target="_blank" rel="noopener">前往 VIP 特區 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <!-- 右：專案 -->
+    <section class="dash__col" aria-label="專案">
+        <!-- TODO: 玉山證券尚無案例頁 -->
+        <button type="button" class="tile " aria-disabled="true">
+          <span class="ph" data-name="work-esun-cover.jpg">
+            <span class="ph__name">work-esun-cover.jpg</span>
+            <span class="ph__desc">App 畫面</span>
+          </span>
+          <span class="tile__cap"><span class="tile__title">玉山證券 app</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </button>
+        <button type="button" class="tile " data-modal="m-aiot">
+          <span class="ph" data-name="work-aiot-cover.jpg">
+            <span class="ph__name">work-aiot-cover.jpg</span>
+            <span class="ph__desc">產品主視覺 / 跨平台全家福</span>
+          </span>
+          <span class="tile__cap"><span class="tile__title">AIoT EcoSystem</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </button>
+      <div class="dash__row dash__row--minor">
+        <button type="button" class="tile tile--sm" data-modal="m-nft" aria-label="UX Case Study｜NFT 交易平台">
+          <span class="ph" data-name="work-nft-cover.jpg">
+            <span class="ph__name">work-nft-cover.jpg</span>
+            <span class="ph__desc">研究流程 / 決策架構圖</span>
+          </span>
+          <span class="tile__cap"><span class="tile__title">UX</span></span>
+        </button>
+        <button type="button" class="tile tile--sm" data-modal="m-forestry" aria-label="前後台設計｜社區林業計畫">
+          <span class="ph" data-name="work-forestry-cover.jpg">
+            <span class="ph__name">work-forestry-cover.jpg</span>
+            <span class="ph__desc">前台 RWD / 管理後台畫面</span>
+          </span>
+          <span class="tile__cap"><span class="tile__title">社區林業</span></span>
+        </button>
+        <a class="tile tile--sm" href="https://www.gian-tw.com/about" target="_blank" rel="noopener" data-confirm-external aria-label="Gian 品牌網站設計｜匠家具">
+          <span class="ph" data-name="work-gian-cover.jpg">
+            <span class="ph__name">work-gian-cover.jpg</span>
+            <span class="ph__desc">品牌官網主視覺</span>
+          </span>
+          <span class="tile__cap"><span class="tile__title">Gian</span></span>
+        </a>
       </div>
-    </div>
-  </footer>
+    </section>
+  </main>
 
   <!-- ============================================================ MODALS (滿版彈窗) ============================================================ -->
 
@@ -337,52 +265,6 @@
     </div>
   </div>
 
-  <!-- 野生動物救傷 case study -->
-  <div class="modal" id="m-wildlife" hidden>
-    <div class="modal__scrim" data-close></div>
-    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="m-wildlife-t">
-      <div class="modal__bar">
-        <span class="modal__kicker">B2B 系統設計｜野生動物救傷</span>
-        <button class="btn-icon modal__close" aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
-      </div>
-      <div class="modal__scroll">
-        <h2 class="modal__title" id="m-wildlife-t"><span>B2B 系統設計｜野生動物救傷</span><span class="pixel-num modal__title-year">2023</span></h2>
-
-        <h3 class="case__h">背景與挑戰｜把救傷流程轉成數位系統</h3>
-        <p class="case__p">野生動物救傷涉及案件建立、紀錄、狀態追蹤與多人協作。主要挑戰是理解第一線工作流程，並將大量例外情境整理成容易操作的後台系統。</p>
-
-        <figure class="ph ph--wide" data-name="work-wildlife-context.jpg">
-          <figcaption class="ph__name">work-wildlife-context.jpg</figcaption>
-          <span class="ph__desc">救傷案件情境 / 第一線工作流程</span>
-        </figure>
-
-        <h3 class="case__h">我的任務｜從需求定義產品架構</h3>
-        <p class="case__p">透過訪談整理不同角色的工作內容與資訊需求，轉換成使用情境、功能需求與資訊架構。</p>
-
-        <figure class="ph ph--wide" data-name="work-wildlife-role.jpg">
-          <figcaption class="ph__name">work-wildlife-role.jpg</figcaption>
-          <span class="ph__desc">訪談整理 / 角色與資訊需求</span>
-        </figure>
-
-        <h3 class="case__h">設計行動｜以案件流程建立系統架構</h3>
-        <p class="case__p">整理案件從建立到追蹤的完整流程，再依任務與資訊關聯設計後台架構。專案以 Scrum 持續迭代，並透過 RWD 支援不同裝置的使用情境。</p>
-
-        <figure class="ph ph--wide" data-name="work-wildlife-flow.jpg">
-          <figcaption class="ph__name">work-wildlife-flow.jpg</figcaption>
-          <span class="ph__desc">案件流程 / 後台架構圖</span>
-        </figure>
-
-        <h3 class="case__h">成果與影響｜建立可追蹤的案件流程</h3>
-        <p class="case__p">將分散資訊整合為具備狀態與流程邏輯的案件管理系統，使救傷紀錄能以一致方式被管理與追蹤。</p>
-
-        <figure class="ph ph--wide" data-name="work-wildlife-result.jpg">
-          <figcaption class="ph__name">work-wildlife-result.jpg</figcaption>
-          <span class="ph__desc">案件管理成果畫面</span>
-        </figure>
-      </div>
-    </div>
-  </div>
-
   <!-- 社區林業計畫 case study -->
   <div class="modal" id="m-forestry" hidden>
     <div class="modal__scrim" data-close></div>
@@ -495,23 +377,10 @@
   <script>
     (function () {
       var nav = document.getElementById('nav');
-      var toggle = document.getElementById('navToggle');
-      function setNav(open) {
-        nav.classList.toggle('is-open', open);
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
-        syncScrollLock();
-      }
-      toggle.addEventListener('click', function () { setNav(!nav.classList.contains('is-open')); });
-      Array.prototype.forEach.call(document.querySelectorAll('.nav__link, .nav__cta'), function (a) {
-        a.addEventListener('click', function () { setNav(false); });
-      });
-
       var lastScrollY = window.scrollY;
       var navHideAt = 64;
       window.addEventListener('scroll', function () {
         var y = window.scrollY;
-        if (nav.classList.contains('is-open')) { lastScrollY = y; return; }
         if (y <= navHideAt || y < lastScrollY) {
           nav.classList.remove('nav--hidden');
         } else if (y > lastScrollY) {
@@ -523,13 +392,12 @@
       var lastFocus = null;
       function anyModalOpen() { return !!document.querySelector('.modal.is-open'); }
       function syncScrollLock() {
-        document.body.classList.toggle('no-scroll', anyModalOpen() || nav.classList.contains('is-open'));
+        document.body.classList.toggle('no-scroll', anyModalOpen());
       }
       function openModal(id) {
         var m = document.getElementById(id);
         if (!m) return;
         lastFocus = document.activeElement;
-        setNav(false);
         m.hidden = false;
         requestAnimationFrame(function () { m.classList.add('is-open'); });
         syncScrollLock();
@@ -573,7 +441,6 @@
         if (e.key !== 'Escape') return;
         var open = document.querySelector('.modal.is-open');
         if (open) closeModal(open);
-        else if (nav.classList.contains('is-open')) setNav(false);
       });
     })();
   </script>
