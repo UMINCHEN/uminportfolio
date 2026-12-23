@@ -65,7 +65,9 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-body.no-scroll { overflow: hidden; overscroll-behavior: contain; }
+/* 彈窗開著時鎖住外層頁面。iOS 不理會單純的 overflow: hidden，所以把 body 固定住（捲動位置由 JS 記住） */
+html:has(body.no-scroll) { overflow: hidden; overscroll-behavior: none; }
+body.no-scroll { position: fixed; left: 0; right: 0; overflow: hidden; overscroll-behavior: contain; }
 h1, h2, h3, h4, p, ul, figure { margin: 0; }
 ul { list-style: none; padding: 0; }
 a { color: inherit; text-decoration: none; }

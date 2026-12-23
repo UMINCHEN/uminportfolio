@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=62" />
+  <link rel="stylesheet" href="style.css?v=63" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -824,6 +824,7 @@
       var lastScrollY = window.scrollY;
       var navHideAt = 64;
       window.addEventListener('scroll', function () {
+        if (document.body.classList.contains('no-scroll')) return;
         var y = window.scrollY;
         if (y <= navHideAt || y < lastScrollY) {
           nav.classList.remove('nav--hidden');
@@ -914,8 +915,20 @@
       Array.prototype.forEach.call(document.querySelectorAll('.modal--deck'), setupDeck);
 
       function anyModalOpen() { return !!document.querySelector('.modal.is-open'); }
+      var lockedY = 0;
       function syncScrollLock() {
-        document.body.classList.toggle('no-scroll', anyModalOpen());
+        var lock = anyModalOpen();
+        if (lock === document.body.classList.contains('no-scroll')) return;
+        if (lock) {
+          lockedY = window.scrollY;
+          document.body.style.top = -lockedY + 'px';
+          document.body.classList.add('no-scroll');
+        } else {
+          document.body.classList.remove('no-scroll');
+          document.body.style.top = '';
+          window.scrollTo({ top: lockedY, behavior: 'instant' });
+          lastScrollY = lockedY;
+        }
       }
       function openModal(id) {
         var m = document.getElementById(id);
@@ -930,7 +943,7 @@
           m.returnFocus = document.querySelector('.dash [data-modal="' + id + '"]');
         } else {
           m.returnFocus = document.activeElement;
-          requestAnimationFrame(function () { m.classList.add('is-open'); });
+          requestAnimationFrame(function () { m.classList.add('is-open'); syncScrollLock(); });
         }
         fillImages(m);
         syncScrollLock();
