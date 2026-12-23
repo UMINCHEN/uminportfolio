@@ -204,12 +204,12 @@ body::before {
   100% { opacity: 0; }
 }
 .nav__logo img { display: block; width: 100%; height: 100%; }
-.nav__logo { flex: none; width: 0.9em; height: 0.9em; margin-top: 0.1em; }   /* as tall as the letters beside it; smooth scaling, since it is drawn below its pixel size */
+.nav__logo { flex: none; width: 0.9em; height: 0.9em; margin-top: 0.03em; }   /* as tall as the letters beside it; smooth scaling, since it is drawn below its pixel size */
 @media (max-width: 960px) {   /* the phone layout keeps the larger face */
   .nav__brand { gap: 12px; }
   .nav__logo { width: 46px; height: 46px; margin-top: 0; image-rendering: pixelated; }
 }
-.nav__name { color: var(--ink); text-shadow: 2px 2px 0 var(--accent-deep); }
+.nav__name { font-family: 'IBM Plex Mono', var(--font-pixel-cjk); font-weight: 700; font-size: 1.08em; color: var(--ink); text-shadow: 2px 2px 0 var(--accent-deep); }   /* 1.08em: Plex capitals are a little shorter, this keeps them level with the face */
 .nav__tools { display: flex; gap: 18px; }
 .btn--sq { width: 46px; height: 46px; padding: 0; justify-content: center; }
 .btn--sq .ico { width: 20px; height: 20px; }
