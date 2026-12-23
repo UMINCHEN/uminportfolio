@@ -353,9 +353,6 @@ body::before {
 .checklist { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
 .checklist li { position: relative; padding-left: 26px; color: var(--ink); font-size: 1em; line-height: 1.7; }
 .checklist li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 12px; height: 12px; background: var(--accent); box-shadow: 2px 2px 0 var(--accent-deep); }
-.core { position: relative; background: var(--surface); border: 2px solid var(--line); padding: 18px 20px; }
-.core::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: var(--corner-studs); }
-.core__val { color: var(--ink); font-weight: 500; line-height: 1.8; }
 .trait { display: flex; align-items: flex-start; gap: 16px; margin-top: 16px; margin-bottom: 16px; }
 .trait__mark { flex: none; color: var(--accent); padding-top: 4px; }
 .trait p { color: var(--ink); font-size: 1em; line-height: 1.8; }
@@ -382,10 +379,6 @@ body::before {
 .slide--text { grid-template-columns: minmax(0, 1fr); gap: 52px; align-items: start; }
 .slide--text .slide__text { font-size: clamp(1.05rem, 1.8vw, 1.9rem); }
 .slide--text .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em 56px; }
-.slide--text .core { padding: 22px 36px; }
-.slide--text .core__val { font-size: 1.15em; line-height: 2.1; }
-.slide--text .core + .checklist { margin: 1.5em 0 0; }
-.core__val span { display: inline-block; }
 .slide--text .trait { gap: 28px; margin-top: 1.6em; }
 .slide--text .trait > p:first-child { margin-left: calc(2.2em + 28px); }   /* line up with the paragraph beside the infinity mark */
 
@@ -507,6 +500,24 @@ body::before {
   .axis__date { font-size: 0.5rem; }
 }
 
+/* ---- profile page (About): skills / interests / languages, from U's slides ---- */
+.slide--info { gap: clamp(28px, 5vh, 48px); }
+.slide--text.slide--info .slide__text { display: flex; flex-direction: column; gap: clamp(26px, 5vh, 52px); font-size: 1rem; }
+.info__h { margin-bottom: clamp(12px, 2vh, 20px); font-family: var(--font-pixel-cjk); font-size: 1.1rem; font-weight: 400; line-height: 1.4; color: var(--accent); }
+.info__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px 64px; }
+.info__list--skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 32px; }
+.info__name { margin: 0 0 2px; font-family: var(--font-pixel-cjk); font-size: 1.35rem; font-weight: 400; line-height: 1.4; color: var(--ink); }
+.info__list--hobbies li { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--ink); }
+.info__list--hobbies .ico { width: 60px; height: 60px; }
+@media (max-width: 960px) { .info__list--skills { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .info__list { gap: 16px 36px; }
+  .info__list--skills { gap: 18px 16px; }
+  .info__list--hobbies { justify-content: space-between; gap: 16px 12px; }
+  .info__list--hobbies .ico { width: 40px; height: 40px; }
+  .info__name { font-size: 1.15rem; }
+}
+
 /* ---- external-link confirm dialog ---- */
 .modal--confirm[hidden] { display: none; }
 .modal--confirm { display: flex; align-items: center; justify-content: center; padding: 24px; }
@@ -548,7 +559,6 @@ body::before {
   .slide, .slide--text .checklist { grid-template-columns: minmax(0, 1fr); }
   .slide { grid-template-rows: none; align-content: start; min-height: 0; gap: 22px; }
   .slide--text .checklist { gap: 16px; }
-  .slide--text .core { padding: 22px 20px; }
   .slide--text .trait { gap: 16px; }
   .slide--text .trait > p:first-child { margin-left: calc(2.2em + 16px); }
   .modal--deck .modal__bar { height: auto; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 12px 20px 0; }
@@ -607,11 +617,11 @@ body::before {
   --raised: inset -1px -1px 0 #808080, inset 1px 1px 0 #DFDFDF;
 }
 [data-theme="win95"] body::before,
-[data-theme="win95"] :is(.tile, .stat, .core, .confirm-box)::after { display: none; }
+[data-theme="win95"] :is(.tile, .stat, .confirm-box)::after { display: none; }
 [data-theme="win95"] :is(.win__hi, .tile__title, .nav__name) { text-shadow: none; }
 [data-theme="win95"] .nav__name { color: #FFFFFF; }
 
-[data-theme="win95"] :is(.win, .tile, .stat, .confirm-box, .core) { background: #C0C0C0; border-color: var(--raised-bd); box-shadow: var(--raised); }
+[data-theme="win95"] :is(.win, .tile, .stat, .confirm-box) { background: #C0C0C0; border-color: var(--raised-bd); box-shadow: var(--raised); }
 [data-theme="win95"] .win__bar { background: #000080; color: #FFFFFF; border-bottom: 0; margin: 3px 3px 0; padding: 5px 8px; }
 [data-theme="win95"] .win__ctrl { gap: 4px; }
 [data-theme="win95"] .win__ctrl .ico { width: 20px; height: 20px; padding: 3px; color: #000000; background: #C0C0C0; border: 1px solid; border-color: var(--raised-bd); }
