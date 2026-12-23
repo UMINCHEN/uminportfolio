@@ -392,7 +392,7 @@ body::before {
 .deck__tab:hover { color: var(--ink); }
 .deck__tab[aria-current] { color: var(--ink); border-bottom-color: var(--accent); }
 .deck__tab:focus-visible { outline-offset: -4px; }
-.deck__letter { font-family: var(--font-pixel); font-size: 1em; color: var(--accent); }
+.deck__letter { position: relative; top: 1px; font-family: var(--font-pixel); font-size: 1em; color: var(--accent); }
 .deck__foot { flex: none; display: flex; align-items: center; gap: 14px; padding: 13px 24px 15px; border-top: 2px solid var(--line); }
 .deck__count { margin-right: auto; white-space: nowrap; font-size: 0.8rem; color: var(--ink-mid); }
 .deck__prev .ico { transform: scaleX(-1); }
