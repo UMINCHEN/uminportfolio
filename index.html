@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=63" />
+  <link rel="stylesheet" href="style.css?v=64" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -666,7 +666,7 @@
       function translate(scope) {
         var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT), node;
         while ((node = walker.nextNode())) {
-          if (node.parentNode.closest('script, style')) continue;
+          if (node.parentNode.closest('script, style, .case__h')) continue;
           var zh = originalText(node);
           if (!Object.prototype.hasOwnProperty.call(EN, zh.trim())) continue;
           zhText.set(node, zh);
@@ -683,12 +683,28 @@
           });
         });
       }
+      // 內頁標題拆成「段落名｜」和主標兩段，桌機只顯示主標（目錄仍用段落名）
+      var heads = Array.prototype.slice.call(document.querySelectorAll('.case__h'));
+      heads.forEach(function (h) { h.dataset.zh = h.textContent.trim(); });
+      function renderHeads() {
+        heads.forEach(function (h) {
+          var text = toLang(h.dataset.zh), cut = text.indexOf('｜');
+          h.textContent = '';
+          if (cut > -1) {
+            var sec = h.appendChild(document.createElement('span'));
+            sec.className = 'case__sec';
+            sec.textContent = text.slice(0, cut + 1);
+          }
+          h.appendChild(document.createElement('span')).textContent = text.slice(cut + 1);
+        });
+      }
       var langBtn = document.getElementById('langToggle');
       function setLang(next) {
         lang = next;
         var en = lang === 'en';
         document.documentElement.lang = en ? 'en' : 'zh-Hant';
         translate(document.body);
+        renderHeads();
         document.title = en ? window.UMIN_EN_META.title : zhTitle;
         desc.content = en ? window.UMIN_EN_META.description.replace('{years}', years) : zhDesc;
         var label = en ? '切換中文' : 'Switch to English';
@@ -703,6 +719,7 @@
       var wanted = (/[?&]lang=(en|zh)\b/.exec(location.search) || [])[1];
       try { wanted = wanted || localStorage.getItem('umin-lang'); } catch (e) {}
       if (wanted === 'en' && window.UMIN_EN) setLang('en');
+      else renderHeads();
 
       // 數字亂碼跳：進站、以及每次回到這個頁面（切回分頁 / 上一頁返回）都跑一次
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -845,7 +862,7 @@
         slides.forEach(function (slide, i) {
           var h = slide.querySelector('.case__h');
           if (!h) return;
-          var name = originalText(h.firstChild).split('｜')[0];
+          var name = h.dataset.zh.split('｜')[0];
           var last = chapters[chapters.length - 1];
           if (last && last.name === name) return;
           var btn = document.createElement('button');

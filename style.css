@@ -399,6 +399,21 @@ body::before {
 .deck__count { margin-right: auto; white-space: nowrap; font-size: 0.8rem; color: var(--ink-mid); }
 .deck__prev .ico { transform: scaleX(-1); }
 
+/* 桌機內頁：標題跟內文疊在左欄、整組上下置中；圖片吃滿高度；橘條換成旋轉的像素星星，段落名（｜前）只留給目錄 */
+@media (min-width: 961px) {
+  .slide:not(.slide--cover):not(.slide--text) { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: 1fr auto auto 1fr; row-gap: 0; }
+  .slide:not(.slide--cover):not(.slide--text) > .case__h { grid-column: 1; grid-row: 2; margin: 0 0 28px; }
+  .slide:not(.slide--cover):not(.slide--text) > .slide__text { grid-column: 1; grid-row: 3; }
+  .slide:not(.slide--cover):not(.slide--text) > .ph--wide { grid-column: 2; grid-row: 1 / -1; max-height: max(200px, calc(100vh - 230px)); }
+  .slide .case__h { display: flex; align-items: flex-start; gap: 12px; padding-left: 0; border-left: 0; font-size: clamp(1.25rem, 1.8vw, 1.75rem); text-wrap: balance; }
+  .slide .case__h::before { content: ''; flex: none; width: 38px; height: 38px; margin-top: calc(0.725em - 19px); background: url('images/pixel-star.gif') center / contain no-repeat; image-rendering: pixelated; }
+  .case__sec { display: none; }
+}
+@media (min-width: 961px) and (max-width: 1199px) {   /* 窄桌機：左欄給寬一點，長內文才放得下 */
+  .slide:not(.slide--cover):not(.slide--text) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 32px; }
+}
+@media (min-width: 961px) and (prefers-reduced-motion: reduce) { .slide .case__h::before { background-image: url('images/pixel-star.png'); } }
+
 /* ---- external-link confirm dialog ---- */
 .modal--confirm[hidden] { display: none; }
 .modal--confirm { display: flex; align-items: center; justify-content: center; padding: 24px; }
