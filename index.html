@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=75" />
+  <link rel="stylesheet" href="style.css?v=76" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -148,7 +148,7 @@
           </span>
           <span class="tile__cap"><span class="tile__name"><span class="tile__title">社區林業</span><span class="tile__sub">前後台設計</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
-        <button type="button" class="tile tile--sm" data-confirm-external="https://www.gian-tw.com/about">
+        <button type="button" class="tile tile--sm" data-modal="m-gian">
           <span class="ph" data-name="work-gian-cover.jpg">
             <span class="ph__name">work-gian-cover.jpg</span>
             <span class="ph__desc">品牌官網主視覺</span>
@@ -314,7 +314,7 @@
               <button type="button" class="proj proj--open" data-modal="m-nft"><span class="pixel-num proj__year">2022</span><span class="proj__name"><span>NFT交易平台</span><span class="job__role">UX研究</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </li>
             <li class="job job--proj">
-              <button type="button" class="proj proj--open" data-confirm-external="https://www.gian-tw.com/about"><span class="pixel-num proj__year">2020</span><span class="proj__name"><span>匠家具</span><span class="job__role">品牌前台設計</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <button type="button" class="proj proj--open" data-modal="m-gian"><span class="pixel-num proj__year">2020</span><span class="proj__name"><span>匠家具</span><span class="job__role">品牌前台設計</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </li>
           </ol>
         </div>
@@ -681,6 +681,31 @@
     </div>
   </div>
 
+  <!-- 匠家具：只有一頁，「前往站台」才跳外開確認 -->
+  <div class="modal modal--deck" id="m-gian" hidden>
+    <div class="modal__scrim" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="m-gian-t">
+      <div class="modal__bar">
+        <span class="modal__kicker">匠家具｜品牌前台設計</span>
+        <button class="btn-icon modal__close" aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="modal__scroll">
+        <section class="slide slide--cover">
+          <div class="slide__text">
+            <h2 class="modal__title" id="m-gian-t"><span>匠家具<span class="modal__sub">品牌前台設計</span></span><span class="pixel-num modal__title-year">2020</span></h2>
+            <div class="modal__foot">
+              <button type="button" class="btn" data-confirm-external="https://www.gian-tw.com/about">前往站台 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </div>
+          <figure class="ph ph--wide" data-name="work-gian-cover.jpg">
+            <figcaption class="ph__name">work-gian-cover.jpg</figcaption>
+            <span class="ph__desc">品牌官網主視覺</span>
+          </figure>
+        </section>
+      </div>
+    </div>
+  </div>
+
   <!-- 外部連結確認彈窗 -->
   <div class="modal modal--confirm" id="m-confirm" hidden>
     <div class="modal__scrim" data-close></div>
@@ -731,7 +756,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=15"></script>
+  <script src="i18n-en.js?v=16"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -747,6 +772,7 @@
       var tiles = Array.prototype.slice.call(document.querySelectorAll('.dash .tile'));
       Array.prototype.forEach.call(document.querySelectorAll('.modal--deck'), function (m) {
         var at = tiles.findIndex(function (t) { return t.getAttribute('data-modal') === m.id; });
+        if (!tiles[at + 1]) return;   // 匠家具是最後一個、只有一頁，不加結尾頁
         var card = tiles[at + 1].cloneNode(true);   // 關於我不在卡片裡（at = -1），接第一個專案
         card.className = 'tile tile--wide slide__next';
         var end = document.createElement('section');
@@ -1000,6 +1026,7 @@
           '<button type="button" class="btn deck__prev"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span>上一頁</span></button>' +
           '<button type="button" class="btn deck__next"><span>下一頁</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>';
         scroll.insertAdjacentElement('afterend', foot);
+        foot.hidden = slides.length === 1;   // 只有一頁就不需要翻頁列
         // 目錄位置：桌機在底部工具列最左邊，手機維持在頂列
         var wide = window.matchMedia('(min-width: 961px)');
         function placeToc() {
@@ -1016,7 +1043,7 @@
         // 最後一頁再往下，就打開下一個專案
         function forward() {
           if (current < slides.length - 1) go(current + 1);
-          else slides[current].querySelector('.slide__next').click();
+          else { var more = slides[current].querySelector('.slide__next'); if (more) more.click(); }
         }
 
         function go(i) {
@@ -1039,7 +1066,7 @@
         translate(toc);
         translate(foot);
         m.deck = {
-          first: function () { go(0); next.focus(); },
+          first: function () { go(0); (foot.hidden ? m.querySelector('.modal__close') : next).focus(); },
           // 簡報筆送出的是 PageUp / PageDown
           key: function (key, held) {
             if (key === 'ArrowRight' || key === 'PageDown') { if (!held || current < slides.length - 1) forward(); }   // 按住不放不會衝進下一個專案
