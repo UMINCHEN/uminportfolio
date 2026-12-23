@@ -409,7 +409,10 @@ body::before {
 .deck__prev .ico { transform: scaleX(-1); }
 /* 翻頁鈕：字跟目錄同大，箭頭跟字同大 */
 .deck__foot .btn .ico { width: 1em; height: 1em; }
-@media (min-width: 961px) { .deck__foot .btn { font-size: 0.95rem; } }
+@media (min-width: 961px) {   /* 底部工具列整排 13px */
+  .deck__foot .btn { gap: 7px; margin-block: 9px 11px; padding: 10px 14px; font-size: 13px; }
+  .deck__foot .deck__tab { font-size: 13px; }
+}
 @media (min-width: 961px) {   /* 桌機底部工具列：STAR 目錄靠左，頁碼（小一號）和翻頁鈕靠右 */
   .modal--deck .modal__bar { grid-template-columns: minmax(0, 1fr) auto; }
   .modal--deck .modal__close { grid-column: 2; }
