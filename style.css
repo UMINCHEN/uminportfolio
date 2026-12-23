@@ -382,8 +382,9 @@ body::before {
 .slide--text { grid-template-columns: minmax(0, 1fr); gap: 52px; align-items: start; }
 .slide--text .slide__text { font-size: clamp(1.05rem, 1.8vw, 1.9rem); }
 .slide--text .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em 56px; }
-.slide--text .core { padding: 40px 44px; }
+.slide--text .core { padding: 22px 36px; }
 .slide--text .core__val { font-size: 1.15em; line-height: 2.1; }
+.slide--text .core + .checklist { margin: 1.5em 0 0; }
 .core__val span { display: inline-block; }
 .slide--text .trait { gap: 28px; margin-top: 1.6em; }
 .slide--text .trait > p:first-child { margin-left: calc(2.2em + 28px); }   /* line up with the paragraph beside the infinity mark */
@@ -578,7 +579,7 @@ body::before {
   .step { grid-template-columns: 1fr; gap: 10px; }
   .step__n { justify-self: start; }
   .deck__tab { flex-direction: column; gap: 5px; padding: 6px 2px; font-size: 0.8rem; }
-  #m-bio .deck__tab { white-space: normal; text-align: center; }   /* four longer names: wrap rather than run off a narrow phone */
+  #m-bio .deck__tab { white-space: normal; text-align: center; }   /* longer names: wrap rather than run off a narrow phone */
   .modal--deck .modal__kicker { font-size: 0.8rem; }
   .deck__foot { gap: 10px; padding: 11px 20px 14px; }
   .deck__foot .btn { gap: 5px; padding: 14px 10px; font-size: 0.9rem; }
