@@ -41,6 +41,8 @@ window.UMIN_EN = {
   "目錄": "Contents",
   "上一頁": "Previous",
   "下一頁": "Next",
+  "已經看到底了": "You've reached the end",
+  "下一個專案": "Next project",
   "背景與挑戰": "Challenge",
   "我的任務": "My role",
   "設計行動": "Design actions",
