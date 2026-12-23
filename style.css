@@ -179,7 +179,7 @@ body::before {
 @keyframes brand-shine { from { opacity: 1; transform: translateX(-100%); } to { opacity: 1; transform: translateX(200%); } }
 .nav__logo { width: 46px; height: 46px; image-rendering: pixelated; }
 .nav__name { font-size: 1.7rem; color: var(--ink); text-shadow: 2px 2px 0 var(--accent-deep); }
-.nav__tools { display: flex; gap: 12px; }
+.nav__tools { display: flex; gap: 18px; }
 .btn--sq { width: 46px; height: 46px; padding: 0; justify-content: center; }
 .btn--sq .ico { width: 20px; height: 20px; }
 .btn--sq .ico--mail { width: 28px; height: 20px; }
@@ -448,7 +448,7 @@ body::before {
   .nav__brand { gap: 6px; padding-right: 4px; }
   .nav__logo { width: 40px; height: 40px; }
   .nav__name { font-size: 1.15rem; }
-  .nav__tools { gap: 8px; }
+  .nav__tools { gap: 12px; }
   .btn--sq { width: 40px; height: 40px; }
   .win__photo { aspect-ratio: 1; }
   .win__foot { flex-direction: column; align-items: stretch; padding: 14px 20px 16px; }
@@ -473,7 +473,7 @@ body::before {
   .nav__inner { gap: 10px; }
   .nav__logo { width: 36px; height: 36px; }
   .nav__name { font-size: 1rem; }
-  .nav__tools { gap: 6px; }
+  .nav__tools { gap: 10px; }
   .btn--sq { width: 36px; height: 36px; }
 }
 
