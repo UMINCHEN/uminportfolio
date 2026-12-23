@@ -445,9 +445,11 @@ body::before {
 /* ---- project list: same timeline, one box per project; only the ones with an arrow open ---- */
 .job--proj { display: block; padding-bottom: 14px; }
 .job--proj::before { top: calc(50% - 13px); }   /* square sits level with the box (box centre minus half the gap below) */
-.job--proj:not(:last-child)::after { top: calc(50% - 7px); bottom: calc(-50% + 7px); }
+.job.job--proj::after { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: var(--line); }   /* boxes can differ in height, so each row draws its own stretch of the line */
+.job.job--proj:first-child::after { top: calc(50% - 7px); }
+.job.job--proj:last-child::after { bottom: 50%; }
 .job--proj:last-child::before { top: calc(50% - 6px); }
-.proj { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; padding: 14px 20px; font: inherit; font-family: var(--font-pixel-cjk); text-align: left; color: var(--ink); background: transparent; border: 2px solid var(--line); border-radius: 0; }
+.proj { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; min-height: 87px; padding: 14px 20px; font: inherit; font-family: var(--font-pixel-cjk); text-align: left; color: var(--ink); background: transparent; border: 2px solid var(--line); border-radius: 0; }
 .proj--open { box-shadow: var(--shadow); cursor: pointer; transition: transform 0.08s var(--ease), filter 0.15s var(--ease); }
 .proj--open:hover { transform: translate(1px, 1px); filter: brightness(1.12); }
 .proj--open:active { transform: translate(3px, 3px); }
@@ -491,7 +493,7 @@ body::before {
   .work, .job { grid-template-columns: minmax(0, 1fr); }
   .job { grid-template-rows: none; padding-left: 28px; }
   .job__list { grid-column: 1; grid-row: auto; }
-  .proj { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; padding: 12px 14px; }
+  .proj { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; min-height: 78px; padding: 12px 14px; }
   .proj__name { font-size: 1.15rem; }
   .slide, .slide--text .checklist { grid-template-columns: minmax(0, 1fr); }
   .slide { grid-template-rows: none; align-content: start; min-height: 0; gap: 22px; }
