@@ -404,9 +404,17 @@ body::before {
 .deck__foot { flex: none; display: flex; align-items: center; gap: 14px; padding: 13px 24px 15px; border-top: 2px solid var(--line); }
 .deck__count { margin-right: auto; white-space: nowrap; font-size: 0.8rem; color: var(--ink-mid); }
 .deck__prev .ico { transform: scaleX(-1); }
-@media (min-width: 961px) {   /* 桌機：翻頁鈕在左下，頁碼小一號靠右 */
-  .deck__count { order: 1; margin: 0 0 0 auto; font-size: 0.65rem; word-spacing: -0.5em; }
+@media (min-width: 961px) {   /* 桌機底部工具列：STAR 目錄靠左，頁碼（小一號）和翻頁鈕靠右 */
+  .modal--deck .modal__bar { grid-template-columns: minmax(0, 1fr) auto; }
+  .modal--deck .modal__close { grid-column: 2; }
+  .deck__foot { padding-block: 0; }
+  .deck__foot .btn { margin-block: 13px 15px; }
+  .deck__foot .deck__toc { margin: -2px 0 0 -12px; }
+  .deck__foot .deck__tab { padding: 0 18px; border-bottom: 0; border-top: 4px solid transparent; }
+  .deck__foot .deck__tab[aria-current] { border-top-color: var(--accent); }
+  .deck__count { margin: 0 0 0 auto; font-size: 0.65rem; word-spacing: -0.5em; }
 }
+@media (min-width: 961px) and (max-width: 1199px) { .deck__foot .deck__tab { padding: 0 9px; gap: 6px; } }
 
 /* 桌機內頁：標題跟內文疊在左欄、整組上下置中；圖片吃滿高度；橘條換成旋轉的像素星星，段落名（｜前）只留給目錄 */
 @media (min-width: 961px) {
@@ -589,6 +597,11 @@ body::before {
 [data-theme="win95"] .deck__tab[aria-current] { color: #000000; background: #C0C0C0; border-bottom-color: #C0C0C0; }
 [data-theme="win95"] .deck__tab[aria-current] .deck__letter { color: #000080; }
 [data-theme="win95"] .deck__foot { border-top: 0; padding-top: 8px; }
+@media (min-width: 961px) {   /* 目錄在灰色底列上：改黑字 */
+  [data-theme="win95"] .deck__foot :is(.deck__tab, .deck__tab:hover, .deck__letter) { color: #000000; }
+  [data-theme="win95"] .deck__foot .deck__tab[aria-current] { background: #FFFFFF; border-top-color: #000080; }
+  [data-theme="win95"] .deck__foot .deck__tab[aria-current] .deck__letter { color: #000080; }
+}
 [data-theme="win95"] .confirm-box { padding: 3px 20px 22px; }
 [data-theme="win95"] .confirm-box__title { background: #000080; color: #FFFFFF; margin: 0 -17px 18px; padding: 4px 10px; }
 
