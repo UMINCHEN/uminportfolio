@@ -475,6 +475,37 @@ body::before {
 .proj__year { font-size: 0.85rem; color: var(--ink-mid); }
 .proj__name { display: flex; flex-direction: column; gap: 2px; font-size: 1.35rem; line-height: 1.4; }
 
+/* ---- shared timeline (About): education left, work right, start years on the axis ---- */
+.slide--axis { gap: 24px; }
+.slide--text.slide--axis .slide__text { font-size: 1rem; }
+.axis { --axis-bg: var(--bg); position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(8px, calc(10vh - 62px), 32px); }
+.axis::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0.5em; bottom: 1.5em; width: 2px; background: var(--line); }
+.axis__heads, .axis__row { display: grid; grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr); column-gap: 20px; }
+.axis__heads { margin-bottom: 18px; font-family: var(--font-pixel-cjk); font-size: 1.1rem; line-height: 1.4; color: var(--accent); }
+.axis__heads > :first-child { text-align: right; }
+.axis__heads > :last-child { grid-column: 3; }
+.axis__year { position: relative; grid-column: 2; grid-row: 1; justify-self: center; align-self: start; padding: 8px 0; font-size: 0.85rem; color: var(--accent); background: var(--axis-bg); }
+.axis__item { grid-row: 1; min-width: 0; }
+.axis__item--l { grid-column: 1; text-align: right; }
+.axis__item--r { grid-column: 3; }
+.axis__name { font-family: var(--font-pixel-cjk); font-size: 1.35rem; font-weight: 400; line-height: 1.4; }
+.axis__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; line-height: 1.5; }
+.axis__item--l .axis__meta { flex-direction: row-reverse; }   /* mirrored: the role stays next to the axis side */
+.axis__date { font-size: 0.65rem; line-height: 1.8; color: var(--ink-mid); word-spacing: -0.4em; }
+[data-theme="win95"] .axis { --axis-bg: #FFFFFF; }
+@media (min-width: 961px) { .slide--axis .slide__text > .axis__heads { margin-top: -58px; margin-bottom: 20px; } }   /* column names sit level with the page title, so the whole axis fits one screen */
+@media (max-width: 640px) {   /* phones keep both sides, with smaller type */
+  .axis__heads, .axis__row { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); column-gap: 8px; }
+  .axis { gap: 22px; }
+  .axis__heads { font-size: 1rem; }
+  .axis__name { font-size: 1.05rem; }
+  .axis__year { padding: 6px 0; font-size: 0.65rem; }
+  .axis__meta { flex-direction: column; align-items: flex-start; }
+  .axis__item--l .axis__meta { flex-direction: column; align-items: flex-end; }
+  .axis__meta .job__role { font-size: 0.9rem; line-height: 1.45; }
+  .axis__date { font-size: 0.5rem; }
+}
+
 /* ---- external-link confirm dialog ---- */
 .modal--confirm[hidden] { display: none; }
 .modal--confirm { display: flex; align-items: center; justify-content: center; padding: 24px; }
@@ -547,6 +578,7 @@ body::before {
   .step { grid-template-columns: 1fr; gap: 10px; }
   .step__n { justify-self: start; }
   .deck__tab { flex-direction: column; gap: 5px; padding: 6px 2px; font-size: 0.8rem; }
+  #m-bio .deck__tab { white-space: normal; text-align: center; }   /* four longer names: wrap rather than run off a narrow phone */
   .modal--deck .modal__kicker { font-size: 0.8rem; }
   .deck__foot { gap: 10px; padding: 11px 20px 14px; }
   .deck__foot .btn { gap: 5px; padding: 14px 10px; font-size: 0.9rem; }
