@@ -93,6 +93,7 @@ window.UMIN_EN = {
 
   /* project list */
   "設計專案": "Design projects",
+  "經手與推動10+設計專案與產品，包含RWD web、網頁前後台、 雙平台app、桌面應用程式、嵌入式系統": "Worked on and drove 10+ design projects and products, including responsive websites, web front ends and admin panels, iOS and Android apps, desktop applications and embedded systems.",
   "停車場辨識系統": "Parking Lot Recognition System",
   "野生動物救傷": "Wildlife Secure",
   "B2B RWD 系統設計": "B2B responsive system",
