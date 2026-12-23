@@ -499,9 +499,8 @@ body::before {
 
 /* ============================================================ RESPONSIVE ============================================================ */
 @media (max-width: 960px) {
-  .nav { position: sticky; top: 0; background: rgba(15, 23, 18, 0.86); backdrop-filter: blur(8px); border-bottom: 2px solid var(--line); transition: transform 0.25s var(--ease); }
-  .nav--hidden { transform: translateY(-100%); }
-  .nav:focus-within { transform: none; }
+  .nav { position: sticky; top: 0; background: rgba(15, 23, 18, 0.86); backdrop-filter: blur(8px); border-bottom: 2px solid var(--line); }
+  body.no-scroll .nav { transform: translateY(var(--locked-y)); }   /* the locked page is shifted up; keep the header in view behind small dialogs */
   .nav__inner { padding-top: 10px; padding-bottom: 12px; }
   .dash { display: flex; flex-direction: column; }
   .win, .tile, .dash__row--minor { flex: none; }
