@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=86" />
+  <link rel="stylesheet" href="style.css?v=87" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -72,7 +72,7 @@
   <!-- ============================================================ 頂列：名稱 + 五顆快捷按鈕 ============================================================ -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <h1 class="nav__h"><button type="button" class="nav__brand" id="brand"><img class="nav__logo" src="images/logo.png" alt="" width="46" height="46" /> <span class="nav__name">UMIN</span></button></h1>
+      <h1 class="nav__h"><button type="button" class="nav__brand" id="brand" aria-label="UMIN"><span class="nav__logo"><img src="images/logo.png" alt="" width="46" height="46" /></span> <span class="nav__name">UMIN</span></button></h1>
       <div class="nav__tools">
         <!-- 中 / 英切換：英文字典在 i18n-en.js -->
         <button type="button" class="btn btn--sq" id="langToggle" aria-label="Switch to English" title="Switch to English"><svg class="ico ico--lang ico--to-en" aria-hidden="true"><use href="#i-en"/></svg><svg class="ico ico--lang ico--to-zh" aria-hidden="true"><use href="#i-zh"/></svg></button>
@@ -959,10 +959,10 @@
       function syncScheme() {
         document.querySelector('meta[name="color-scheme"]').content = root.getAttribute('data-theme') === 'win95' ? 'light' : 'dark';
       }
-      function shine() {
-        brand.classList.remove('is-shine');
+      function glitch() {
+        brand.classList.remove('is-glitch');
         void brand.offsetWidth;
-        brand.classList.add('is-shine');
+        brand.classList.add('is-glitch');
       }
       var snack = document.querySelector('#devSnack .snackbar__box'), snackTimer = 0;
       function hideSnack() { window.clearTimeout(snackTimer); snack.classList.remove('is-open'); }
@@ -976,9 +976,9 @@
       }
       snack.querySelector('button').addEventListener('click', hideSnack);
       var clicks = 0, lastClick = 0;
-      brand.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') shine(); });
+      brand.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') glitch(); });
       brand.addEventListener('click', function () {
-        shine();
+        glitch();
         var now = Date.now();
         clicks = now - lastClick > 1500 ? 1 : clicks + 1;
         lastClick = now;

@@ -166,20 +166,45 @@ body::before {
 .nav__inner { max-width: var(--dash-w); margin: 0 auto; padding: 18px var(--dash-pad) 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .nav__h { font-weight: 400; }
 .nav__brand {
-  position: relative; overflow: hidden;
   display: flex; align-items: center; gap: 0.35em; min-height: 46px; margin-left: -6px; padding: 2px 8px 2px 6px;
   font-family: var(--font-pixel-cjk); font-size: 1.7rem; line-height: 1.2; color: inherit;
   background: none; border: 0; border-radius: var(--radius); cursor: pointer;
   -webkit-user-select: none; user-select: none; touch-action: manipulation;
 }
-/* reflective sweep on hover / click: hard-edged stripes, no soft gradient */
-.nav__brand::after {
-  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 60%; pointer-events: none; opacity: 0;
-  background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.55) 20% 55%, transparent 55% 65%, rgba(255,255,255,0.3) 65% 80%, transparent 80%);
+/* bad-signal glitch on hover / click: the logo jumps sideways in hard steps while torn strips of it flash orange and green. Plays once. */
+.nav__logo, .nav__name { position: relative; }
+.nav__logo::before, .nav__logo::after,
+.nav__name::before, .nav__name::after { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.nav__logo::before, .nav__logo::after { content: ""; background: url("images/logo.png") 0 0 / 100% 100% no-repeat; }
+.nav__name::before, .nav__name::after { content: "UMIN"; text-shadow: none; }
+.nav__name::before { color: var(--accent); }
+.nav__name::after { color: #6FE3A1; }
+.nav__brand.is-glitch :is(.nav__logo, .nav__name) { animation: glitch-shake 0.45s step-end; }
+.nav__brand.is-glitch :is(.nav__logo, .nav__name)::before { animation: glitch-a 0.45s step-end; }
+.nav__brand.is-glitch :is(.nav__logo, .nav__name)::after { animation: glitch-b 0.45s step-end; }
+@keyframes glitch-shake {
+  0%, 100% { transform: none; }
+  15% { transform: translateX(-0.07em); }
+  35% { transform: translateX(0.11em); }
+  55% { transform: translateX(-0.04em); }
+  75% { transform: translateX(0.04em); }
 }
-.nav__brand.is-shine::after { animation: brand-shine 0.45s linear; }
-@keyframes brand-shine { from { opacity: 1; transform: translateX(-100%); } to { opacity: 1; transform: translateX(200%); } }
-.nav__logo { width: 0.9em; height: 0.9em; margin-top: 0.1em; }   /* as tall as the letters beside it; smooth scaling, since it is drawn below its pixel size */
+@keyframes glitch-a {
+  0%   { opacity: 1; clip-path: inset(10% 0 65% 0); transform: translateX(-0.22em); }
+  25%  { opacity: 1; clip-path: inset(55% 0 20% 0); transform: translateX(0.2em); }
+  50%  { opacity: 1; clip-path: inset(30% 0 45% 0); transform: translateX(-0.15em); }
+  75%  { opacity: 1; clip-path: inset(70% 0 8% 0);  transform: translateX(0.15em); }
+  100% { opacity: 0; }
+}
+@keyframes glitch-b {
+  0%   { opacity: 1; clip-path: inset(60% 0 15% 0); transform: translateX(0.22em); }
+  25%  { opacity: 1; clip-path: inset(15% 0 60% 0); transform: translateX(-0.2em); }
+  50%  { opacity: 1; clip-path: inset(75% 0 5% 0);  transform: translateX(0.15em); }
+  75%  { opacity: 1; clip-path: inset(35% 0 45% 0); transform: translateX(-0.12em); }
+  100% { opacity: 0; }
+}
+.nav__logo img { display: block; width: 100%; height: 100%; }
+.nav__logo { flex: none; width: 0.9em; height: 0.9em; margin-top: 0.1em; }   /* as tall as the letters beside it; smooth scaling, since it is drawn below its pixel size */
 @media (max-width: 960px) {   /* the phone layout keeps the larger face */
   .nav__brand { gap: 12px; }
   .nav__logo { width: 46px; height: 46px; margin-top: 0; image-rendering: pixelated; }
@@ -693,7 +718,7 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
-  .nav__brand.is-shine::after { animation: none; }
+  .nav__brand.is-glitch :is(.nav__logo, .nav__name), .nav__brand.is-glitch :is(.nav__logo, .nav__name)::before, .nav__brand.is-glitch :is(.nav__logo, .nav__name)::after { animation: none; }
   .id-line { animation: none; }
   .nav__brand:hover { filter: brightness(1.25); }
   .btn:hover, .btn:active, .btn-icon:hover, .btn-icon:active, .tile:hover, .tile:active, .stat--open:hover, .stat--open:active, .proj--open:hover, .proj--open:active { transform: none; }
