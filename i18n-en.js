@@ -91,6 +91,11 @@ window.UMIN_EN = {
   "2019.02 - 2020.07": "Feb 2019 - Jul 2020",
   "品牌官網規劃、網站資訊架構與 UI 設計": "Led brand identity and website design, including art direction, photography, and copywriting.",
 
+  /* project list */
+  "設計專案": "Design projects",
+  "野生動物救傷": "Wildlife Secure",
+  "B2B RWD 系統設計": "B2B responsive system",
+
   /* E.SUN */
   "玉山證券 App｜股票下單&投顧引流設計": "E.SUN Securities App | Stock trading & advisory funnel",
   "參與證券 App 核心交易與投資服務體驗設計，涵蓋下單流程優化、投顧專區整合，結合使用者回饋與產品數據，改善金融服務的操作體驗與資訊架構。": "Designed the core trading and investment experience of a securities app, including order flow improvements and an integrated advisory hub, using user feedback and product data to improve usability and information architecture.",

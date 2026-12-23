@@ -425,7 +425,7 @@ body::before {
 
 /* ---- work history: title on the left, timeline on the right ---- */
 .work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 32px 48px; align-items: start; width: 100%; max-width: 1360px; margin: 0 auto; }
-#m-work .modal__kicker { font-size: 0.95rem; }
+:is(#m-work, #m-projects) .modal__kicker { font-size: 0.95rem; }
 .work__sum { display: flex; align-items: center; gap: 12px; margin-top: 20px; font-family: var(--font-pixel-cjk); font-size: 1.1rem; line-height: 1.4; }
 .jobs { list-style: none; margin: 0; padding: 0; }
 .job { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: 8px 32px; padding: 0 0 30px 34px; }
@@ -441,6 +441,18 @@ body::before {
 .job__list li:empty { display: none; }   /* lines the English resume leaves out */
 .job__list li:is(:only-child, :first-child:has(+ :empty:last-child)) { padding-left: 0; }   /* a single line needs no bullet */
 .job__list li:is(:only-child, :first-child:has(+ :empty:last-child))::before { display: none; }
+
+/* ---- project list: same timeline, one box per project; only the ones with an arrow open ---- */
+.job--proj { display: block; padding-bottom: 14px; }
+.job--proj::before { top: calc(50% - 13px); }   /* square sits level with the box (box centre minus half the gap below) */
+.job--proj:not(:last-child)::after { top: calc(50% - 7px); bottom: calc(-50% + 7px); }
+.job--proj:last-child::before { top: calc(50% - 6px); }
+.proj { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; padding: 14px 20px; font: inherit; font-family: var(--font-pixel-cjk); text-align: left; color: var(--ink); background: transparent; border: 2px solid var(--line); border-radius: 0; }
+.proj--open { box-shadow: var(--shadow); cursor: pointer; transition: transform 0.08s var(--ease), filter 0.15s var(--ease); }
+.proj--open:hover { transform: translate(1px, 1px); filter: brightness(1.12); }
+.proj--open:active { transform: translate(3px, 3px); }
+.proj__year { font-size: 0.85rem; color: var(--ink-mid); }
+.proj__name { display: flex; flex-direction: column; gap: 2px; font-size: 1.35rem; line-height: 1.4; }
 
 /* ---- external-link confirm dialog ---- */
 .modal--confirm[hidden] { display: none; }
@@ -479,6 +491,8 @@ body::before {
   .work, .job { grid-template-columns: minmax(0, 1fr); }
   .job { grid-template-rows: none; padding-left: 28px; }
   .job__list { grid-column: 1; grid-row: auto; }
+  .proj { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; padding: 12px 14px; }
+  .proj__name { font-size: 1.15rem; }
   .slide, .slide--text .checklist { grid-template-columns: minmax(0, 1fr); }
   .slide { grid-template-rows: none; align-content: start; min-height: 0; gap: 22px; }
   .slide--text .checklist { gap: 16px; }
@@ -565,6 +579,7 @@ body::before {
 
 [data-theme="win95"] .modal__panel { background: #C0C0C0; }
 [data-theme="win95"] .modal__bar { background: #000080; backdrop-filter: none; border-bottom: 0; margin: 3px 3px 0; padding: 0 12px; }
+[data-theme="win95"] .proj--open { background: #C0C0C0; border-color: var(--raised-bd); box-shadow: var(--raised); }
 [data-theme="win95"] .modal__kicker { color: #FFFFFF; }
 [data-theme="win95"] .modal__scroll { background: #FFFFFF; margin: 3px; border: 2px solid; border-color: var(--sunken-bd); }
 [data-theme="win95"] :is(.deck__tab, .deck__tab:hover, .deck__letter) { color: #FFFFFF; }
@@ -594,5 +609,5 @@ body::before {
   .nav__brand.is-shine::after { animation: none; }
   .id-line { animation: none; }
   .nav__brand:hover { filter: brightness(1.25); }
-  .btn:hover, .btn:active, .btn-icon:hover, .btn-icon:active, .tile:hover, .tile:active, .stat--open:hover, .stat--open:active { transform: none; }
+  .btn:hover, .btn:active, .btn-icon:hover, .btn-icon:active, .tile:hover, .tile:active, .stat--open:hover, .stat--open:active, .proj--open:hover, .proj--open:active { transform: none; }
 }

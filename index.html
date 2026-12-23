@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=67" />
+  <link rel="stylesheet" href="style.css?v=68" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -109,10 +109,11 @@
           <span class="stat__txt">年產品設計經驗</span>
           <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
         </button>
-        <div class="stat">
+        <button type="button" class="stat stat--open" data-modal="m-projects">
           <span class="pixel-num stat__num"><span data-scramble>10</span><sup class="stat__plus">+</sup></span>
           <span class="stat__txt">個設計專案</span>
-        </div>
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
       </div>
     </section>
 
@@ -272,6 +273,45 @@
               <ul class="job__list">
                 <li>品牌官網規劃、網站資訊架構與 UI 設計</li>
               </ul>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 設計專案列表（首頁「10+ 個設計專案」點開）。要放在案例彈窗前面，案例才會疊在它上面 -->
+  <div class="modal" id="m-projects" hidden>
+    <div class="modal__scrim" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="m-projects-t">
+      <div class="modal__bar">
+        <span class="modal__kicker">設計專案</span>
+        <button class="btn-icon modal__close" aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="modal__scroll" tabindex="0" role="region" aria-labelledby="m-projects-t">
+        <div class="work">
+          <div class="work__head">
+            <h2 class="modal__title" id="m-projects-t">設計專案</h2>
+            <p class="work__sum"><span class="pixel-num stat__num">10<sup class="stat__plus">+</sup></span> <span>個設計專案</span></p>
+          </div>
+          <ol class="jobs">
+            <li class="job job--proj">
+              <button type="button" class="proj proj--open" data-modal="m-esun"><span class="pixel-num proj__year">2026</span><span class="proj__name"><span>玉山證券 App</span><span class="job__role">股票下單&amp;投顧引流設計</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </li>
+            <li class="job job--proj">
+              <button type="button" class="proj proj--open" data-modal="m-aiot"><span class="pixel-num proj__year">2026</span><span class="proj__name"><span>AIoT 跨平台生態系</span><span class="job__role">安防系統與智慧工地</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </li>
+            <li class="job job--proj">
+              <button type="button" class="proj proj--open" data-modal="m-forestry"><span class="pixel-num proj__year">2023</span><span class="proj__name"><span>社區林業</span><span class="job__role">前後台設計</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </li>
+            <li class="job job--proj">
+              <div class="proj"><span class="pixel-num proj__year">2023</span><span class="proj__name"><span>野生動物救傷</span><span class="job__role">B2B RWD 系統設計</span></span></div>
+            </li>
+            <li class="job job--proj">
+              <button type="button" class="proj proj--open" data-modal="m-nft"><span class="pixel-num proj__year">2022</span><span class="proj__name"><span>NFT交易平台</span><span class="job__role">UX研究</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </li>
+            <li class="job job--proj">
+              <button type="button" class="proj proj--open" data-confirm-external="https://www.gian-tw.com/about"><span class="pixel-num proj__year">2020</span><span class="proj__name"><span>匠家具</span><span class="job__role">品牌前台設計</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </li>
           </ol>
         </div>
@@ -688,7 +728,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=12"></script>
+  <script src="i18n-en.js?v=13"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1014,11 +1054,11 @@
         var from = m.deck && document.querySelector('.modal--deck.is-open');
         m.hidden = false;
         if (from) {
-          // 從上一個專案接過來：直接換頁不淡入，關閉後焦點回到首頁對應的卡片
+          // 從上一個專案接過來：直接換頁不淡入，關閉後焦點回到對應的卡片（專案列表開著就回列表）
           m.classList.add('is-open');
           from.classList.remove('is-open');
           from.hidden = true;
-          m.returnFocus = document.querySelector('.dash [data-modal="' + id + '"]');
+          m.returnFocus = document.querySelector('#m-projects.is-open [data-modal="' + id + '"]') || document.querySelector('.dash [data-modal="' + id + '"]');
         } else {
           m.returnFocus = document.activeElement;
           requestAnimationFrame(function () { m.classList.add('is-open'); syncScrollLock(); });
