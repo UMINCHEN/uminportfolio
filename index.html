@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=78" />
+  <link rel="stylesheet" href="style.css?v=79" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -179,6 +179,45 @@
             <figcaption class="ph__name">hero-portrait.jpg</figcaption>
             <span class="ph__desc">形象照 / 工作照</span>
           </figure>
+        </section>
+
+        <!-- 學習經歷在左、工作經歷在右，共用一條時間軸；中間是開始的年份，新到舊 -->
+        <section class="slide slide--text slide--axis" hidden>
+          <h3 class="case__h">學經歷</h3>
+          <div class="slide__text">
+            <p class="axis__heads"><span>學習經歷</span><span>工作經歷</span></p>
+            <ol class="axis">
+              <li class="axis__row">
+                <span class="pixel-num axis__year">2026</span>
+                <div class="axis__item axis__item--r"><h4 class="axis__name">玉山證券</h4><p class="axis__meta"><span class="job__role">產品經理</span><span class="pixel-num axis__date">2026.08 - 2026.12</span></p></div>
+              </li>
+              <li class="axis__row">
+                <span class="pixel-num axis__year">2024</span>
+                <div class="axis__item axis__item--r"><h4 class="axis__name">昇銳智慧科技</h4><p class="axis__meta"><span class="job__role">產品設計師</span><span class="pixel-num axis__date">2024.02 - 2026.06</span></p></div>
+              </li>
+              <li class="axis__row">
+                <span class="pixel-num axis__year">2023</span>
+                <div class="axis__item axis__item--r"><h4 class="axis__name">崧旭資訊</h4><p class="axis__meta"><span class="job__role">UI/UX 設計師</span><span class="pixel-num axis__date">2023.02 - 2024.02</span></p></div>
+              </li>
+              <li class="axis__row">
+                <div class="axis__item axis__item--l"><h4 class="axis__name">UXTW 實戰營</h4><p class="axis__meta"><span class="job__role">台灣使用者經驗設計協會</span><span class="pixel-num axis__date">2022</span></p></div>
+                <span class="pixel-num axis__year">2022</span>
+                <div class="axis__item axis__item--r"><h4 class="axis__name">台灣設計研究院 (TDRI)</h4><p class="axis__meta"><span class="job__role">設計研究助理 (兼職)</span><span class="pixel-num axis__date">2022.02 - 2022.11</span></p></div>
+              </li>
+              <li class="axis__row">
+                <div class="axis__item axis__item--l"><h4 class="axis__name">成功大學</h4><p class="axis__meta"><span class="job__role">碩士｜創意產業研究所 - 互動設計組</span><span class="pixel-num axis__date">2020 - 2022</span></p></div>
+                <span class="pixel-num axis__year">2020</span>
+              </li>
+              <li class="axis__row">
+                <span class="pixel-num axis__year">2019</span>
+                <div class="axis__item axis__item--r"><h4 class="axis__name">匠家具</h4><p class="axis__meta"><span class="job__role">UI/UX 設計師</span><span class="pixel-num axis__date">2019.02 - 2020.07</span></p></div>
+              </li>
+              <li class="axis__row">
+                <div class="axis__item axis__item--l"><h4 class="axis__name">高雄科技大學</h4><p class="axis__meta"><span class="job__role">學士｜工業設計系</span><span class="pixel-num axis__date">2014 - 2018</span></p></div>
+                <span class="pixel-num axis__year">2014</span>
+              </li>
+            </ol>
+          </div>
         </section>
 
         <section class="slide slide--text" hidden>
@@ -769,7 +808,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=19"></script>
+  <script src="i18n-en.js?v=20"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1

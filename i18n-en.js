@@ -70,6 +70,14 @@ window.UMIN_EN = {
 
   /* work experience：文字照英文履歷；英文履歷條列較少，沒有對應的那條留空字串，畫面會自動隱藏 */
   "工作經歷": "Work experience",
+  "學經歷": "Background",
+  "學習經歷": "Education",
+  "UXTW 實戰營": "UXTW Workshop",
+  "台灣使用者經驗設計協會": "Taiwan User Experience Design Association",
+  "成功大學": "National Cheng Kung University",
+  "碩士｜創意產業研究所 - 互動設計組": "M.A. in Creative Industries Design, Interaction Design group",
+  "高雄科技大學": "National Kaohsiung University of Science and Technology",
+  "學士｜工業設計系": "B.A. in Industrial Design",
   "2026.08 - 2026.12": "Aug 2026 - Dec 2026",
   "玉山證券": "E.SUN Securities",
   "產品經理": "Product Manager",
