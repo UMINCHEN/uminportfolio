@@ -45,7 +45,7 @@ window.UMIN_EN = {
   "感謝閱讀!": "Thanks for reading!",
   "看看更多專案吧": "Take a look at more projects",
   "下一個專案": "Next project",
-  "背景與挑戰": "Challenge",
+  "專案背景": "Background",
   "我的任務": "My role",
   "設計方案": "Design solutions",
   "成果與影響": "Impact",
@@ -103,7 +103,7 @@ window.UMIN_EN = {
   /* E.SUN */
   "玉山證券 App｜股票下單&投顧引流設計": "E.SUN Securities App | Stock trading & advisory funnel",
   "參與證券 App 核心交易與投資服務體驗設計，涵蓋下單流程優化、投顧專區整合，結合使用者回饋與產品數據，改善金融服務的操作體驗與資訊架構。": "Designed the core trading and investment experience of a securities app, including order flow improvements and an integrated advisory hub, using user feedback and product data to improve usability and information architecture.",
-  "背景與挑戰｜整合交易與投資服務體驗": "Challenge｜Bringing trading and investment services together",
+  "專案背景｜整合交易與投資服務體驗": "Background｜Bringing trading and investment services together",
   "負責新推出的玉山證券APP第一版上線與維運，並主導跨單位新需求。": "Owned the launch and upkeep of the first version of the new E.SUN Securities app, and led new cross-department requirements.",
   "App 第一版上線畫面": "First release screens",
   "我的任務｜優化核心交易與投資服務體驗": "My role｜Improving core trading and investment flows",
@@ -127,7 +127,7 @@ window.UMIN_EN = {
 
   /* AIoT */
   "AIoT 跨平台生態系｜安防系統與智慧工地": "AIoT Cross-Platform Ecosystem | Security & smart construction",
-  "背景與挑戰｜跨平台、跨設備的複雜產品生態": "Challenge｜A complex ecosystem across platforms and devices",
+  "專案背景｜跨平台、跨設備的複雜產品生態": "Background｜A complex ecosystem across platforms and devices",
   "產品涵蓋 Web、Desktop、App 與不同類型的監控設備，使用者需要在多平台完成設備設定、即時監控、事件處理與權限管理。隨著產品線擴張，各系統的操作邏輯與元件逐漸產生差異，因此除了單一功能設計，也需要建立能跨產品延伸的整體架構。": "The product spans Web, Desktop, App and many kinds of surveillance devices. Users set up devices, monitor live, handle events and manage permissions across platforms. As the line grew, logic and components drifted apart, so it needed a shared structure across products, not just single features.",
   "跨平台、跨設備產品生態示意": "Cross-platform, cross-device ecosystem",
   "我的任務｜讓複雜系統變得可理解、可操作": "My role｜Making a complex system clear and usable",
@@ -157,7 +157,7 @@ window.UMIN_EN = {
 
   /* Community Forestry */
   "社區林業｜前後台設計": "Community Forestry | Web & admin design",
-  "背景與挑戰｜兼顧民眾、管理者與無障礙需求": "Challenge｜Serving the public, admins and accessibility",
+  "專案背景｜兼顧民眾、管理者與無障礙需求": "Background｜Serving the public, admins and accessibility",
   "網站包含大量政策與計畫資訊，前台需協助民眾快速找到內容，後台則需支援資料管理，同時符合政府網站無障礙規範。": "The site holds a lot of policy and program information. The public site must help people find it fast, the admin side must support content management, and both must meet government accessibility rules.",
   "政策與計畫資訊情境示意": "Policy and program information",
   "我的任務｜建立前後台資訊架構": "My role｜Information architecture, front and back",
@@ -174,7 +174,7 @@ window.UMIN_EN = {
   /* NFT */
   "NFT交易平台｜UX研究": "NFT Marketplace | UX research",
   "NFT交易平台": "NFT Marketplace",
-  "背景與挑戰｜交易前的信任問題": "Challenge｜Trust before the transaction",
+  "專案背景｜交易前的信任問題": "Background｜Trust before the transaction",
   "NFT 資訊分散且專業門檻高，使用者真正的困難不只是「如何購買」，而是如何判斷項目的可信度與價值。": "NFT information is scattered and technical. The hard part is not how to buy, but how to judge whether a project is credible and worth it.",
   "交易信任情境示意": "Trust in transactions",
   "我的任務｜找出影響決策的關鍵資訊": "My role｜Finding what drives decisions",
