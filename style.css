@@ -208,7 +208,7 @@ body::before {
 }
 .dash__col { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
 .dash__row { display: grid; gap: 8px; }
-.dash__row--stats { flex: none; grid-template-columns: 1fr 1fr; }
+.dash__row--stats { flex: none; grid-template-columns: 1fr 1fr; container-type: inline-size; }
 .dash__row--minor { flex: 1.15 1 0; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
 .dash .ph { flex: 1; min-height: 0; border: 0; padding: 12px; gap: 8px; }
 
@@ -248,7 +248,7 @@ body::before {
 .tile--sm .ph::before { width: 32px; height: 32px; }
 .tile--sm .ph__desc { display: none; }
 
-.stat { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 10px 16px; border: 2px solid var(--line); box-shadow: var(--shadow); font-family: var(--font-pixel-cjk); font-size: 1.1rem; line-height: 1.4; }
+.stat { position: relative; display: flex; white-space: nowrap; align-items: center; gap: 2px 12px; padding: 10px 16px; border: 2px solid var(--line); box-shadow: var(--shadow); font-family: var(--font-pixel-cjk); font-size: 1.1rem; line-height: 1.4; }
 .stat::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--corner-studs); }
 .stat__num { position: relative; top: 0.08em; font-size: 1em; color: var(--accent); }   /* same size as the label; the pixel digits sit high in their box */
 .stat__plus { font-size: 0.65em; line-height: 0; vertical-align: 0.55em; margin-left: 1px; }
@@ -257,6 +257,7 @@ body::before {
 @media (min-width: 521px) {
   :root[lang="en"] .tile--sm .tile__cap { font-size: clamp(0.8rem, 1.05vw, 1.05rem); line-height: 1.3; min-height: 0; }
   :root[lang="en"] .tile--sm .tile__sub { font-size: 0.85em; }
+  :root[lang="en"] .stat { font-size: clamp(0.8rem, 2.9cqi, 1.1rem); }   /* always one line, however narrow the column */
 }
 
 /* dark <-> win95 cross-fade */
@@ -275,6 +276,9 @@ body::before {
   .tile--wide .tile__cap { padding-left: clamp(12px, 1.4vw, 20px); padding-right: clamp(12px, 1.4vw, 20px); }
   .tile--wide .tile__name { flex: 1; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
   .tile--wide .tile__sub { margin-left: auto; }   /* subtitle sits right, next to the arrow */
+  /* English is too long for one line: title over subtitle, both left-aligned */
+  :root[lang="en"] .tile--wide .tile__name { flex-direction: column; align-items: flex-start; }
+  :root[lang="en"] .tile--wide .tile__sub { margin-left: 0; }
   .win__foot { align-items: flex-end; }
   .dash { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); }   /* smaller photo, more room for projects */
   /* small row is 2/3 of its former height; the two large tiles take the rest */
@@ -445,6 +449,8 @@ body::before {
   .win__foot { flex-direction: column; align-items: stretch; }
   .win__foot .btn { justify-content: center; }
   .stat { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 14px; font-size: 1rem; letter-spacing: 0; }
+  :root[lang="en"] .dash__row--stats { grid-template-columns: 1fr; }   /* phones: one stat per row so the label stays on one line */
+  :root[lang="en"] .stat { flex-direction: row; align-items: center; }
   .dash__row--minor { grid-template-columns: 1fr; }
   .tile.tile--sm .ph { aspect-ratio: 16 / 9; }
   .tile--sm .tile__cap { padding-left: 20px; padding-right: 20px; min-height: 0; }
