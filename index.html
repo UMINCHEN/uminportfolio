@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=66" />
+  <link rel="stylesheet" href="style.css?v=67" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -104,10 +104,11 @@
         </div>
       </div>
       <div class="dash__row dash__row--stats">
-        <div class="stat">
+        <button type="button" class="stat stat--open" data-modal="m-work">
           <span class="pixel-num stat__num"><span data-years data-scramble>5</span><sup class="stat__plus">+</sup></span>
           <span class="stat__txt">年產品設計經驗</span>
-        </div>
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
         <div class="stat">
           <span class="pixel-num stat__num"><span data-scramble>10</span><sup class="stat__plus">+</sup></span>
           <span class="stat__txt">個設計專案</span>
@@ -214,6 +215,66 @@
             </div>
           </div>
         </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- 工作經歷（首頁「5+ 年產品設計經驗」點開） -->
+  <div class="modal" id="m-work" hidden>
+    <div class="modal__scrim" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="m-work-t">
+      <div class="modal__bar">
+        <span class="modal__kicker">工作經歷</span>
+        <button class="btn-icon modal__close" aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="modal__scroll" tabindex="0" role="region" aria-labelledby="m-work-t">
+        <div class="work">
+          <div class="work__head">
+            <h2 class="modal__title" id="m-work-t">工作經歷</h2>
+            <p class="work__sum"><span class="pixel-num stat__num"><span data-years>5</span><sup class="stat__plus">+</sup></span> <span>年產品設計經驗</span></p>
+          </div>
+          <ol class="jobs">
+            <li class="job">
+              <p class="pixel-num job__date">2026.08 - 2026.12</p>
+              <h3 class="job__h"><span>玉山證券</span><span class="job__role">產品經理</span></h3>
+              <ul class="job__list">
+                <li>主責股票下單與投顧引流功能，整合跨部門需求、2,000+ 筆用戶評論分析及產品發布流程，推動產品優化與每週版本更新。</li>
+              </ul>
+            </li>
+            <li class="job">
+              <p class="pixel-num job__date">2024.02 - 2026.06</p>
+              <h3 class="job__h"><span>昇銳智慧科技</span><span class="job__role">產品設計師</span></h3>
+              <ul class="job__list">
+                <li>負責 0-1 AIoT 跨平台 B2B 產品（Web、Desktop、App）設計，推動 6 項產品落地</li>
+                <li>規劃 LLM AI 功能並設計對話流程</li>
+                <li>設計多設備、多層級權限與即時監控儀表板，整合高頻資料，優化資訊呈現與跨設備操作效率</li>
+                <li>建立跨平台設計系統，將色票語意化、深淺模式與共用元件庫，統一 6 項產品設計規範，降低 30% 開發成本</li>
+              </ul>
+            </li>
+            <li class="job">
+              <p class="pixel-num job__date">2023.02 - 2024.02</p>
+              <h3 class="job__h"><span>崧旭資訊</span><span class="job__role">UI/UX 設計師</span></h3>
+              <ul class="job__list">
+                <li>B2G業務系統前後台 / RWD網頁設計 (GIS)</li>
+                <li>客戶需求訪談與設計提案</li>
+              </ul>
+            </li>
+            <li class="job">
+              <p class="pixel-num job__date">2022.02 - 2022.11</p>
+              <h3 class="job__h"><span>台灣設計研究院 (TDRI)</span><span class="job__role">設計研究助理 (兼職)</span></h3>
+              <ul class="job__list">
+                <li>中英文文獻分析、訪談資料分析</li>
+              </ul>
+            </li>
+            <li class="job">
+              <p class="pixel-num job__date">2019.02 - 2020.07</p>
+              <h3 class="job__h"><span>匠家具</span><span class="job__role">UI/UX 設計師</span></h3>
+              <ul class="job__list">
+                <li>品牌官網規劃、網站資訊架構與 UI 設計</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
       </div>
     </div>
   </div>
@@ -627,7 +688,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=11"></script>
+  <script src="i18n-en.js?v=12"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1

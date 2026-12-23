@@ -255,11 +255,17 @@ body::before {
 .stat__num { position: relative; top: 0.08em; font-size: 1em; color: var(--accent); }   /* same size as the label; the pixel digits sit high in their box */
 .stat__plus { font-size: 0.65em; line-height: 0; vertical-align: 0.55em; margin-left: 1px; }
 
+/* the experience stat opens the work history, so it presses like a tile */
+.stat--open { min-width: 0; margin: 0; text-align: left; letter-spacing: inherit; color: var(--ink); background: transparent; border-radius: 0; cursor: pointer; transition: transform 0.08s var(--ease), filter 0.15s var(--ease); }
+.stat--open:hover { transform: translate(1px, 1px); filter: brightness(1.12); }
+.stat--open:active { transform: translate(3px, 3px); }
+.stat--open > .ico { margin-left: auto; }
+
 /* English runs longer: smaller captions on the three small tiles so they do not crowd out the images */
 @media (min-width: 521px) {
   :root[lang="en"] .tile--sm .tile__cap { font-size: clamp(0.8rem, 1.05vw, 1.05rem); line-height: 1.3; min-height: 0; }
   :root[lang="en"] .tile--sm .tile__sub { font-size: 0.85em; }
-  :root[lang="en"] .stat { font-size: clamp(0.8rem, 2.9cqi, 1.1rem); }   /* always one line, however narrow the column */
+  :root[lang="en"] .stat { gap: 2px 8px; padding-left: 12px; padding-right: 12px; font-size: clamp(0.72rem, 2.6cqi, 1.1rem); }   /* always one line, however narrow the column */
 }
 
 /* dark <-> win95 cross-fade */
@@ -417,6 +423,25 @@ body::before {
 }
 @media (min-width: 961px) and (prefers-reduced-motion: reduce) { .slide .case__h::before { background-image: url('images/pixel-star.png?v=2'); } }
 
+/* ---- work history: title on the left, timeline on the right ---- */
+.work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 32px 48px; align-items: start; width: 100%; max-width: 1360px; margin: 0 auto; }
+#m-work .modal__kicker { font-size: 0.95rem; }
+.work__sum { display: flex; align-items: center; gap: 12px; margin-top: 20px; font-family: var(--font-pixel-cjk); font-size: 1.1rem; line-height: 1.4; }
+.jobs { list-style: none; margin: 0; padding: 0; }
+.job { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: 8px 32px; padding: 0 0 30px 34px; }
+.job::before { content: ""; position: absolute; left: 0; top: 0.5em; z-index: 1; width: 12px; height: 12px; background: var(--accent); box-shadow: 2px 2px 0 var(--accent-deep); }
+.job:not(:last-child)::after { content: ""; position: absolute; left: 5px; top: 0.5em; bottom: -0.5em; width: 2px; background: var(--line); }
+.job:last-child { padding-bottom: 0; }
+.job__date { grid-column: 1; font-size: 0.7rem; line-height: 1.8; color: var(--ink-mid); word-spacing: -0.4em; }
+.job__h { grid-column: 1; display: flex; flex-direction: column; gap: 4px; font-family: var(--font-pixel-cjk); font-size: 1.35rem; font-weight: 400; line-height: 1.4; }
+.job__role { font-size: 1rem; color: var(--ink-dim); }
+.job__list { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 8px; }
+.job__list li { position: relative; padding-left: 18px; line-height: 1.75; }
+.job__list li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 6px; height: 6px; background: var(--ink-dim); }
+.job__list li:empty { display: none; }   /* lines the English resume leaves out */
+.job__list li:is(:only-child, :first-child:has(+ :empty:last-child)) { padding-left: 0; }   /* a single line needs no bullet */
+.job__list li:is(:only-child, :first-child:has(+ :empty:last-child))::before { display: none; }
+
 /* ---- external-link confirm dialog ---- */
 .modal--confirm[hidden] { display: none; }
 .modal--confirm { display: flex; align-items: center; justify-content: center; padding: 24px; }
@@ -451,6 +476,9 @@ body::before {
   .tile .ph { aspect-ratio: 16 / 9; }
   .tile--sm .ph { aspect-ratio: 1; }
   .modal__scroll { padding: 24px 20px 32px; }
+  .work, .job { grid-template-columns: minmax(0, 1fr); }
+  .job { grid-template-rows: none; padding-left: 28px; }
+  .job__list { grid-column: 1; grid-row: auto; }
   .slide, .slide--text .checklist { grid-template-columns: minmax(0, 1fr); }
   .slide { grid-template-rows: none; align-content: start; min-height: 0; gap: 22px; }
   .slide--text .checklist { gap: 16px; }
@@ -475,6 +503,8 @@ body::before {
   :root[lang="en"] .id-line { font-size: clamp(0.6rem, calc(100cqi / 22.5), 1rem); }   /* button sits below, so the line gets the full width */
   .win__foot .btn { justify-content: center; }
   .stat { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 14px; font-size: 1rem; letter-spacing: 0; }
+  .stat--open > .ico { position: absolute; top: 18px; right: 14px; }
+  :root[lang="en"] .stat--open > .ico { position: static; }
   :root[lang="en"] .dash__row--stats { grid-template-columns: 1fr; }   /* phones: one stat per row so the label stays on one line */
   :root[lang="en"] .stat { flex-direction: row; align-items: center; }
   .dash__row--minor { grid-template-columns: 1fr; }
@@ -564,5 +594,5 @@ body::before {
   .nav__brand.is-shine::after { animation: none; }
   .id-line { animation: none; }
   .nav__brand:hover { filter: brightness(1.25); }
-  .btn:hover, .btn:active, .btn-icon:hover, .btn-icon:active, .tile:hover, .tile:active { transform: none; }
+  .btn:hover, .btn:active, .btn-icon:hover, .btn-icon:active, .tile:hover, .tile:active, .stat--open:hover, .stat--open:active { transform: none; }
 }
