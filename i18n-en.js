@@ -37,6 +37,16 @@ window.UMIN_EN = {
   "匠家具": "Gian Furniture",
   "官方網站": " Website",
 
+  /* slide pages */
+  "目錄": "Contents",
+  "上一頁": "Previous",
+  "下一頁": "Next",
+  "背景與挑戰": "Challenge",
+  "我的任務": "My role",
+  "設計行動": "Design actions",
+  "成果與影響": "Impact",
+  "成果與追蹤": "Outcome",
+
   /* about */
   "經歷與優勢": "Experience & strengths",
   "關閉": "Close",
@@ -80,7 +90,7 @@ window.UMIN_EN = {
   "數據追蹤 / 使用者回饋": "Data tracking / user feedback",
 
   /* AIoT */
-  "AIoT 跨平台生態系｜安防與智慧工地": "AIoT Cross-Platform Ecosystem | Security & smart construction",
+  "AIoT 跨平台生態系｜安防系統與智慧工地": "AIoT Cross-Platform Ecosystem | Security & smart construction",
   "背景與挑戰｜跨平台、跨設備的複雜產品生態": "Challenge｜A complex ecosystem across platforms and devices",
   "產品涵蓋 Web、Desktop、App 與不同類型的監控設備，使用者需要在多平台完成設備設定、即時監控、事件處理與權限管理。隨著產品線擴張，各系統的操作邏輯與元件逐漸產生差異，因此除了單一功能設計，也需要建立能跨產品延伸的整體架構。": "The product spans Web, Desktop, App and many kinds of surveillance devices. Users set up devices, monitor live, handle events and manage permissions across platforms. As the line grew, logic and components drifted apart, so it needed a shared structure across products, not just single features.",
   "跨平台、跨設備產品生態示意": "Cross-platform, cross-device ecosystem",
@@ -91,6 +101,7 @@ window.UMIN_EN = {
   "權限設計：釐清角色、設備與資料關係": "Permissions: clarifying roles, devices and data",
   "面對不同客戶、組織層級與使用角色，我先拆解「誰能看到什麼、控制什麼、管理什麼」，整理角色、設備與資料範圍之間的關係。": "With different clients, org levels and roles, I first broke down who can see, control and manage what, then mapped how roles, devices and data relate.",
   "將複雜權限轉換為可理解的設定流程與介面層級，讓管理者能快速確認不同角色的操作範圍，也避免使用者接觸到不屬於自身權限的設備與資訊。": "I turned complex permissions into a clear setup flow and interface hierarchy, so admins can check each role's reach at a glance and users never touch devices or data outside their rights.",
+  "權限設定畫面": "Permission settings",
   "監控與告警：縮短從發現到處理的流程": "Monitoring & alerts: from detection to action, faster",
   "監控情境需要同時處理大量即時影像、設備狀態與異常事件，因此設計重點不是顯示更多資訊，而是協助操作者快速判斷「現在需要處理什麼」。": "Operators juggle live video, device status and incidents at once, so the goal was not showing more, but helping them decide what needs attention now.",
   "我重新整理儀表板資訊層級，將即時狀態、異常事件與設備資訊集中呈現，並建立從 發現異常 → 查看事件 → 確認設備 → 執行處置 的操作流程，降低在不同頁面間切換的成本。": "I restructured the dashboard to bring live status, incidents and device info together, with one flow: spot → review event → check device → act. Less jumping between pages.",
@@ -98,9 +109,11 @@ window.UMIN_EN = {
   "LLM 功能：讓 AI 進入既有工作流程": "LLM features: AI inside existing workflows",
   "LLM 並非獨立聊天室，而是作為既有監控與管理流程的輔助工具。": "The LLM is not a separate chat room but a helper within monitoring and management tasks.",
   "我從實際任務出發，定義 AI 可以協助查詢、摘要與操作的位置，並設計提示、回覆與操作回饋方式，讓使用者能以自然語言取得系統資訊，同時保留必要的操作確認與系統狀態，避免 AI 回覆與實際設備操作脫節。": "Starting from real tasks, I defined where AI helps with search, summaries and actions, and designed prompts, replies and feedback. Users ask in natural language, while confirmations and system status keep AI answers in step with real devices.",
+  "LLM 功能畫面": "LLM feature screens",
   "Design System：統一多產品的設計與開發規則": "Design System: one set of rules for many products",
   "因產品橫跨 Web、Desktop、App 與不同專案，早期各產品存在元件與視覺規則不一致的問題。": "Across Web, Desktop, App and several projects, early products had inconsistent components and visual rules.",
   "我建立跨產品 Design System，包含語意化色票、深淺模式、狀態規則與共用元件，並與工程端確認可重複使用的實作方式，使新功能能直接沿用既有規則，而非每次重新設計與開發。": "I built a cross-product Design System with semantic color tokens, light and dark modes, state rules and shared components, and agreed reusable implementation with engineers, so new features build on it instead of starting over.",
+  "語意化色票 / 共用元件": "Semantic colors / shared components",
   "成果與影響｜從單一介面延伸為產品系統": "Impact｜From single screens to a product system",
   "Design System 逐步套用至多項產品，減少重複設計與前端實作成本，估計降低約": "The Design System rolled out to multiple products, reducing duplicate design and front-end work and cutting an estimated",
   "開發與迭代成本。同時建立可延伸的權限、設備與告警架構，使後續智慧工地與其他 AIoT 情境能沿用既有設計規則。": "of development and iteration cost. It also set up an extensible structure for permissions, devices and alerts that smart construction and other AIoT scenarios can reuse.",
