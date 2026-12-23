@@ -398,6 +398,9 @@ body::before {
 .deck__foot { flex: none; display: flex; align-items: center; gap: 14px; padding: 13px 24px 15px; border-top: 2px solid var(--line); }
 .deck__count { margin-right: auto; white-space: nowrap; font-size: 0.8rem; color: var(--ink-mid); }
 .deck__prev .ico { transform: scaleX(-1); }
+@media (min-width: 961px) {   /* 桌機：翻頁鈕在左下，頁碼小一號靠右 */
+  .deck__count { order: 1; margin: 0 0 0 auto; font-size: 0.65rem; word-spacing: -0.5em; }
+}
 
 /* 桌機內頁：標題跟內文疊在左欄、整組上下置中；圖片吃滿高度；橘條換成旋轉的像素星星，段落名（｜前）只留給目錄 */
 @media (min-width: 961px) {
