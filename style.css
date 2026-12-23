@@ -176,7 +176,7 @@ body::before {
 .nav__logo::before, .nav__logo::after,
 .nav__name::before, .nav__name::after { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .nav__logo::before, .nav__logo::after { content: ""; background: url("images/logo.png") 0 0 / 100% 100% no-repeat; }
-.nav__name::before, .nav__name::after { content: "UMIN"; text-shadow: none; }
+.nav__name::before, .nav__name::after { content: ""; }
 .nav__name::before { color: var(--accent); }
 .nav__name::after { color: #6FE3A1; }
 .nav__brand.is-glitch :is(.nav__logo, .nav__name) { animation: glitch-shake 0.45s step-end; }
@@ -209,7 +209,18 @@ body::before {
   .nav__brand { gap: 12px; }
   .nav__logo { width: 46px; height: 46px; margin-top: 0; image-rendering: pixelated; }
 }
-.nav__name { font-family: 'IBM Plex Mono', var(--font-pixel-cjk); font-weight: 700; font-size: 1.08em; color: var(--ink); text-shadow: 2px 2px 0 var(--accent-deep); }   /* 1.08em: Plex capitals are a little shorter, this keeps them level with the face */
+/* UMIN wordmark: slab letters cut into eight horizontal bars, drawn as a mask so the theme and the glitch can colour it.
+   Two drawings, so the bars land on whole pixels: 2px bars + 1px gaps (23px tall), and 1px + 1px on phones (15px tall).
+   The 1px top margin keeps an odd height off half pixels when it is centred. */
+.nav__name {
+  --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 95.5 23'%3E%3Cpath d='M0 0h10v2h-10zM13 0h10v2h-10zM0 3h10v2h-10zM13 3h10v2h-10zM3 6h5v2h-5zM15 6h5v2h-5zM3 9h5v2h-5zM15 9h5v2h-5zM3 12h5v2h-5zM15 12h5v2h-5zM3 15h5v2h-5zM15 15h5v2h-5zM3.5 18h16v2h-16zM6 21h11v2h-11zM25.5 0h8.5v2h-8.5zM44 0h8.5v2h-8.5zM25.5 3h9.5v2h-9.5zM43 3h9.5v2h-9.5zM28.5 6h7.5v2h-7.5zM42 6h7.5v2h-7.5zM28.5 9h8.5v2h-8.5zM41 9h8.5v2h-8.5zM28.5 12h5v2h-5zM34.5 12h9v2h-9zM44.5 12h5v2h-5zM28.5 15h5v2h-5zM35.5 15h7v2h-7zM44.5 15h5v2h-5zM25.5 18h8v2h-8zM36.7 18h4.6v2h-4.6zM44.5 18h8v2h-8zM25.5 21h8v2h-8zM37.9 21h2.2v2h-2.2zM44.5 21h8v2h-8zM55 0h14v2h-14zM55 3h14v2h-14zM59.5 6h5v2h-5zM59.5 9h5v2h-5zM59.5 12h5v2h-5zM59.5 15h5v2h-5zM55 18h14v2h-14zM55 21h14v2h-14zM71.5 0h8.5v2h-8.5zM85.5 0h10v2h-10zM71.5 3h10v2h-10zM85.5 3h10v2h-10zM74.5 6h8.5v2h-8.5zM87.5 6h5v2h-5zM74.5 9h10v2h-10zM87.5 9h5v2h-5zM74.5 12h5v2h-5zM80.3 12h12.2v2h-12.2zM74.5 15h5v2h-5zM81.8 15h10.7v2h-10.7zM71.5 18h11v2h-11zM83.5 18h9v2h-9zM71.5 21h11v2h-11zM85.1 21h7.4v2h-7.4z'/%3E%3C/svg%3E");
+  flex: none; width: 95.5px; height: 23px; margin-top: 1px; line-height: 1; color: var(--ink); -webkit-text-fill-color: transparent;
+}
+.nav__name i, .nav__name::before, .nav__name::after { background: currentColor; -webkit-mask: var(--mark) 0 0 / 100% 100% no-repeat; mask: var(--mark) 0 0 / 100% 100% no-repeat; }
+.nav__name i { position: absolute; inset: 0; }
+@media (max-width: 640px) {
+  .nav__name { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62.28 15'%3E%3Cpath d='M0 0h6.52v1h-6.52zM8.48 0h6.52v1h-6.52zM0 2h6.52v1h-6.52zM8.48 2h6.52v1h-6.52zM1.96 4h3.26v1h-3.26zM9.78 4h3.26v1h-3.26zM1.96 6h3.26v1h-3.26zM9.78 6h3.26v1h-3.26zM1.96 8h3.26v1h-3.26zM9.78 8h3.26v1h-3.26zM1.96 10h3.26v1h-3.26zM9.78 10h3.26v1h-3.26zM2.28 12h10.43v1h-10.43zM3.91 14h7.17v1h-7.17zM16.63 0h5.54v1h-5.54zM28.7 0h5.54v1h-5.54zM16.63 2h6.2v1h-6.2zM28.04 2h6.2v1h-6.2zM18.59 4h4.89v1h-4.89zM27.39 4h4.89v1h-4.89zM18.59 6h5.54v1h-5.54zM26.74 6h5.54v1h-5.54zM18.59 8h3.26v1h-3.26zM22.5 8h5.87v1h-5.87zM29.02 8h3.26v1h-3.26zM18.59 10h3.26v1h-3.26zM23.15 10h4.57v1h-4.57zM29.02 10h3.26v1h-3.26zM16.63 12h5.22v1h-5.22zM23.93 12h3v1h-3zM29.02 12h5.22v1h-5.22zM16.63 14h5.22v1h-5.22zM24.72 14h1.43v1h-1.43zM29.02 14h5.22v1h-5.22zM35.87 0h9.13v1h-9.13zM35.87 2h9.13v1h-9.13zM38.8 4h3.26v1h-3.26zM38.8 6h3.26v1h-3.26zM38.8 8h3.26v1h-3.26zM38.8 10h3.26v1h-3.26zM35.87 12h9.13v1h-9.13zM35.87 14h9.13v1h-9.13zM46.63 0h5.54v1h-5.54zM55.76 0h6.52v1h-6.52zM46.63 2h6.52v1h-6.52zM55.76 2h6.52v1h-6.52zM48.59 4h5.54v1h-5.54zM57.07 4h3.26v1h-3.26zM48.59 6h6.52v1h-6.52zM57.07 6h3.26v1h-3.26zM48.59 8h3.26v1h-3.26zM52.37 8h7.96v1h-7.96zM48.59 10h3.26v1h-3.26zM53.35 10h6.98v1h-6.98zM46.63 12h7.17v1h-7.17zM54.46 12h5.87v1h-5.87zM46.63 14h7.17v1h-7.17zM55.5 14h4.83v1h-4.83z'/%3E%3C/svg%3E"); width: 62.28px; height: 15px; }
+}
 .nav__tools { display: flex; gap: 18px; }
 .btn--sq { width: 46px; height: 46px; padding: 0; justify-content: center; }
 .btn--sq .ico { width: 20px; height: 20px; }
@@ -662,7 +673,7 @@ body::before {
 }
 [data-theme="win95"] body::before,
 [data-theme="win95"] :is(.tile, .stat, .confirm-box)::after { display: none; }
-[data-theme="win95"] :is(.win__hi, .tile__title, .nav__name) { text-shadow: none; }
+[data-theme="win95"] :is(.win__hi, .tile__title) { text-shadow: none; }
 [data-theme="win95"] .nav__name { color: #FFFFFF; }
 
 [data-theme="win95"] :is(.win, .tile, .stat, .confirm-box) { background: #C0C0C0; border-color: var(--raised-bd); box-shadow: var(--raised); }
