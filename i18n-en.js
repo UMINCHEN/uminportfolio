@@ -84,7 +84,7 @@ window.UMIN_EN = {
 
   /* work experience：文字照英文履歷；英文履歷條列較少，沒有對應的那條留空字串，畫面會自動隱藏 */
   "工作經歷": "Work experience",
-  "學經歷": "Background",
+  "經歷": "Background",
   "學習經歷": "Education",
   "UXTW 實戰營": "UXTW Workshop",
   "台灣使用者經驗設計協會": "Taiwan User Experience Design Association",
