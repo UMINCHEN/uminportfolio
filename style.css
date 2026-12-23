@@ -392,6 +392,8 @@ body::before {
 .modal--deck .modal__close { grid-column: 3; justify-self: end; }
 /* 頂列文字同一個字級：專案名 = 目錄 = S/T/A/R；太長就換行，不截字 */
 .modal--deck .modal__kicker { font-size: 0.95rem; line-height: 1.4; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+.modal__kicker-sub { margin-left: 0.6em; color: var(--ink-mid); }
+[data-theme="win95"] .modal__kicker-sub { color: #C0C0C0; }
 .deck__toc { display: flex; align-self: stretch; margin-bottom: -2px; }
 .deck__tab {
   display: flex; align-items: center; justify-content: center; gap: 9px; padding: 4px 18px 0;

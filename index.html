@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=72" />
+  <link rel="stylesheet" href="style.css?v=73" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -770,7 +770,7 @@
       function translate(scope) {
         var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT), node;
         while ((node = walker.nextNode())) {
-          if (node.parentNode.closest('script, style, .case__h')) continue;
+          if (node.parentNode.closest('script, style, .case__h, .modal--deck .modal__kicker')) continue;
           var zh = originalText(node);
           if (!Object.prototype.hasOwnProperty.call(EN, zh.trim())) continue;
           zhText.set(node, zh);
@@ -788,12 +788,23 @@
         });
       }
       // 內頁標題拆成「段落名｜」和主標兩段，桌機只顯示主標（目錄仍用段落名）
-      var heads = Array.prototype.slice.call(document.querySelectorAll('.case__h'));
+      var heads = Array.prototype.slice.call(document.querySelectorAll('.case__h, .modal--deck .modal__kicker'));
       heads.forEach(function (h) { h.dataset.zh = h.textContent.trim(); });
       function renderHeads() {
         heads.forEach(function (h) {
           var text = toLang(h.dataset.zh), cut = text.indexOf('｜');
           h.textContent = '';
+          // 頂列專案名：不顯示｜，副標改灰字
+          if (h.classList.contains('modal__kicker')) {
+            var parts = text.split(/\s*[｜|]\s*/);   // 英文版用半形 |
+            h.appendChild(document.createTextNode(parts.length > 1 ? parts[0] + ' ' : text));
+            if (parts.length > 1) {
+              var sub = h.appendChild(document.createElement('span'));
+              sub.className = 'modal__kicker-sub';
+              sub.textContent = parts[1];
+            }
+            return;
+          }
           if (cut > -1) {
             var sec = h.appendChild(document.createElement('span'));
             sec.className = 'case__sec';
