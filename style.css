@@ -259,7 +259,6 @@ body::before {
 .stat--open { min-width: 0; margin: 0; text-align: left; letter-spacing: inherit; color: var(--ink); background: transparent; border-radius: 0; cursor: pointer; transition: transform 0.08s var(--ease), filter 0.15s var(--ease); }
 .stat--open:hover { transform: translate(1px, 1px); filter: brightness(1.12); }
 .stat--open:active { transform: translate(3px, 3px); }
-.stat--open > .ico { margin-left: auto; }
 
 /* English runs longer: smaller captions on the three small tiles so they do not crowd out the images */
 @media (min-width: 521px) {
@@ -596,8 +595,6 @@ body::before {
   :root[lang="en"] .id-line { font-size: clamp(0.6rem, calc(100cqi / 22.5), 1rem); }   /* button sits below, so the line gets the full width */
   .win__foot .btn { justify-content: center; }
   .stat { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 14px; font-size: 1rem; letter-spacing: 0; }
-  .stat--open > .ico { position: absolute; top: 18px; right: 14px; }
-  :root[lang="en"] .stat--open > .ico { position: static; }
   :root[lang="en"] .dash__row--stats { grid-template-columns: 1fr; }   /* phones: one stat per row so the label stays on one line */
   :root[lang="en"] .stat { flex-direction: row; align-items: center; }
   .dash__row--minor { grid-template-columns: 1fr; }
