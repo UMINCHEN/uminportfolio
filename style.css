@@ -363,7 +363,7 @@ body::before {
 .slide__text { min-width: 0; font-size: clamp(1rem, 1.3vw, 1.45rem); }
 .slide__text > :first-child { margin-top: 0; }
 .slide__text > :last-child, .slide__text p:last-child { margin-bottom: 0; }
-.slide .ph--wide { width: 100%; margin: 0; max-height: max(200px, calc(100vh - 320px)); }
+.slide .ph--wide { width: 100%; margin: 0; aspect-ratio: 3 / 2; max-height: max(200px, calc(100vh - 290px)); }
 .slide--cover { grid-template-rows: 1fr; }
 .slide--cover .case__p { margin-top: 28px; }
 .ph--photo.has-img > img { object-fit: cover; object-position: center 25%; }
