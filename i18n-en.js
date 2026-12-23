@@ -35,6 +35,7 @@ window.UMIN_EN = {
   "前後台設計": "Web & admin design",
   "品牌官網主視覺": "Brand website key visual",
   "匠家具": "Gian Furniture",
+  "匠家具｜品牌前台設計": "Gian Furniture | Brand website design",
 
   /* slide pages */
   "目錄": "Contents",
