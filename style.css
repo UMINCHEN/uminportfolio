@@ -381,6 +381,8 @@ body::before {
 
 .modal--deck .modal__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 20px; }
 .modal--deck .modal__close { grid-column: 3; justify-self: end; }
+/* 頂列文字同一個字級：專案名 = 目錄 = S/T/A/R；太長就換行，不截字 */
+.modal--deck .modal__kicker { font-size: 0.95rem; line-height: 1.4; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .deck__toc { display: flex; align-self: stretch; margin-bottom: -2px; }
 .deck__tab {
   display: flex; align-items: center; justify-content: center; gap: 9px; padding: 4px 18px 0;
@@ -390,7 +392,7 @@ body::before {
 .deck__tab:hover { color: var(--ink); }
 .deck__tab[aria-current] { color: var(--ink); border-bottom-color: var(--accent); }
 .deck__tab:focus-visible { outline-offset: -4px; }
-.deck__letter { font-family: var(--font-pixel); font-size: 0.8em; color: var(--accent); }
+.deck__letter { font-family: var(--font-pixel); font-size: 1em; color: var(--accent); }
 .deck__foot { flex: none; display: flex; align-items: center; gap: 14px; padding: 13px 24px 15px; border-top: 2px solid var(--line); }
 .deck__count { margin-right: auto; white-space: nowrap; font-size: 0.8rem; color: var(--ink-mid); }
 .deck__prev .ico { transform: scaleX(-1); }
@@ -461,6 +463,7 @@ body::before {
   .step { grid-template-columns: 1fr; gap: 10px; }
   .step__n { justify-self: start; }
   .deck__tab { flex-direction: column; gap: 5px; padding: 6px 2px; font-size: 0.8rem; }
+  .modal--deck .modal__kicker { font-size: 0.8rem; }
   .deck__foot { gap: 10px; padding: 11px 20px 14px; }
   .deck__foot .btn { gap: 5px; padding: 14px 10px; font-size: 0.9rem; }
   .deck__count { font-size: 0.65rem; word-spacing: -0.5em; }
