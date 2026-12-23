@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=76" />
+  <link rel="stylesheet" href="style.css?v=77" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -952,7 +952,6 @@
         else select();
       });
 
-      var nav = document.getElementById('nav');
       // 圖片自動顯示：images/ 裡有和佔位符同名的檔案就換上，副檔名不限、- 和 _ 通用
       var EXTS = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'PNG', 'JPG', 'JPEG'];
       function fillImages(root) {
@@ -978,19 +977,6 @@
         });
       }
       fillImages(document.querySelector('.dash'));
-
-      var lastScrollY = window.scrollY;
-      var navHideAt = 64;
-      window.addEventListener('scroll', function () {
-        if (document.body.classList.contains('no-scroll')) return;
-        var y = window.scrollY;
-        if (y <= navHideAt || y < lastScrollY) {
-          nav.classList.remove('nav--hidden');
-        } else if (y > lastScrollY) {
-          nav.classList.add('nav--hidden');
-        }
-        lastScrollY = y;
-      }, { passive: true });
 
       // 簡報式內頁：一個 .slide 一頁；目錄取自各頁 h3「｜」前的段落名，data-star 會加上 S / T / A / R
       function setupDeck(m) {
@@ -1088,12 +1074,12 @@
         if (lock) {
           lockedY = window.scrollY;
           document.body.style.top = -lockedY + 'px';
+          document.body.style.setProperty('--locked-y', lockedY + 'px');   // 小彈窗後面的導航列也要留在原位
           document.body.classList.add('no-scroll');
         } else {
           document.body.classList.remove('no-scroll');
           document.body.style.top = '';
           window.scrollTo({ top: lockedY, behavior: 'instant' });
-          lastScrollY = lockedY;
         }
       }
       function openModal(id) {
