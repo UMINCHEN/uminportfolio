@@ -838,8 +838,8 @@
       var tiles = Array.prototype.slice.call(document.querySelectorAll('.dash .tile'));
       Array.prototype.forEach.call(document.querySelectorAll('.modal--deck'), function (m) {
         var at = tiles.findIndex(function (t) { return t.getAttribute('data-modal') === m.id; });
-        if (!tiles[at + 1]) return;   // 匠家具是最後一個、只有一頁，不加結尾頁
-        var card = tiles[at + 1].cloneNode(true);   // 關於我不在卡片裡（at = -1），接第一個專案
+        if (at < 0 || !tiles[at + 1]) return;   // 關於我看完就結束；匠家具是最後一個、只有一頁。都不加結尾頁
+        var card = tiles[at + 1].cloneNode(true);
         card.className = 'tile tile--wide slide__next';
         var end = document.createElement('section');
         end.className = 'slide slide--cover slide--end';
@@ -1050,6 +1050,7 @@
         var scroll = m.querySelector('.modal__scroll');
         var toc = document.createElement('nav'), foot = document.createElement('div');
         var chapters = [], current = 0;
+        var hasEnd = !!m.querySelector('.slide--end');
         toc.className = 'deck__toc';
         toc.setAttribute('aria-label', '目錄');
         slides.forEach(function (slide, i) {
@@ -1114,12 +1115,13 @@
           scroll.scrollTop = 0;
           count.textContent = (current + 1) + ' / ' + slides.length;
           prev.disabled = current === 0 && !m.prevDeck;
-          nextLabel.textContent = current === slides.length - 1 ? '下一個專案' : '下一頁';
+          next.disabled = current === slides.length - 1 && !hasEnd;
+          nextLabel.textContent = current === slides.length - 1 && hasEnd ? '下一個專案' : '下一頁';
           translate(nextLabel);
           // 焦點所在的按鈕被停用、或跟著上一頁被藏起來時，移到可用的翻頁鈕，才能繼續用鍵盤操作
-          if (focused === document.body || focused.disabled || focused.closest('[hidden]')) (next.hidden ? prev : next).focus();
+          if (focused === document.body || focused.disabled || focused.closest('[hidden]')) (next.hidden || next.disabled ? prev : next).focus();
           chapters.forEach(function (c, n) {
-            var end = n + 1 < chapters.length ? chapters[n + 1].start : slides.length - 1;   // 結尾頁不屬於任何段落
+            var end = n + 1 < chapters.length ? chapters[n + 1].start : slides.length - (hasEnd ? 1 : 0);   // 結尾頁不屬於任何段落
             if (current >= c.start && current < end) c.btn.setAttribute('aria-current', 'true');
             else c.btn.removeAttribute('aria-current');
           });
