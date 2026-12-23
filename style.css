@@ -376,6 +376,7 @@ body::before {
 .slide--cover .case__p { margin-top: 28px; }
 .ph--photo.has-img > img { object-fit: cover; object-position: center 25%; }
 .slide__hint { margin-top: 20px; font-family: var(--font-pixel-cjk); font-size: 1.1em; color: var(--ink-mid); }
+.kaomoji { display: inline-block; white-space: nowrap; }
 .slide__next { width: 100%; }
 .slide__next .ph { aspect-ratio: 16 / 9; max-height: max(180px, calc(100vh - 340px)); border: 0; }
 .slide--text { grid-template-columns: minmax(0, 1fr); gap: 52px; align-items: start; }
