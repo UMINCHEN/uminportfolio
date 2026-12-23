@@ -364,7 +364,9 @@ body::before {
   width: 100%; max-width: 1600px; min-height: 100%; margin: 0 auto;
 }
 .slide[hidden] { display: none; }
-.slide .case__h { grid-column: 1 / -1; }
+.slide .case__h { grid-column: 1 / -1; position: relative; padding-left: calc(1.15em + 10px); border-left: 0; }
+.slide .case__h::before { content: ''; position: absolute; left: 0; top: 0; flex: none; width: 1.15em; height: 1.15em; margin-top: 0.15em; background: url('images/pixel-star.gif?v=2') center / contain no-repeat; image-rendering: pixelated; }   /* spinning pixel star before every slide title */
+@media (prefers-reduced-motion: reduce) { .slide .case__h::before { background-image: url('images/pixel-star.png?v=2'); } }
 .slide__text { min-width: 0; font-size: clamp(1rem, 1.3vw, 1.45rem); }
 .slide__text > :first-child { margin-top: 0; }
 .slide__text > :last-child, .slide__text p:last-child { margin-bottom: 0; }
@@ -426,14 +428,13 @@ body::before {
   .slide:not(.slide--cover):not(.slide--text) > .case__h { grid-column: 1; grid-row: 2; margin: 0 0 28px; }
   .slide:not(.slide--cover):not(.slide--text) > .slide__text { grid-column: 1; grid-row: 3; }
   .slide:not(.slide--cover):not(.slide--text) > .ph--wide { grid-column: 2; grid-row: 1 / -1; max-height: max(200px, calc(100vh - 230px)); }
-  .slide .case__h { display: flex; align-items: flex-start; gap: 12px; padding-left: 0; border-left: 0; font-size: clamp(1.25rem, 1.8vw, 1.75rem); text-wrap: balance; }
-  .slide .case__h::before { content: ''; flex: none; width: 1.15em; height: 1.15em; margin-top: 0.15em; background: url('images/pixel-star.gif?v=2') center / contain no-repeat; image-rendering: pixelated; }
+  .slide .case__h { display: flex; align-items: flex-start; gap: 12px; padding-left: 0; font-size: clamp(1.25rem, 1.8vw, 1.75rem); text-wrap: balance; }
+  .slide .case__h::before { position: static; }
   .case__sec { display: none; }
 }
 @media (min-width: 961px) and (max-width: 1199px) {   /* 窄桌機：左欄給寬一點，長內文才放得下 */
   .slide:not(.slide--cover):not(.slide--text) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 32px; }
 }
-@media (min-width: 961px) and (prefers-reduced-motion: reduce) { .slide .case__h::before { background-image: url('images/pixel-star.png?v=2'); } }
 
 /* ---- work history: title on the left, timeline on the right ---- */
 .work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 32px 48px; align-items: start; width: 100%; max-width: 1360px; margin: 0 auto; }
