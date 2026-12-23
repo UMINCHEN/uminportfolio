@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=70" />
+  <link rel="stylesheet" href="style.css?v=71" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -983,13 +983,20 @@
           toc.appendChild(btn);
           chapters.push({ name: name, start: i, btn: btn });
         });
-        m.querySelector('.modal__kicker').insertAdjacentElement('afterend', toc);
 
         foot.className = 'deck__foot';
         foot.innerHTML = '<span class="pixel-num deck__count" role="status"></span>' +
           '<button type="button" class="btn deck__prev"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span>上一頁</span></button>' +
           '<button type="button" class="btn deck__next"><span>下一頁</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>';
         scroll.insertAdjacentElement('afterend', foot);
+        // 目錄位置：桌機在底部工具列最左邊，手機維持在頂列
+        var wide = window.matchMedia('(min-width: 961px)');
+        function placeToc() {
+          if (wide.matches) foot.insertBefore(toc, foot.firstChild);
+          else m.querySelector('.modal__kicker').insertAdjacentElement('afterend', toc);
+        }
+        placeToc();
+        wide.addEventListener('change', placeToc);
         var count = foot.querySelector('.deck__count');
         var prev = foot.querySelector('.deck__prev'), next = foot.querySelector('.deck__next');
         prev.addEventListener('click', function () { go(current - 1); });
