@@ -407,7 +407,7 @@ body::before {
 .deck__foot { flex: none; display: flex; align-items: center; gap: 14px; padding: 13px 24px 15px; border-top: 2px solid var(--line); }
 .deck__count { margin-right: auto; white-space: nowrap; font-size: 0.8rem; color: var(--ink-mid); }
 .deck__prev .ico { transform: scaleX(-1); }
-.deck__foot[hidden] { display: none; }
+.deck__foot[hidden], .deck__foot .btn[hidden] { display: none; }
 /* 翻頁鈕：字跟目錄同大，箭頭跟字同大 */
 .deck__foot .btn .ico { width: 1em; height: 1em; }
 @media (min-width: 961px) {   /* 底部工具列整排 13px */

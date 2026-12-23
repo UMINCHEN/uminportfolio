@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=77" />
+  <link rel="stylesheet" href="style.css?v=78" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -719,6 +719,19 @@
     </div>
   </div>
 
+  <!-- 翻頁要換專案前先確認 -->
+  <div class="modal modal--confirm" id="m-next" hidden>
+    <div class="modal__scrim" data-close></div>
+    <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="m-next-t" aria-describedby="m-next-d">
+      <h3 id="m-next-t" class="confirm-box__title">系統訊息</h3>
+      <p id="m-next-d" class="confirm-box__desc">要前往下一個專案嗎？</p>
+      <div class="confirm-box__actions">
+        <button type="button" class="btn" data-close data-focus>取消</button>
+        <button type="button" class="btn btn--primary" id="nextGo">確定</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Email 彈窗：電腦沒有設定郵件程式時，mailto 會沒反應，所以提供三種寄法 -->
   <div class="modal modal--confirm" id="m-mail" hidden>
     <div class="modal__scrim" data-close></div>
@@ -756,7 +769,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=16"></script>
+  <script src="i18n-en.js?v=17"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1012,7 +1025,6 @@
           '<button type="button" class="btn deck__prev"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span>上一頁</span></button>' +
           '<button type="button" class="btn deck__next"><span>下一頁</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>';
         scroll.insertAdjacentElement('afterend', foot);
-        foot.hidden = slides.length === 1;   // 只有一頁就不需要翻頁列
         // 目錄位置：桌機在底部工具列最左邊，手機維持在頂列
         var wide = window.matchMedia('(min-width: 961px)');
         function placeToc() {
@@ -1023,13 +1035,23 @@
         wide.addEventListener('change', placeToc);
         var count = foot.querySelector('.deck__count');
         var prev = foot.querySelector('.deck__prev'), next = foot.querySelector('.deck__next');
-        prev.addEventListener('click', function () { go(current - 1); });
+        prev.addEventListener('click', function () { backward(); });
         next.addEventListener('click', function () { forward(); });
         var nextLabel = next.querySelector('span');
-        // 最後一頁再往下，就打開下一個專案
+        // 第一頁再往上：如果是從別的專案翻過來的，回到那個專案的最後一頁
+        function backward() {
+          if (current > 0) go(current - 1);
+          else if (m.prevDeck) openModal(m.prevDeck, true);
+        }
+        // 最後一頁再往下，確認後打開下一個專案
         function forward() {
           if (current < slides.length - 1) go(current + 1);
-          else { var more = slides[current].querySelector('.slide__next'); if (more) more.click(); }
+          else {
+            var more = slides[current].querySelector('.slide__next');
+            if (!more) return;
+            nextCard = more;
+            openModal('m-next');
+          }
         }
 
         function go(i) {
@@ -1038,11 +1060,11 @@
           slides.forEach(function (slide, n) { slide.hidden = n !== current; });
           scroll.scrollTop = 0;
           count.textContent = (current + 1) + ' / ' + slides.length;
-          prev.disabled = current === 0;
+          prev.disabled = current === 0 && !m.prevDeck;
           nextLabel.textContent = current === slides.length - 1 ? '下一個專案' : '下一頁';
           translate(nextLabel);
           // 焦點所在的按鈕被停用、或跟著上一頁被藏起來時，移到可用的翻頁鈕，才能繼續用鍵盤操作
-          if (focused === document.body || focused.disabled || focused.closest('[hidden]')) next.focus();
+          if (focused === document.body || focused.disabled || focused.closest('[hidden]')) (next.hidden ? prev : next).focus();
           chapters.forEach(function (c, n) {
             var end = n + 1 < chapters.length ? chapters[n + 1].start : slides.length - 1;   // 結尾頁不屬於任何段落
             if (current >= c.start && current < end) c.btn.setAttribute('aria-current', 'true');
@@ -1052,11 +1074,17 @@
         translate(toc);
         translate(foot);
         m.deck = {
-          first: function () { go(0); (foot.hidden ? m.querySelector('.modal__close') : next).focus(); },
+          // back = 從下一個專案退回來，停在最後一頁
+          open: function (back) {
+            foot.hidden = slides.length === 1 && !m.prevDeck;   // 只有一頁、也不是翻過來的，就不需要翻頁列
+            next.hidden = slides.length === 1;
+            go(back ? slides.length - 1 : 0);
+            (foot.hidden ? m.querySelector('.modal__close') : next.hidden ? prev : next).focus();
+          },
           // 簡報筆送出的是 PageUp / PageDown
           key: function (key, held) {
             if (key === 'ArrowRight' || key === 'PageDown') { if (!held || current < slides.length - 1) forward(); }   // 按住不放不會衝進下一個專案
-            else if (key === 'ArrowLeft' || key === 'PageUp') go(current - 1);
+            else if (key === 'ArrowLeft' || key === 'PageUp') { if (!held || current > 0) backward(); }
             else if (key === 'Home') go(0);
             else if (key === 'End') go(slides.length - 1);
             else return false;
@@ -1082,11 +1110,13 @@
           window.scrollTo({ top: lockedY, behavior: 'instant' });
         }
       }
-      function openModal(id) {
+      var nextCard = null;
+      function openModal(id, back) {
         var m = document.getElementById(id);
         if (!m) return;
         var from = m.deck && document.querySelector('.modal--deck.is-open');
         m.hidden = false;
+        if (m.deck && !back) m.prevDeck = from ? from.id : null;
         if (from) {
           // 從上一個專案接過來：直接換頁不淡入，關閉後焦點回到對應的卡片（專案列表開著就回列表）
           m.classList.add('is-open');
@@ -1100,7 +1130,7 @@
         fillImages(m);
         syncScrollLock();
         var closeBtn = m.querySelector('.modal__close, [data-focus]');
-        if (m.deck) m.deck.first();
+        if (m.deck) m.deck.open(back);
         else if (closeBtn) closeBtn.focus();
       }
       function closeModal(m) {
@@ -1119,6 +1149,11 @@
         Array.prototype.forEach.call(m.querySelectorAll('.modal__close, [data-close]'), function (x) {
           x.addEventListener('click', function () { closeModal(m); });
         });
+      });
+
+      document.getElementById('nextGo').addEventListener('click', function () {
+        closeModal(document.getElementById('m-next'));
+        nextCard.click();
       });
 
       var confirmUrlEl = document.getElementById('confirmUrl');
