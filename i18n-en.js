@@ -59,7 +59,7 @@ window.UMIN_EN = {
   "擅長 0-1 複雜數位產品設計與跨部門協作": "I specialize in 0-to-1 design of complex digital products and cross-team collaboration",
   "，能將商業目標與使用者需求轉化為具可落地的方案。": ", turning business goals and user needs into solutions that can actually be built.",
   "能力": "Skills",
-  "專長": "Expertise",
+  "專精": "Expertise",
   "興趣": "Interests",
   "語言": "Languages",
   "產品設計": "Product design",
