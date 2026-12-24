@@ -47,7 +47,7 @@
 - 大標題加像素浮凸 `text-shadow`（`--accent-deep` 深橘）。
 
 ## 3. 間距與容器
-- 儀表板寬 `--dash-w: 1440px`，左右 `--dash-pad: 28px`（手機 18px）。彈窗頂列高 `--nav-h: 64px`。緩動 `--ease: cubic-bezier(0.16,1,0.3,1)`。
+- 儀表板寬 `--dash-w: 1440px`，左右 `--dash-pad: 28px`（手機 18px）。彈窗頂列高 `--nav-h: 56px`（關閉鈕 40px）。緩動 `--ease: cubic-bezier(0.16,1,0.3,1)`。
 
 ## 4. 陰影（像素硬陰影）
 - `--shadow: 4px 4px 0 rgba(6,10,7,0.65)`（半透明深色、硬邊，用於深底）。

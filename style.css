@@ -43,7 +43,7 @@
   --cap-size:  clamp(1rem, 1.5vw, 1.35rem);   /* project titles, all tiles */
   --dash-w:    1440px;
   --dash-pad:  28px;
-  --nav-h:     64px;     /* modal bar */
+  --nav-h:     56px;     /* modal bar */
   --ease:      cubic-bezier(0.16, 1, 0.3, 1);
 
   --font-cjk:   "Noto Sans TC", system-ui, sans-serif;
