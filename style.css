@@ -378,7 +378,7 @@ body::before {
 }
 .modal__sub { display: block; margin-top: 0.4em; font-size: 0.5em; font-weight: 400; color: var(--ink-dim); }
 .modal__title-year { flex: none; white-space: nowrap; font-size: 0.42em; font-weight: 400; color: var(--ink-mid); }
-.case__h { font-size: clamp(1.25rem, 2.1vw, 1.9rem); font-weight: 900; line-height: 1.45; color: var(--ink); padding-left: 14px; border-left: 4px solid var(--accent); }
+.case__h { font-family: var(--font-pixel-cjk); font-size: clamp(1.35rem, 2.1vw, 1.9rem); font-weight: 400; line-height: 1.45; color: var(--ink); padding-left: 14px; border-left: 4px solid var(--accent); }
 .case__p { color: var(--ink); font-size: 1em; line-height: 1.85; margin-bottom: 12px; }
 .case__p strong { color: var(--accent); font-weight: 900; }
 
@@ -463,7 +463,7 @@ body::before {
   .slide:not(.slide--cover):not(.slide--text) > .case__h { grid-column: 1; grid-row: 2; margin: 0 0 28px; }
   .slide:not(.slide--cover):not(.slide--text) > .slide__text { grid-column: 1; grid-row: 3; }
   .slide:not(.slide--cover):not(.slide--text) > .ph--wide { grid-column: 2; grid-row: 1 / -1; max-height: max(200px, calc(100vh - 230px)); }
-  .slide .case__h { display: flex; align-items: flex-start; gap: 12px; padding-left: 0; font-size: clamp(1.25rem, 1.8vw, 1.75rem); text-wrap: balance; }
+  .slide .case__h { display: flex; align-items: flex-start; gap: 12px; padding-left: 0; font-size: clamp(1.35rem, 1.9vw, 1.85rem); text-wrap: balance; }
   .slide .case__h::before { position: static; }
   .case__sec { display: none; }
 }
@@ -518,7 +518,7 @@ body::before {
 .axis__item { grid-row: 1; min-width: 0; }
 .axis__item--l { grid-column: 1; text-align: right; }
 .axis__item--r { grid-column: 3; }
-.axis__name { font-family: var(--font-body); font-size: 1.15rem; font-weight: 700; line-height: 1.5; }
+.axis__name { font-family: var(--font-cjk); font-size: 1.15rem; font-weight: 700; line-height: 1.5; }
 .axis__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; line-height: 1.5; }
 .axis__item--l .axis__meta { flex-direction: row-reverse; }   /* mirrored: the role stays next to the axis side */
 .axis__date { font-size: 0.65rem; line-height: 1.8; color: var(--ink-mid); word-spacing: -0.4em; }
@@ -543,7 +543,7 @@ body::before {
 .info:last-child { border-bottom: 2px solid var(--line); }
 .info__h { margin: 0; font-family: var(--font-pixel-cjk); font-size: clamp(1.15rem, 1.6vw, 1.45rem); font-weight: 400; line-height: 1.4; color: var(--accent); }
 .info__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; }
-.info__name, .info__list--hobbies span { font-family: var(--font-pixel-cjk); font-size: clamp(1.15rem, 1.6vw, 1.45rem); font-weight: 400; line-height: 1.4; color: var(--ink); }
+.info__name, .info__list--hobbies span { font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 700; line-height: 1.5; color: var(--ink); }
 .info__name { margin: 0 0 2px; }
 .info__list--hobbies li { display: flex; align-items: center; gap: 12px; color: var(--ink); }
 .info__list--hobbies .ico { --s: clamp(28px, 5vh, 40px); flex: none; width: var(--s); height: var(--s); }   /* shrinks with the window so the page needs no scrollbar */
@@ -584,15 +584,15 @@ body::before {
 .how p { margin: 0; color: var(--ink); line-height: 1.7; }
 .steps { --arrow: 24px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px calc(var(--arrow) + 40px); }
 .steps--flow { grid-template-columns: minmax(0, 1fr) var(--arrow) minmax(0, 1fr) var(--arrow) minmax(0, 1fr); gap: 20px; }
-.steps__item { display: flex; align-items: center; justify-content: center; padding: clamp(12px, 2.4vh, 20px) 12px; border: 2px solid var(--line); font-family: var(--font-pixel-cjk); font-size: 1.1em; line-height: 1.4; text-align: center; color: var(--ink); }
-.steps--flow .steps__item { font-size: 1.25em; background: var(--surface); }
+.steps__item { display: flex; align-items: center; justify-content: center; padding: clamp(12px, 2.4vh, 20px) 12px; border: 2px solid var(--line); font-size: 1em; font-weight: 700; line-height: 1.5; text-align: center; word-break: keep-all; overflow-wrap: anywhere; color: var(--ink); }
+.steps--flow .steps__item { font-size: 1.15em; background: var(--surface); }
 .steps__arrow { display: flex; align-items: center; color: var(--accent); }
 .steps__arrow .ico { width: var(--arrow); height: var(--arrow); }
 @media (max-width: 640px) {
   .slide--text.slide--how .slide__text { gap: 32px; }
-  .steps { --arrow: 12px; gap: 16px; }
+  .steps { --arrow: 12px; gap: 10px; }
   .steps--flow { gap: 5px; }
-  .steps__item, .steps--flow .steps__item { padding: 12px 4px; font-size: 1rem; }
+  .steps__item, .steps--flow .steps__item { padding: 12px 3px; font-size: 0.95rem; }
 }
 @media (max-width: 360px) { .steps__item, .steps--flow .steps__item { padding-inline: 2px; font-size: 0.75rem; } }
 
