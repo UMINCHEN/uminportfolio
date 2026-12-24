@@ -55,6 +55,7 @@ window.UMIN_EN = {
   "經歷與優勢": "Experience & strengths",
   "關閉": "Close",
   "陳宥銘 Umin": "You-ming (Umin) Chen",
+  "產品設計師(UI/UX)": "Product Designer (UI/UX)",
   "哩賀！我具備跨 B2B／B2C 領域的設計經驗，涵蓋 AIoT 與金融產品，擅長 0-1 複雜產品設計與跨部門協作，能將商業目標與使用者需求轉化為具可落地的方案。": "Li-hó! I design across B2B and B2C, covering AIoT and financial products. I specialize in 0-to-1 design of complex products and cross-team collaboration, turning business goals and user needs into solutions that can actually be built.",
   "個人資訊": "Profile",
   "能力": "Skills",
