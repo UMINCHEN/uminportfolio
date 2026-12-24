@@ -85,6 +85,7 @@ window.UMIN_EN = {
   "實現設計": "Design",
   "驗證可行性": "Validate feasibility",
   "用競品分析、平台情境、功能架構、設計系統與開發確認收斂方案。": "I narrow down solutions through competitor analysis, platform context, feature architecture, the design system and developer reviews.",
+  "協作": "Collaboration",
   "我的工作風格": "My working style",
   "喜歡探索新技術與知識並與他人討論": "I enjoy exploring new technology and ideas and talking them through with others",
   "在社群發上問卷交流": "Community surveys",
