@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=1" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=106" />
+  <link rel="stylesheet" href="style.css?v=109" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -95,9 +95,9 @@
       <div class="win">
         <div class="win__bar">
           <span class="win__name">umin chen since 1996.exe</span>
-          <span class="win__ctrl"><svg class="ico" aria-hidden="true"><use href="#i-min"/></svg><svg class="ico" aria-hidden="true"><use href="#i-max"/></svg><button type="button" class="win__x" data-modal="m-photo" aria-label="關閉照片"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></span>
+          <span class="win__ctrl"><button type="button" class="win__x" id="winMin" aria-expanded="true" aria-controls="winPhoto" aria-label="縮小照片"><svg class="ico" aria-hidden="true"><use href="#i-min"/></svg></button><button type="button" class="win__x" id="winMax" data-modal="m-bio" aria-label="放大，打開關於我"><svg class="ico" aria-hidden="true"><use href="#i-max"/></svg></button><button type="button" class="win__x" data-modal="m-photo" aria-label="關閉照片"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></span>
         </div>
-        <div class="win__photo">
+        <div class="win__photo" id="winPhoto">
           <figure class="ph" data-name="hero-portrait.jpg">
             <figcaption class="ph__name">hero-portrait.jpg</figcaption>
             <span class="ph__desc">形象照 / 工作照</span>
@@ -110,6 +110,10 @@
           </div>
           <button type="button" class="btn" data-modal="m-bio">關於我 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
+      </div>
+      <!-- 照片視窗縮小後才露出 -->
+      <div class="vip" id="vip" hidden>
+        <button type="button" class="btn" data-confirm-external="https://www.youtube.com/watch?v=dQw4w9WgXcQ&amp;list=RDdQw4w9WgXcQ&amp;start_radio=1">前往 VIP 特區 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </div>
       <div class="dash__row dash__row--stats">
         <button type="button" class="stat stat--open" data-modal="m-work">
@@ -185,6 +189,8 @@
           <figure class="ph ph--wide ph--photo" data-name="hero-portrait.jpg">
             <figcaption class="ph__name">hero-portrait.jpg</figcaption>
             <span class="ph__desc">形象照 / 工作照</span>
+            <!-- 影像辨識框：位置是照片上的百分比，換照片要重抓 -->
+            <div class="detect" aria-hidden="true"><span class="detect__box"><span class="detect__tag">designer:umin</span></span></div>
           </figure>
         </section>
 
@@ -285,13 +291,53 @@
         <section class="slide slide--text slide--how" hidden>
           <h3 class="case__h">協作</h3>
           <div class="slide__text">
-            <div class="how how--fill">
-              <p>工作上我喜歡跟大家討論，吸收不同觀點、寫作分享想法並持續調整工作方式與交付內容。</p>
-              <ul class="steps">
-                <li class="steps__item">在社群發上問卷交流</li>
-                <li class="steps__item">LinkedIn 寫作</li>
-                <li class="steps__item">同事評價</li>
+            <div class="how how--shots">
+              <ul class="shots">
+                <li class="shots__item">
+                  <div class="ph" data-name="about-survey.jpg"><span class="ph__name">about-survey.jpg</span></div>
+                  <p class="shots__cap">在社群上發問卷交流</p>
+                </li>
+                <li class="shots__item">
+                  <div class="ph" data-name="about-linkedin.jpg"><span class="ph__name">about-linkedin.jpg</span></div>
+                  <p class="shots__cap">LinkedIn 寫作</p>
+                </li>
+                <li class="shots__item">
+                  <div class="ph" data-name="about-feedback.jpg"><span class="ph__name">about-feedback.jpg</span></div>
+                  <p class="shots__cap">同事評價</p>
+                </li>
               </ul>
+              <div class="say">
+                <img class="say__face" src="images/logo.png" alt="" width="88" height="88" />
+                <div class="say__body"><p class="say__bubble">工作上我喜歡跟大家討論，吸收不同觀點、寫作分享想法並持續調整工作方式與交付內容。</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide slide--text slide--how" hidden>
+          <h3 class="case__h">與我聯絡</h3>
+          <div class="slide__text">
+            <div class="how how--chat">
+              <div class="chat">
+                <div class="say">
+                  <img class="say__face" src="images/logo.png" alt="" width="88" height="88" />
+                  <div>
+                    <div class="say__body"><p class="say__bubble">哩賀! 謝謝你看到這裡。</p></div>
+                    <div class="say__body"><p class="say__bubble">我做過 AIoT、金融產品，擅長把模糊的需求變成能落地的設計。</p></div>
+                    <div class="say__body"><p class="say__bubble">想合作、想交流，或只是想打聲招呼，都歡迎找我!</p></div>
+                  </div>
+                </div>
+                <div class="chat__acts">
+                  <button type="button" class="btn btn--primary" data-modal="m-mail">寫信給我</button>
+                  <button type="button" class="btn" data-confirm-external="https://www.linkedin.com/in/uminchen/">LinkedIn</button>
+                  <button type="button" class="btn" data-confirm-external="https://drive.google.com/file/d/1GXfioWyQ6EBkZTVLCT1Z5Gu1c9mbMaPH/view?usp=drive_link">看履歷</button>
+                </div>
+              </div>
+              <div class="collage">
+                <div class="ph" data-name="about-contact-1.jpg"><span class="ph__name">about-contact-1.jpg</span></div>
+                <div class="ph" data-name="about-contact-2.jpg"><span class="ph__name">about-contact-2.jpg</span></div>
+                <div class="ph" data-name="about-contact-3.jpg"><span class="ph__name">about-contact-3.jpg</span></div>
+              </div>
             </div>
           </div>
         </section>
@@ -848,7 +894,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=42"></script>
+  <script src="i18n-en.js?v=44"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1236,6 +1282,16 @@
         closeModal(document.getElementById('m-next'));
         nextCard.click();
       });
+
+      // 照片視窗：縮小收起照片、露出 VIP 按鈕，再按一次還原；放大會還原並打開關於我
+      var winEl = document.querySelector('.win'), winMin = document.getElementById('winMin');
+      function setMin(on) {
+        winEl.classList.toggle('is-min', on);
+        document.getElementById('vip').hidden = !on;
+        winMin.setAttribute('aria-expanded', String(!on));
+      }
+      winMin.addEventListener('click', function () { setMin(!winEl.classList.contains('is-min')); });
+      document.getElementById('winMax').addEventListener('click', function () { setMin(false); });
 
       var confirmUrlEl = document.getElementById('confirmUrl');
       var confirmGo = document.getElementById('confirmGo');
