@@ -81,7 +81,7 @@ window.UMIN_EN = {
   "日語": "Japanese",
   "特質": "How I work",
   "我的設計流程": "My design process",
-  "定義規格": "Define specs",
+  "定義問題": "Define the problem",
   "實現設計": "Design",
   "驗證可行性": "Validate feasibility",
   "用競品分析、平台情境、功能架構、設計系統與開發確認收斂方案。": "I narrow down solutions through competitor analysis, platform context, feature architecture, the design system and developer reviews.",
