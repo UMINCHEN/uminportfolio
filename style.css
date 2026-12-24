@@ -90,7 +90,6 @@ body::before {
 
 /* ============================================================ ICONS ============================================================ */
 .ico { width: 1em; height: 1em; fill: currentColor; flex: none; }
-.ico--infinity { width: 2.2em; height: 1.2em; }
 
 /* ============================================================ BUTTONS (pixel, hard offset shadow) ============================================================ */
 .btn {
@@ -392,9 +391,6 @@ body::before {
 .checklist { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
 .checklist li { position: relative; padding-left: 26px; color: var(--ink); font-size: 1em; line-height: 1.7; }
 .checklist li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 12px; height: 12px; background: var(--accent); box-shadow: 2px 2px 0 var(--accent-deep); }
-.trait { display: flex; align-items: flex-start; gap: 16px; margin-top: 16px; margin-bottom: 16px; }
-.trait__mark { flex: none; color: var(--accent); padding-top: 4px; }
-.trait p { color: var(--ink); font-size: 1em; line-height: 1.8; }
 .modal__foot { margin-top: 28px; }
 
 /* ---- slides: one block per page, for presenting ---- */
@@ -422,8 +418,6 @@ body::before {
 .slide--text { grid-template-columns: minmax(0, 1fr); gap: 52px; align-items: start; }
 .slide--text .slide__text { font-size: clamp(1.05rem, 1.8vw, 1.9rem); }
 .slide--text .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em 56px; }
-.slide--text .trait { gap: 28px; margin-top: 1.6em; }
-.slide--text .trait > p:first-child { margin-left: calc(2.2em + 28px); }   /* line up with the paragraph beside the infinity mark */
 
 .modal--deck .modal__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 20px; }
 .modal--deck .modal__close { grid-column: 3; justify-self: end; }
@@ -542,41 +536,58 @@ body::before {
   .axis__date { font-size: 0.5rem; }
 }
 
-/* ---- profile page (About): skills / interests / languages, from U's slides ---- */
-.slide--info { gap: clamp(28px, 5vh, 48px); }
-.slide--text.slide--info .slide__text { display: flex; flex-direction: column; gap: clamp(26px, 5vh, 52px); font-size: 1rem; }
-.info__h { margin-bottom: clamp(12px, 2vh, 20px); font-family: var(--font-pixel-cjk); font-size: 1.1rem; font-weight: 400; line-height: 1.4; color: var(--accent); }
-.info__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px 64px; }
-.info__list--skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 32px; }
-.info__name { margin: 0 0 2px; font-family: var(--font-pixel-cjk); font-size: 1.35rem; font-weight: 400; line-height: 1.4; color: var(--ink); }
-.info__list--hobbies li { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--ink); }
-.info__list--hobbies .ico { --s: clamp(30px, 7vh, 60px); width: var(--s); height: var(--s); }   /* shrinks with the window so the page needs no scrollbar */
-@media (max-width: 960px) { .info__list--skills { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 640px) {
-  .info__list { gap: 16px 36px; }
-  .info__list--skills { gap: 18px 16px; }
-  .info__list--hobbies { justify-content: space-between; gap: 16px 12px; }
-  .info__list--hobbies .ico { --s: 40px; }
-  .info__name { font-size: 1.15rem; }
+/* ---- profile page (About): one ruled row per group (skills / interests / languages), items share a four-column grid ---- */
+.slide--info { gap: clamp(20px, 4vh, 40px); }
+.slide--text.slide--info .slide__text { align-self: center; font-size: 1rem; }
+.info { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); align-items: center; padding: clamp(10px, calc(8vh - 31px), 40px) 0; border-top: 2px solid var(--line); }
+.info:last-child { border-bottom: 2px solid var(--line); }
+.info__h { margin: 0; font-family: var(--font-pixel-cjk); font-size: clamp(1.15rem, 1.6vw, 1.45rem); font-weight: 400; line-height: 1.4; color: var(--accent); }
+.info__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; }
+.info__name { margin: 0 0 2px; font-family: var(--font-pixel-cjk); font-size: clamp(1.15rem, 1.6vw, 1.45rem); font-weight: 400; line-height: 1.4; color: var(--ink); }
+.info__list--hobbies li { display: flex; align-items: center; gap: 14px; color: var(--ink); }
+.info__list--hobbies .ico { --s: clamp(30px, 7vh, 60px); flex: none; width: var(--s); height: var(--s); }   /* shrinks with the window so the page needs no scrollbar */
+@media (max-width: 960px) {
+  .info__list { gap: 0 14px; }
+  .info__list--hobbies li { gap: 10px; }
+  .info__list--hobbies .ico { --s: 36px; }
 }
-@media (min-width: 641px) and (max-height: 720px) {   /* short windows: interests and languages share a row */
-  .modal__scroll:has(> .slide--info:not([hidden])) { padding-block: 24px 20px; }
-  .slide--info { gap: 20px; }
-  .slide--text.slide--info .slide__text { display: grid; grid-template-columns: auto auto; justify-content: start; gap: clamp(16px, 4vh, 28px) clamp(48px, 8vw, 120px); }
-  .slide--info .info:first-child { grid-column: 1 / -1; }
-  .slide--info .info__h { margin-bottom: 8px; }
-  .slide--info .info__list { gap: 12px 36px; }
+@media (max-width: 640px) {   /* phones: the group name sits above its items */
+  .info { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 13px 0; }
+  .info__list--skills { grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .info__list--hobbies { display: flex; justify-content: space-between; }
+  .info__list--hobbies li { flex-direction: column; }
+  .info__list--hobbies .ico { --s: 40px; }
+  .info__list:not(.info__list--skills, .info__list--hobbies) { grid-template-columns: repeat(3, auto); justify-content: space-between; }
 }
 @media (max-width: 640px) and (max-height: 740px) {   /* small phones */
-  .modal__scroll:has(> .slide--info:not([hidden])) { padding-block: 16px; }
-  .slide--info { gap: 14px; }
-  .slide--text.slide--info .slide__text { gap: 14px; }
-  .slide--info .info__h { margin-bottom: 4px; font-size: 1rem; }
-  .slide--info .info__list--skills { gap: 8px 16px; }
-  .slide--info .info__list--hobbies .ico { --s: 28px; }
-  .slide--info .info__list--hobbies li { gap: 4px; }
+  .modal__scroll:has(> .slide--info:not([hidden])) { padding-block: 14px; }
+  .slide--info { gap: 12px; }
+  .info { gap: 4px; padding: 9px 0; }
+  .slide--info .info__h { font-size: 1rem; }
+  .info__list--skills { gap: 6px 16px; }
+  .info__list--hobbies .ico { --s: 28px; }
+  .info__list--hobbies li { gap: 4px; }
   .slide--info :is(.job__role, .info__list--hobbies span) { font-size: 0.85rem; line-height: 1.4; }
 }
+
+/* ---- how I work (About): the process as three steps, the working style as three boxes ---- */
+.slide--how { gap: clamp(20px, 4vh, 40px); }
+.slide--text.slide--how .slide__text { align-self: center; display: grid; gap: clamp(28px, 6.5vh, 60px); font-size: clamp(1rem, 1.4vw, 1.25rem); }
+.how { display: grid; gap: clamp(12px, 2.4vh, 20px); }
+.how p { margin: 0; color: var(--ink); line-height: 1.7; }
+.steps { --arrow: 24px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px calc(var(--arrow) + 40px); }
+.steps--flow { grid-template-columns: minmax(0, 1fr) var(--arrow) minmax(0, 1fr) var(--arrow) minmax(0, 1fr); gap: 20px; }
+.steps__item { display: flex; align-items: center; justify-content: center; padding: clamp(12px, 2.4vh, 20px) 12px; border: 2px solid var(--line); font-family: var(--font-pixel-cjk); font-size: 1.1em; line-height: 1.4; text-align: center; color: var(--ink); }
+.steps--flow .steps__item { font-size: 1.25em; background: var(--surface); }
+.steps__arrow { display: flex; align-items: center; color: var(--accent); }
+.steps__arrow .ico { width: var(--arrow); height: var(--arrow); }
+@media (max-width: 640px) {
+  .slide--text.slide--how .slide__text { gap: 32px; }
+  .steps { --arrow: 12px; gap: 16px; }
+  .steps--flow { gap: 5px; }
+  .steps__item, .steps--flow .steps__item { padding: 12px 4px; font-size: 1rem; }
+}
+@media (max-width: 360px) { .steps__item, .steps--flow .steps__item { padding-inline: 2px; font-size: 0.75rem; } }
 
 /* ---- external-link confirm dialog ---- */
 .modal--confirm[hidden] { display: none; }
@@ -619,8 +630,6 @@ body::before {
   .slide, .slide--text .checklist { grid-template-columns: minmax(0, 1fr); }
   .slide { grid-template-rows: none; align-content: start; min-height: 0; gap: 22px; }
   .slide--text .checklist { gap: 16px; }
-  .slide--text .trait { gap: 16px; }
-  .slide--text .trait > p:first-child { margin-left: calc(2.2em + 16px); }
   .modal--deck .modal__bar { height: auto; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 12px 20px 0; }
   .modal--deck .modal__close { grid-column: 2; }
   .deck__toc { grid-column: 1 / -1; grid-row: 2; margin: 8px -20px -2px; }
