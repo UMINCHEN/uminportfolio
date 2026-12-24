@@ -112,7 +112,7 @@ window.UMIN_EN = {
   "客戶需求訪談與設計提案": "",
   "2022.02 - 2022.11": "Feb 2022 - Nov 2022",
   "台灣設計研究院 (TDRI)": "Taiwan Design Research Institute",
-  "設計研究助理 (兼職)": "Design Research Assistant",
+  "設計研究助理": "Design Research Assistant",
   "中英文文獻分析、訪談資料分析": "Conducted bilingual research and data analysis to produce research reports.",
   "2019.02 - 2020.07": "Feb 2019 - Jul 2020",
   "品牌官網規劃、網站資訊架構與 UI 設計": "Led brand identity and website design, including art direction, photography, and copywriting.",
