@@ -85,7 +85,7 @@ window.UMIN_EN = {
   "定義問題": "Define the problem",
   "實現設計": "Design",
   "驗證成果": "Validate results",
-  "用競品分析、平台情境、功能架構、設計系統與開發確認收斂方案。": "I narrow down solutions through competitor analysis, platform context, feature architecture, the design system and developer reviews.",
+  "我習慣從上下游確認資訊、開發可行性，最後收斂成設計成果，將模糊的情境與需求具體化並持續追蹤成效。": "I check facts and feasibility up and downstream, narrow vague needs into a concrete design, and keep tracking the results.",
   "協作": "Collaboration",
   "我的工作風格": "My working style",
   "喜歡探索新技術與知識並與他人討論": "I enjoy exploring new technology and ideas and talking them through with others",
