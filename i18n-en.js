@@ -81,8 +81,16 @@ window.UMIN_EN = {
   "工作溝通": "Working proficiency",
   "日語": "Japanese",
   "特質": "How I work",
-  "我的設計流程：定義規格、實現設計、驗證可行性；用競品分析、平台情境、功能架構、設計系統與開發確認收斂方案。": "My design process: define specs, design, then validate feasibility. I narrow down solutions through competitor analysis, platform context, feature architecture, the design system and developer reviews.",
-  "我的工作風格：喜歡探索新技術與知識並與他人討論；包含在社群發上問卷交流、LinkedIn 寫作、同事評價。": "My working style: I enjoy exploring new technology and ideas and talking them through with others, from community surveys and LinkedIn writing to peer feedback.",
+  "我的設計流程": "My design process",
+  "定義規格": "Define specs",
+  "實現設計": "Design",
+  "驗證可行性": "Validate feasibility",
+  "用競品分析、平台情境、功能架構、設計系統與開發確認收斂方案。": "I narrow down solutions through competitor analysis, platform context, feature architecture, the design system and developer reviews.",
+  "我的工作風格": "My working style",
+  "喜歡探索新技術與知識並與他人討論": "I enjoy exploring new technology and ideas and talking them through with others",
+  "在社群發上問卷交流": "Community surveys",
+  "LinkedIn 寫作": "LinkedIn writing",
+  "同事評價": "Peer feedback",
 
   /* work experience：文字照英文履歷；英文履歷條列較少，沒有對應的那條留空字串，畫面會自動隱藏 */
   "工作經歷": "Work experience",
