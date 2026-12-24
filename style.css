@@ -632,7 +632,6 @@ body::before {
 .loop__list > :last-child { padding-right: calc(var(--c) * 5); }
 /* each time the page opens: the line is drawn once from the core, left loop then right loop, the arrows blink, then all stays still (3s in all) */
 .loop__line path { animation: loop-show 1ms step-end calc(0.4s + var(--i) * 19ms) backwards; }
-.loop__core { animation: loop-show 1ms step-end 0.15s backwards; }
 .loop__list > :first-child { animation: loop-show 1ms step-end 0.85s backwards; }
 .loop__list > :last-child { animation: loop-show 1ms step-end 1.8s backwards; }
 .loop__line .loop__arrow { animation: loop-blink 0.75s step-end 2.25s backwards; }
