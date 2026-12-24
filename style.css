@@ -593,7 +593,9 @@ body::before {
 .slide--how { gap: clamp(20px, 4vh, 40px); }
 .slide--text.slide--how .slide__text { align-self: center; display: grid; gap: clamp(28px, 6.5vh, 60px); font-size: clamp(1rem, 1.4vw, 1.25rem); }
 .how { display: grid; gap: clamp(12px, 2.4vh, 20px); }
-.slide--text.slide--how .slide__text:has(.how--loop) { align-self: stretch; }   /* text right under the title, loop centred in the rest */
+.slide--text.slide--how .slide__text:has(.how--loop, .how--fill) { align-self: stretch; }   /* text right under the title, the drawing centred in the rest */
+.how--fill { grid-template-rows: auto 1fr; }
+.how--fill .steps { align-self: center; }
 .how--loop { grid-template-rows: auto 1fr auto; }
 .how--loop .loop { align-self: center; }
 .how p { margin: 0; color: var(--ink); line-height: 1.7; }
