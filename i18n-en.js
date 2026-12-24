@@ -87,7 +87,7 @@ window.UMIN_EN = {
   "驗證成果": "Validate results",
   "我習慣從上下游確認資訊、開發可行性，最後收斂成設計成果，將模糊的情境與需求具體化並持續追蹤成效。": "I check facts and feasibility up and downstream, narrow vague needs into a concrete design, and keep tracking the results.",
   "協作": "Collaboration",
-  "喜歡探索新技術與知識並與他人討論": "I enjoy exploring new technology and ideas and talking them through with others",
+  "工作上我喜歡跟大家討論，吸收不同觀點、寫作分享想法並持續調整工作方式與交付內容。": "At work I like talking things through, taking in different views, writing to share ideas, and refining how I work and what I deliver.",
   "在社群發上問卷交流": "Community surveys",
   "LinkedIn 寫作": "LinkedIn writing",
   "同事評價": "Peer feedback",
