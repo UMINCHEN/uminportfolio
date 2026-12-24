@@ -412,6 +412,8 @@ body::before {
 .slide .ph--wide { width: 100%; margin: 0; aspect-ratio: 3 / 2; max-height: max(200px, calc(100vh - 290px)); }
 .slide--cover { grid-template-rows: 1fr; }
 .slide--cover .case__p { margin-top: 28px; }
+.cover__role { margin-top: 14px; }
+.cover__role .id-line, :root[lang="en"] .cover__role .id-line { font-size: 1.15rem; }   /* same label as the home page, a step larger beside the bigger title */
 .ph--photo.has-img > img { object-fit: cover; object-position: center 25%; }
 .slide__hint { margin-top: 20px; font-family: var(--font-pixel-cjk); font-size: 1.1em; color: var(--ink-mid); }
 .kaomoji { display: inline-block; white-space: nowrap; }
