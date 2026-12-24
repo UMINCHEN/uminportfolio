@@ -628,6 +628,15 @@ body::before {
 .loop__list { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; display: grid; grid-template-columns: 5fr 4fr 5fr; align-items: center; justify-items: center; font-size: 1.15em; font-weight: 700; line-height: 1.4; text-align: center; color: var(--ink); }
 .loop__list > :first-child { padding-left: calc(var(--c) * 5); }
 .loop__list > :last-child { padding-right: calc(var(--c) * 5); }
+/* each time the page opens: the line is drawn once from the core, left loop then right loop, the arrows blink, then all stays still (about 4s) */
+.loop__line path { animation: loop-show 1ms step-end calc(0.5s + var(--i) * 25ms) backwards; }
+.loop__core { animation: loop-show 1ms step-end 0.2s backwards; }
+.loop__list > :first-child { animation: loop-show 1ms step-end 1.1s backwards; }
+.loop__list > :last-child { animation: loop-show 1ms step-end 2.3s backwards; }
+.loop__line .loop__arrow { animation: loop-blink 0.9s step-end 2.9s backwards; }
+@keyframes loop-show { from { visibility: hidden; } }
+@keyframes loop-blink { 0%, 55% { visibility: hidden; } 33%, 77%, 100% { visibility: visible; } }
+@media (prefers-reduced-motion: reduce) { .loop__line path, .loop__line .loop__arrow, .loop__list > * { animation: none !important; } }
 .loop__core { white-space: nowrap; padding: 0.8em 1em; font-size: 1.25em; color: var(--on-accent); background: var(--accent); }
 @media (min-width: 1100px) and (min-height: 960px) { .loop { --c: 9px; } }
 @media (max-width: 960px), (max-height: 740px) { .loop { --c: 5px; } }
