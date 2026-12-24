@@ -412,6 +412,8 @@ body::before {
 .slide .ph--wide { width: 100%; margin: 0; aspect-ratio: 3 / 2; max-height: max(200px, calc(100vh - 290px)); }
 .slide--cover { grid-template-rows: 1fr; }
 .slide--cover .case__p { margin-top: 28px; }
+.slide--cover .ph--photo { aspect-ratio: 5 / 4; max-height: max(200px, calc(100vh - 200px)); }   /* portrait: taller than the case images, fills the page height */
+@media (max-width: 960px) { .slide--cover .ph--photo { aspect-ratio: 1; max-height: max(224px, calc(100vh - 494px)); } :lang(en) .slide--cover .ph--photo { max-height: max(224px, calc(100vh - 545px)); } }
 #m-bio-t { text-shadow: 3px 3px 0 var(--accent-deep); }   /* same hard orange shadow as the home page greeting */
 @media (max-width: 960px) { #m-bio-t { text-shadow: 2px 2px 0 var(--accent-deep); } }
 /* orange underline drawn left to right each time the page opens, continuing onto the next line; stepped like pixels */
