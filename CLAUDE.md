@@ -88,9 +88,11 @@
 
 - **固定頁面**：https://claude.ai/artifact/NsjZmPAtfJibPnm3WHymyh （slug `b12554f8-d9be-4757-ab5b-afa9a2e18f68`，一律更新同一頁，不要開新的）
 - **做法**：把網站複製到暫存資料夾，再用 `publish_files` 更新（帶 slug + base_version；只需傳有改的檔案）。不要改到專案原始檔。
-- **預覽版需要的兩個調整**（只改暫存複本）：
+- **預覽版需要的三個調整**（只改暫存複本）：
   1. 預覽頁擋 jsDelivr 的 `gh/` 字體：從 `raw.githubusercontent.com/SolidZORO/zpix-pixel-font/v3.1.11/dist/zpix.ttf` 下載、轉成 `fonts/zpix.woff2`（fontTools + brotli），`style.css` 的 `@font-face` 改指向它。
   2. `index.html` 的 `<title>` 後面保留 `<meta name="claude:search" …>`。
+  3. `index.html` 的 `</body>` 前保留 `preview-keep.js`（見下一點）。
+- **更新預覽後要停在使用者原本看的那一頁，不要彈回首頁**（使用者 2026-12-24 指定）。預覽更新時會重新載入，由只放在預覽頁的 `preview-keep.js` 記住打開的彈窗、頁數和捲動位置。每次更新 `index.html` 都要在 `</body>` 前保留 `<script src="preview-keep.js?v=1"></script>`（內頁預覽要加 `data-inner`，並放在 `preview-start.js` 前面）。原始檔在專案的 `/mnt/project-files/inner-preview/`，拿不到就從預覽頁用 `read_file` 讀。不要放進這個 repo。
 - 使用者在預覽頁留言送給 Claude 後，用 `read_comments` 讀、改完用 `reply_comment` 回覆。
 
 ---
