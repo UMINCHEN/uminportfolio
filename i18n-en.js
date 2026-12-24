@@ -81,6 +81,7 @@ window.UMIN_EN = {
   "工作溝通": "Working proficiency",
   "日語": "Japanese",
   "解決問題": "Problem solving",
+  "我認為AI 時代下，定義問題與驗證能力比產出更重要": "In the age of AI, I believe defining problems and validating solutions matter more than output",
   "定義問題": "Define the problem",
   "實現設計": "Design",
   "驗證可行性": "Validate feasibility",
