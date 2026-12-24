@@ -52,7 +52,6 @@ window.UMIN_EN = {
   "成果與追蹤": "Outcome",
 
   /* about */
-  "經歷與優勢": "Experience & strengths",
   "關閉": "Close",
   "陳宥銘 Umin": "You-ming (Umin) Chen",
   "產品設計師(UI/UX)": "Product Designer (UI/UX)",
