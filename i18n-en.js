@@ -54,7 +54,7 @@ window.UMIN_EN = {
   /* about */
   "經歷與優勢": "Experience & strengths",
   "關閉": "Close",
-  "陳宥銘 Umin｜產品設計師": "You-ming (Umin) Chen｜Product Designer",
+  "陳宥銘 Umin": "You-ming (Umin) Chen",
   "專注 B2B 系統、複雜流程與資料密集型產品，具 Web、Desktop、App 跨平台產品經驗。": "Focused on B2B systems, complex workflows and data-heavy products across Web, Desktop and App.",
   "個人資訊": "Profile",
   "能力": "Skills",
