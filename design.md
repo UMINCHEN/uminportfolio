@@ -70,7 +70,7 @@
 - **個人資訊頁 `.slide--info`**：關於我的 能力 / 興趣 / 語言 三組，上下排列；組名 `.info__h` 用 Zpix 橘字，項目名 Zpix 白字、說明用灰字。興趣用像素 icon（`i-film` / `i-game` / `i-fit` / `i-music`，取自使用者 Figma，桌機最大 60px、隨視窗高度縮小，手機 40px；視窗矮時興趣與語言並排，讓這頁不出現卷軸）。
 - **專案列表 `.proj`**：沿用時間軸，一個專案一個框（年份 / 名稱 + 灰字副標 / 箭頭）；可開的加 `.proj--open`（硬陰影 + 位移），沒有箭頭的不可點。
 - **工作經歷 `.work` / `.jobs`**：左像素大標、右時間軸；每筆 `.job` = 橘方塊節點 + 2px `--line` 直線，日期 Press Start 2P、公司 Zpix、職稱灰字，內文在右欄。`≤960px` 疊成單欄。
-- **品牌鈕 `.nav__brand`**：`UMIN` 是自繪的橫條紋粗襯線字（IBM 商標風格，`--mark` 遮罩、隨 `currentColor` 換色、無陰影）：八條橫線，桌機與平板 2px 線 + 1px 間隔（高 23px），`≤640px` 1px + 1px（高 15px），放大縮小請維持整數像素，否則條紋會糊；hover / 點擊播一次「訊號不良」（`is-glitch`，0.45 秒、`step-end` 硬切：左右錯位，加上橘 `--accent` 與綠 `#6FE3A1` 的撕裂殘影；減少動態時只變亮）；連點五次以 0.6 秒淡入淡出切換 win95 淺色版（開發者模式：進入 / 退出各跳一次 snackbar，樣式隨當下版本，頂部置中（≤960px 在導航列下方）、2 秒消失、可按 X）。
+- **品牌鈕 `.nav__brand`**：`UMIN` 是自繪的橫條紋粗襯線字（IBM 商標風格，`--mark` 遮罩、顏色 `--ink-mid`（win95 為 `#DFDFDF`）、無陰影）：八條橫線，桌機與平板 2px 線 + 1px 間隔（高 23px），`≤640px` 1px + 1px（高 15px），放大縮小請維持整數像素，否則條紋會糊；hover / 點擊播一次「訊號不良」（`is-glitch`，0.3 秒、`step-end` 硬切：左右錯位，加上橘 `--accent` 與綠 `#6FE3A1` 的撕裂殘影；減少動態時只變亮）；連點五次以 0.6 秒淡入淡出切換 win95 淺色版（開發者模式：進入 / 退出各跳一次 snackbar，樣式隨當下版本，頂部置中（≤960px 在導航列下方）、2 秒消失、可按 X）。
 - **未開放項目**：用 `disabled`，扁平無陰影、灰字、`not-allowed` 游標（win95 為經典浮雕灰字）。
 - **全螢幕彈窗 `.modal`**：滿版、不跳頁；Esc / 點背景 / 關閉鈕關閉；內容用 `.slide` 分頁（見下）；`modal__kicker` = 完整專案名（**不含年份**）用 Zpix；標題用 Zpix；`.case__h` 前面是旋轉像素星星（桌機、手機都是）。**開啟時鎖背景捲動**（`body.no-scroll { overflow:hidden; overscroll-behavior:contain }`），滾輪只會捲彈窗內容（`.modal__scroll { overscroll-behavior:contain }`），滾到底也不會帶動首頁。
 
