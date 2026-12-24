@@ -593,20 +593,24 @@ body::before {
 .slide--how { gap: clamp(20px, 4vh, 40px); }
 .slide--text.slide--how .slide__text { align-self: center; display: grid; gap: clamp(28px, 6.5vh, 60px); font-size: clamp(1rem, 1.4vw, 1.25rem); }
 .how { display: grid; gap: clamp(12px, 2.4vh, 20px); }
-.slide--text.slide--how .slide__text:has(.how--loop, .how--fill) { align-self: stretch; }   /* text right under the title, the drawing centred in the rest */
-.how--fill { grid-template-rows: auto 1fr; }
-.how--fill .steps { align-self: center; }
+.slide--text.slide--how .slide__text:has(.how--loop, .how--shots) { align-self: stretch; }   /* text right under the title, the drawing centred in the rest */
 .how--loop { grid-template-rows: auto 1fr auto; }
 .how--loop .loop { align-self: center; }
 .how p { margin: 0; color: var(--ink); line-height: 1.7; }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 64px; }
-.steps__item { display: flex; align-items: center; justify-content: center; padding: clamp(12px, 2.4vh, 20px) 12px; border: 2px solid var(--line); font-size: 1em; font-weight: 700; line-height: 1.5; text-align: center; word-break: keep-all; overflow-wrap: anywhere; color: var(--ink); }
+@media (max-width: 640px) { .slide--text.slide--how .slide__text { gap: 32px; } }
+
+/* photos with captions: three across; on phones each is a row, photo left and caption right */
+.how--shots { grid-template-rows: 1fr auto; }
+.shots { list-style: none; margin: 0; padding: 0; align-self: center; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.shots__item { display: grid; gap: 12px; align-content: start; }
+.shots .ph { aspect-ratio: 4 / 3; width: 100%; max-height: max(150px, calc(100vh - 460px)); padding: 12px; }
+.how .shots__cap { font-weight: 700; line-height: 1.5; text-align: center; }
 @media (max-width: 640px) {
-  .slide--text.slide--how .slide__text { gap: 32px; }
-  .steps { gap: 10px; }
-  .steps__item { padding: 12px 3px; font-size: 0.95rem; }
+  .shots { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .shots__item { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; align-items: center; }
+  .shots .ph { max-height: 108px; gap: 8px; }
+  .how .shots__cap { text-align: left; }
 }
-@media (max-width: 360px) { .steps__item { padding-inline: 2px; font-size: 0.75rem; } }
 
 /* what I say: logo face + grayscale speech bubble that grows with its text; stepped pixel corners and tail */
 .say { --say: #454545; --px: 4px; display: flex; align-items: center; gap: 20px; }

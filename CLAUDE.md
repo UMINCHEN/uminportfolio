@@ -67,7 +67,7 @@
 ## 圖片管理
 
 - **命名格式**：`{區段前綴}-{主題}.{副檔名}`
-- **前綴**：`hero-`（形象照）/ `work-{專案}-cover`（卡片封面）/ `work-{專案}-{主題}`（彈窗內案例圖）
+- **前綴**：`hero-`（形象照）/ `about-`（關於我內頁，如協作頁 `about-survey` / `about-linkedin` / `about-feedback`）/ `work-{專案}-cover`（卡片封面）/ `work-{專案}-{主題}`（彈窗內案例圖）
 - **自動顯示**：圖丟進 `images/`、主檔名同佔位符即可，副檔名不限（png / jpg / jpeg / webp / gif），`-` 和 `_` 通用，不用改 HTML
 - 手動替換圖片：把 `<figure class="ph …" data-name="檔名">…</figure>` 換成 `<img src="images/檔名" alt="…" />`
 
