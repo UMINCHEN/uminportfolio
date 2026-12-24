@@ -84,7 +84,7 @@ window.UMIN_EN = {
   "我認為AI 時代下，定義問題與驗證能力比產出更重要": "In the age of AI, I believe defining problems and validating solutions matter more than output",
   "定義問題": "Define the problem",
   "實現設計": "Design",
-  "驗證可行性": "Validate feasibility",
+  "驗證成果": "Validate results",
   "用競品分析、平台情境、功能架構、設計系統與開發確認收斂方案。": "I narrow down solutions through competitor analysis, platform context, feature architecture, the design system and developer reviews.",
   "協作": "Collaboration",
   "我的工作風格": "My working style",
