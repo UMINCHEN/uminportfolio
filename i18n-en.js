@@ -63,7 +63,7 @@ window.UMIN_EN = {
   "興趣": "Interests",
   "語言": "Languages",
   "產品設計": "Product design",
-  "UI/UX設計、複雜與模糊需求分析": "UI/UX design, analysis of complex and vague requirements",
+  "UI/UX設計、模糊需求分析": "UI/UX design, analysis of vague requirements",
   "設計系統建置": "Design systems",
   "色票語意化、元件庫": "Semantic color tokens, component library",
   "跨領域協作": "Cross-functional work",
