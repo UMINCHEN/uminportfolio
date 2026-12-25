@@ -296,7 +296,7 @@ body::before {
 /* detection box: .detect is the square photo as object-fit: cover lays it out, so the box stays on the face at any crop */
 .detect { --s: max(100cqw, 100cqh); display: none; z-index: 1; position: absolute; left: calc((100cqw - var(--s)) / 2); top: calc((100cqh - var(--s)) * 0.25); width: var(--s); height: var(--s); pointer-events: none; }
 .ph.has-img > .detect { display: block; animation: detect-on 1ms step-end 2.2s backwards; }   /* locks on about a second after the name tag is fully lit */
-.modal.is-lit :is(.detect, .cover__role .id-tag) { animation: none !important; }   /* stays on when paging away and back, until the popup is closed */
+.modal.is-lit .detect { animation: none !important; }   /* the box stays on when paging away and back, until the popup is closed; the name tag lights up again each time */
 @keyframes detect-on { from { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .ph.has-img > .detect { animation: none; } }
 .detect__box { position: absolute; left: 28%; top: 22.5%; width: 30%; height: 30%; border: 3px solid var(--detect); }
