@@ -157,7 +157,7 @@ body::before {
 .ph__desc { font-size: 0.84rem; color: var(--ink-mid); }
 .ph.has-img::before, .ph.has-img > :not(img, .detect) { display: none; }
 .ph.has-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.win__photo .ph.has-img > img { object-position: center 60%; -webkit-user-drag: none; user-select: none; }
+.win__photo .ph.has-img > img { object-position: center 80%; -webkit-user-drag: none; user-select: none; }
 .ph--wide.has-img > img { object-fit: contain; }   /* case-study screenshots are never cropped */
 @media (min-width: 961px) and (max-height: 760px) { .win__photo .ph.has-img > img { object-position: center 40%; } }   /* short screens: keep the face in frame */
 .ph--wide     { aspect-ratio: 16 / 9; margin-top: 26px; margin-bottom: 26px; }
@@ -276,10 +276,10 @@ body::before {
 .win.is-min .win__photo { display: none; }
 .vip { flex: 1; min-height: 160px; display: flex; align-items: center; justify-content: center; }
 .vip[hidden] { display: none; }
-/* detection box: .detect is the 956 x 800 photo as object-fit: cover lays it out, so the box stays on the face at any crop */
-.detect { --s: max(100cqw, 119.5cqh); display: none; z-index: 1; position: absolute; left: calc((100cqw - var(--s)) / 2); top: calc((100cqh - var(--s) / 1.195) * 0.25); width: var(--s); height: calc(var(--s) / 1.195); pointer-events: none; }
+/* detection box: .detect is the square photo as object-fit: cover lays it out, so the box stays on the face at any crop */
+.detect { --s: max(100cqw, 100cqh); display: none; z-index: 1; position: absolute; left: calc((100cqw - var(--s)) / 2); top: calc((100cqh - var(--s)) * 0.25); width: var(--s); height: var(--s); pointer-events: none; }
 .ph.has-img > .detect { display: block; }
-.detect__box { position: absolute; left: 36.4%; top: 22.5%; width: 25.1%; height: 30%; border: 3px solid var(--detect); }
+.detect__box { position: absolute; left: 28%; top: 22.5%; width: 30%; height: 30%; border: 3px solid var(--detect); }
 .detect__tag { position: absolute; left: -3px; top: 100%; padding: 3px 8px; background: var(--detect); color: #FFFFFF; font-family: var(--font-pixel-cjk); font-size: 1rem; line-height: 1.4; white-space: nowrap; }
 @media (max-width: 960px) { .detect__tag { padding: 2px 6px; font-size: 0.75rem; } }
 .win__photo { position: relative; flex: 1; min-height: 0; display: flex; border-bottom: 2px solid var(--line); }
@@ -431,9 +431,10 @@ body::before {
 .slide .ph--wide { width: 100%; margin: 0; aspect-ratio: 3 / 2; max-height: max(200px, calc(100vh - 290px)); }
 .slide--cover { grid-template-rows: 1fr; }
 .slide--cover .case__p { margin-top: 28px; }
-.slide--cover .ph--photo { aspect-ratio: 956 / 800; max-height: none; width: min(100%, calc((100vh - 230px) * 1.195)); justify-self: end; }   /* the whole photo, never cropped */
+.slide--cover .ph--photo { aspect-ratio: 1; max-height: none; width: min(100%, calc(100vh - 250px)); justify-self: end; }   /* the whole photo, never cropped */
 @media (min-width: 961px) { .slide--cover:has(.ph--photo) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
-@media (max-width: 960px) { .slide--cover .ph--photo { width: min(100%, max(216px, calc((100vh - 494px) * 1.195))); justify-self: start; } }
+@media (max-width: 960px) { .slide--cover .ph--photo { width: min(100%, max(300px, calc(100vh - 494px))); justify-self: start; } }
+@media (max-width: 640px) { .slide--cover .ph--photo { width: 100%; } .slide--cover:has(.ph--photo) { gap: 18px; } }
 #m-bio-t { text-shadow: 3px 3px 0 var(--accent-deep); }   /* same hard orange shadow as the home page greeting */
 @media (max-width: 960px) { #m-bio-t { text-shadow: 2px 2px 0 var(--accent-deep); } }
 /* orange underline drawn left to right each time the page opens, continuing onto the next line; stepped like pixels */
@@ -540,15 +541,14 @@ body::before {
 /* ---- shared timeline (About): education left, work right, start years on the axis ---- */
 .slide--axis { gap: 24px; }
 .slide--text.slide--axis .slide__text { font-size: 1rem; }
-.axis { --axis-bg: var(--bg); position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(8px, calc(10vh - 62px), 32px); }
-.axis { overflow: hidden; }
-.axis::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0.5em; bottom: 1.5em; width: 2px; background: var(--line); }
+.axis { --axis-bg: var(--bg); position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; --axis-gap: clamp(8px, calc(10vh - 62px), 32px); gap: var(--axis-gap); }
+.axis__heads, .axis__row { position: relative; }
+.axis__heads::before, .axis__row:not(:last-child)::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: calc(var(--axis-gap) * -1); width: 2px; background: var(--line); }   /* one line from the column names down to the last year */
 .axis__heads, .axis__row { display: grid; grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr); column-gap: 20px; }
-.axis__heads { margin-bottom: 18px; font-family: var(--font-pixel-cjk); font-size: 1.1rem; line-height: 1.4; color: var(--ink-mid); }
+.axis__heads { --axis-gap: 18px; margin-bottom: var(--axis-gap); font-family: var(--font-pixel-cjk); font-size: 1rem; line-height: 1.4; color: var(--ink-mid); }
 .axis__heads > :first-child { text-align: right; }
 .axis__heads > :last-child { grid-column: 3; }
 .axis__year { position: relative; grid-column: 2; grid-row: 1; justify-self: center; align-self: start; padding: 8px 0; font-size: 0.7rem; color: var(--accent); background: var(--axis-bg); }
-.axis__row:last-child .axis__year::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 100px; background: inherit; }   /* the line ends at the last year */
 .axis__item { grid-row: 1; min-width: 0; margin-top: -2px; }   /* the pixel digits sit high in their box: lift the names level with them */
 .axis__item--l { grid-column: 1; text-align: right; }
 .axis__item--r { grid-column: 3; }
@@ -560,8 +560,9 @@ body::before {
 #m-bio .slide--axis .slide__text { align-self: center; }
 @media (max-width: 640px) {   /* phones keep both sides, with smaller type */
   .axis__heads, .axis__row { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); column-gap: 8px; }
-  .axis { gap: 22px; }
-  .axis__heads { font-size: 1rem; }
+  .axis { --axis-gap: 22px; }
+  .axis__item { margin-top: -4px; }   /* sits on the same baseline as the small year digits */
+  .axis__heads { font-size: 0.9rem; }
   .axis__name { font-size: 1rem; }
   .axis__year { padding: 8px 0 6px; font-size: 0.55rem; }
   .axis__meta { flex-direction: column; align-items: flex-start; }
@@ -571,7 +572,7 @@ body::before {
 }
 
 /* ---- skills page (About): boxes on one grid. Expertise across the top, interests and languages side by side below ---- */
-.slide--text.slide--info .slide__text { align-self: center; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); gap: clamp(28px, 6vh, 56px) 12px; font-size: 1rem; }
+.slide--text.slide--info .slide__text { align-self: center; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 5vh, 48px) 12px; font-size: 1rem; }
 .info { display: grid; grid-template-rows: auto 1fr; gap: 16px; min-width: 0; }
 .info--wide { grid-column: 1 / -1; }
 .info__h { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-pixel-cjk); font-size: clamp(1.25rem, 1.7vw, 1.6rem); font-weight: 400; line-height: 1.3; color: var(--accent); }
@@ -580,14 +581,16 @@ body::before {
 .info__list > li { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; padding: clamp(16px, 3.2vh, 30px) clamp(14px, 1.7vw, 26px); border: 2px solid var(--line); }
 .info__name, .info__list--hobbies span { margin: 0; font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 700; line-height: 1.5; color: var(--ink); }
 .info__list .job__role { line-height: 1.6; }
-.info__list--hobbies > li { align-items: center; gap: 12px; padding-inline: 6px; text-align: center; }
+.info__list:is(.info__list--hobbies, .info__list--langs) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.info:not(.info--wide) .info__list > li { padding-block: clamp(10px, 2.2vh, 20px); }
+.info__list--hobbies > li { flex-direction: row; justify-content: flex-start; align-items: center; gap: 14px; }
 .info__list--hobbies .ico { width: 40px; height: 40px; }
 @media (prefers-reduced-motion: reduce) { .info__h::before { background-image: url('images/pixel-star.png?v=2'); } }
 @media (max-width: 960px) {
   .slide--text.slide--info .slide__text { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
 @media (max-width: 640px) {
-  .slide--text.slide--info .slide__text { gap: 26px; }
+  .slide--text.slide--info .slide__text { gap: 22px; }
   .info { gap: 12px; }
   .info__h { font-size: 1.15rem; }
   .info__list { gap: 8px; }
@@ -595,10 +598,12 @@ body::before {
   .info__list--skills { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .info__name, .info__list--hobbies span { font-size: 1rem; }
   .info__list .job__role { font-size: 0.85rem; line-height: 1.5; }
-  .info__list--hobbies > li { gap: 8px; padding-inline: 2px; }
+  .info__list.info__list--hobbies { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .info__list--hobbies > li { flex-direction: column; gap: 8px; padding-inline: 2px; text-align: center; }
   .info__list--hobbies span { font-size: 0.9rem; }
+  .info:not(.info--wide) .info__list--langs > li { gap: 2px; padding-block: 9px; }
   .info__list--hobbies .ico { width: 32px; height: 32px; }
-  :root[lang="en"] .info__list--hobbies { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root[lang="en"] .info__list--hobbies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) and (max-height: 740px) {   /* small phones */
@@ -608,6 +613,7 @@ body::before {
   .info__h { font-size: 1rem; }
   .info__list > li { gap: 1px; padding-block: 7px; }
   .info__list--hobbies .ico { width: 26px; height: 26px; }
+  .info:not(.info--wide) .info__list--langs > li { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: baseline; gap: 0 10px; }
 }
 
 /* ---- how I work (About): the process as an infinity loop, the working style as three boxes ---- */
@@ -615,10 +621,10 @@ body::before {
 .slide--text.slide--how .slide__text { align-self: center; display: grid; gap: clamp(28px, 6.5vh, 60px); font-size: clamp(1rem, 1.4vw, 1.25rem); }
 .how { display: grid; gap: clamp(12px, 2.4vh, 20px); }
 .slide--text.slide--how .slide__text:has(.how--loop, .how--shots, .how--chat) { align-self: stretch; }   /* text right under the title, the drawing centred in the rest */
-.how--loop { grid-template-rows: auto 1fr auto; }
+.how--loop { grid-template-rows: auto auto 1fr; }
 .how--loop .loop { align-self: center; }
 .how p { margin: 0; color: var(--ink); line-height: 1.7; }
-@media (max-width: 640px) { .slide--text.slide--how .slide__text { gap: 32px; } }
+@media (max-width: 640px) { .slide--text.slide--how .slide__text { gap: 32px; } .how--loop { gap: 36px; } }
 
 /* photos with captions: three across; stacked at full width on phones, caption under the photo */
 .how--shots { grid-template-rows: auto 1fr; gap: clamp(24px, 5vh, 48px); }
@@ -667,10 +673,11 @@ body::before {
 @keyframes loop-show { from { visibility: hidden; } }
 @keyframes loop-blink { 0%, 55% { visibility: hidden; } 33%, 77%, 100% { visibility: visible; } }
 @media (prefers-reduced-motion: reduce) { .loop__line path, .loop__line .loop__arrow, .loop__list > * { animation: none !important; } }
-.loop__core { display: flex; align-items: center; gap: 0.4em; white-space: nowrap; padding: 0.8em 1em; font-size: 1.25em; color: var(--on-accent); background: var(--accent); }
-.loop__core::before { content: ""; flex: none; width: 1.15em; height: 1.15em; background: url('images/pixel-star-green.gif') center / contain no-repeat; image-rendering: pixelated; }
-[data-theme="win95"] .loop__core::before { background-image: url('images/pixel-star.gif?v=2'); }   /* navy block: green would vanish */
-@media (prefers-reduced-motion: reduce) { .loop__core::before { background-image: url('images/pixel-star-green.png'); } }
+/* same frame as the job title tag (.id-tag) */
+.loop__core { display: flex; align-items: center; gap: 0.45em; white-space: nowrap; padding: 0.55em 0.8em 0.55em 0.65em; font-family: var(--font-pixel-cjk); font-size: 1.25em; font-weight: 400; color: var(--accent); background: var(--bg); border: 2px solid var(--accent); }
+.loop__core::before { content: ""; flex: none; width: 1.1em; height: 1.1em; background: url('images/pixel-star.gif?v=2') center / contain no-repeat; image-rendering: pixelated; }
+[data-theme="win95"] .loop__core { background: #FFFFFF; }
+@media (prefers-reduced-motion: reduce) { .loop__core::before { background-image: url('images/pixel-star.png?v=2'); } }
 @media (min-width: 1100px) and (min-height: 960px) { .loop { --c: 9px; } }
 @media (max-width: 960px), (max-height: 740px) { .loop { --c: 5px; } }
 @media (min-width: 961px) and (min-height: 741px) and (max-height: 800px) { .loop { --c: 6px; } }
@@ -683,19 +690,22 @@ body::before {
 .collage .ph { padding: 12px; min-height: 0; }
 .collage .ph:first-child { grid-row: 1 / 3; }
 @media (max-width: 960px) {
-  .how--chat { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .collage { height: 280px; }
+  /* bubble, photos, then the buttons centred at the bottom of the screen */
+  .slide:has(.how--chat) { min-height: 100%; grid-template-rows: minmax(0, 1fr); align-content: stretch; }
+  .how--chat { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
+  .chat { display: contents; }
+  .collage { flex: 1 1 280px; max-height: 460px; }
+  .chat__acts { order: 1; justify-content: center; margin-top: auto; padding: 0 0 4px; }
 }
 @media (max-width: 640px) {
   .chat { gap: 20px; }
-  .chat__acts { padding-left: 80px; }
-  .collage { height: 210px; min-height: 0; gap: 10px; }
+  .collage { height: auto; flex-basis: 170px; min-height: 170px; gap: 10px; }
 }
 @media (min-width: 641px) and (max-height: 690px) { .loop { --c: 4px; } .loop__list { font-size: 1rem; } .slide--how:has(.say) { gap: 11px; } .say__face { width: 56px; height: 56px; } .say .say__bubble { padding-block: 8px; } }
 @media (max-width: 640px) {
   .loop { --c: min(3px, calc((100vw - 40px) / 112)); }
   .loop__list { font-size: 0.95rem; line-height: 1.3; }
-  .loop__core { padding: 0.7em 0.5em; font-size: 1rem; }
+  .loop__core { padding: 0.5em 0.5em 0.5em 0.4em; font-size: 1rem; }
 }
 
 /* ---- external-link confirm dialog ---- */
@@ -728,7 +738,7 @@ body::before {
   .dash { display: flex; flex-direction: column; }
   .dash { overflow-x: clip; }
   .dock, .win, .tile, .dash__row--minor { flex: none; }
-  .win__photo { aspect-ratio: 956 / 800; }
+  .win__photo { aspect-ratio: 1; }
   .tile .ph { aspect-ratio: 16 / 9; }
   .tile--sm .ph { aspect-ratio: 1; }
   .modal__scroll { padding: 24px 20px 32px; }
