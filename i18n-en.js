@@ -92,7 +92,7 @@ window.UMIN_EN = {
   "縮小照片": "Minimize photo",
   "放大，打開關於我": "Maximize, open About me",
   "前往 VIP 特區": "Go to VIP zone",
-  "謝謝你看到這裡，歡迎找我聊聊，開始我們的下一段合作!": "Thanks for reading this far. Come and chat with me, and let's start our next collaboration!",
+  "謝謝你看到這裡，歡迎找我聊聊，開始我們的下一段合作!(・∀・)": "Thanks for reading this far. Come and chat with me, and let's start our next collaboration! (・∀・)",
   "寫信給我": "Email me",
   "看履歷": "View resume",
   "工作上我喜歡跟大家討論，吸收不同觀點、寫作分享想法並持續調整工作方式與交付內容。": "At work I like talking things through, taking in different views, writing to share ideas, and refining how I work and what I deliver.",

@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=115" />
+  <link rel="stylesheet" href="style.css?v=116" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -325,7 +325,7 @@
               <div class="chat">
                 <div class="say">
                   <img class="say__face" src="images/logo.png?v=3" alt="" width="94" height="94" />
-                  <div class="say__body"><p class="say__bubble">謝謝你看到這裡，歡迎找我聊聊，開始我們的下一段合作!</p></div>
+                  <div class="say__body"><p class="say__bubble">謝謝你看到這裡，歡迎找我聊聊，開始我們的下一段合作!(・∀・)</p></div>
                 </div>
                 <!-- icon 跟首頁右上角同一組 -->
                 <div class="chat__acts">
@@ -894,7 +894,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=49"></script>
+  <script src="i18n-en.js?v=50"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1264,41 +1264,57 @@
           window.scrollTo({ top: lockedY, behavior: 'instant' });
         }
       }
-      // 開視窗的轉場：橘框從點的那張卡片一格一格放大到全螢幕，關閉時縮回去（像 Windows 95）
-      var ZOOM_MS = 250;
-      function zoomFrom(el) {   // 卡片現在的位置；看不到就回傳 null，改用淡入淡出
-        if (!el || !el.matches || !el.matches('[data-modal]') || reduceMotion.matches || !document.body.animate) return null;
-        var r = (el.closest('.win') || el).getBoundingClientRect(), w = window.innerWidth, h = window.innerHeight;
-        if (!r.width || r.bottom <= 0 || r.right <= 0 || r.top >= h || r.left >= w) return null;
-        return [r.top, w - r.right, h - r.bottom, r.left].map(function (v) { return Math.max(0, v); });
-      }
-      function zoom(m, box, closing) {
-        var STEPS = 9, clips = [], frames = [];
-        for (var i = 0; i <= STEPS; i++) {
-          var left = Math.pow(1 - (closing ? STEPS - i : i) / STEPS, 2);   // 離全螢幕還差多少
-          var inset = box.map(function (v) { return Math.round(v * left) + 'px'; });
-          var hold = { offset: i / STEPS, easing: 'steps(1, end)' };
-          clips.push(Object.assign({ clipPath: 'inset(' + inset.join(' ') + ')' }, hold));
-          frames.push(Object.assign({ top: inset[0], right: inset[1], bottom: inset[2], left: inset[3] }, hold));
+      // 開滿版彈窗的轉場：像素溶解，新頁從點的那張卡片往外一格一格拼出來，只跑一輪；關閉時沒有特效
+      var DISSOLVE_MS = 360;
+      function dissolve(m, from) {
+        var W = window.innerWidth, H = window.innerHeight, S = W > 960 ? 48 : 34;
+        var r = (from.closest('.win') || from).getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var far = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy));
+        var cells = [], panel = m.querySelector('.modal__panel'), canvas = document.createElement('canvas'), g = canvas.getContext('2d');
+        var tint = getComputedStyle(document.documentElement).getPropertyValue('--pixel-lit'), start = 0, raf;
+        for (var y = 0; y < H; y += S) for (var x = 0; x < W; x += S) {
+          cells.push({ x: x, y: y, lit: Math.random() < 0.3, at: Math.min(1, Math.hypot(x + S / 2 - cx, y + S / 2 - cy) / far) * 0.6 + Math.random() * 0.25 });
         }
-        endZoom(m);
-        var frame = document.createElement('div');
-        frame.className = 'zoom-frame';
-        m.appendChild(frame);
-        m.classList.add('is-zoom');
-        var how = { duration: ZOOM_MS, fill: 'forwards' };
-        var runs = [m.querySelector('.modal__panel').animate(clips, how), frame.animate(frames, how)];
-        m.endZoom = function () { m.endZoom = null; runs.forEach(function (a) { a.cancel(); }); frame.remove(); m.classList.remove('is-zoom'); };
-        if (!closing) m.zoomTimer = window.setTimeout(function () { endZoom(m); }, ZOOM_MS);
+        canvas.className = 'dissolve';
+        canvas.width = W;
+        canvas.height = H;
+        m.appendChild(canvas);
+        m.classList.add('is-dissolving');
+        function draw(t) {
+          var shape = 'M0 0';
+          g.clearRect(0, 0, W, H);
+          g.fillStyle = tint;
+          cells.forEach(function (q) {
+            if (t < q.at) return;
+            shape += 'M' + q.x + ' ' + q.y + 'h' + S + 'v' + S + 'h-' + S + 'z';
+            if (q.lit && t < q.at + 0.15) g.fillRect(q.x, q.y, S, S);   // 剛出現的幾格先亮一下淺綠
+          });
+          panel.style.clipPath = 'path("' + shape + '")';
+        }
+        function step(now) {
+          start = start || now;
+          var t = (now - start) / DISSOLVE_MS;
+          if (t >= 1) { m.endDissolve(); return; }
+          draw(t);
+          raf = requestAnimationFrame(step);
+        }
+        m.endDissolve = function () {
+          m.endDissolve = null;
+          cancelAnimationFrame(raf);
+          canvas.remove();
+          panel.style.clipPath = '';
+          m.classList.remove('is-dissolving');
+        };
+        draw(0);
+        raf = requestAnimationFrame(step);
       }
-      function endZoom(m) { window.clearTimeout(m.zoomTimer); if (m.endZoom) m.endZoom(); }
       var nextCard = null;
       function openModal(id, back, opener) {
         var m = document.getElementById(id);
         if (!m) return;
         var from = m.deck && document.querySelector('.modal--deck.is-open');
         window.clearTimeout(m.hideTimer);
-        endZoom(m);
+        if (m.endDissolve) m.endDissolve();
         m.hidden = false;
         if (m.deck && !back) m.prevDeck = from ? from.id : null;
         if (from) {
@@ -1309,11 +1325,10 @@
           m.returnFocus = document.querySelector('#m-projects.is-open [data-modal="' + id + '"]') || document.querySelector('.dash [data-modal="' + id + '"]');
         } else {
           m.returnFocus = opener || document.activeElement;
-          var box = !m.classList.contains('modal--confirm') && zoomFrom(opener);
-          if (box) zoom(m, box, false);
+          if (opener && !m.classList.contains('modal--confirm') && !reduceMotion.matches) dissolve(m, opener);
           requestAnimationFrame(function () { m.classList.add('is-open'); syncScrollLock(); });
         }
-        if (!m.classList.contains('modal--confirm')) window.setTimeout(dockWin, ZOOM_MS);   // 照片視窗等頁面蓋上後歸位
+        if (!m.classList.contains('modal--confirm')) window.setTimeout(dockWin, DISSOLVE_MS);   // 照片視窗等頁面蓋上後歸位
         fillImages(m);
         syncScrollLock();
         var closeBtn = m.querySelector('.modal__close, [data-focus]');
@@ -1321,15 +1336,16 @@
         else if (closeBtn) closeBtn.focus();
       }
       function closeModal(m) {
-        if (!m.classList.contains('is-open')) return;   // 正在縮回去
+        if (!m.classList.contains('is-open')) return;
+        var full = !m.classList.contains('modal--confirm');
+        if (m.endDissolve) m.endDissolve();
         m.classList.remove('is-open');
         if (typing && m.deck) typing();
-        if (!m.classList.contains('modal--confirm')) scramble();   // 關閉滿版彈窗回首頁時重跑
+        if (full) scramble();   // 關閉滿版彈窗回首頁時重跑
+        if (full) m.hidden = true;   // 滿版彈窗直接關掉；小彈窗淡出
+        else m.hideTimer = window.setTimeout(function () { m.hidden = true; }, 180);
         syncScrollLock();
         if (m.returnFocus) m.returnFocus.focus();
-        var box = !m.classList.contains('modal--confirm') && zoomFrom(m.returnFocus);
-        if (box) zoom(m, box, true);
-        m.hideTimer = window.setTimeout(function () { m.hidden = true; endZoom(m); syncScrollLock(); }, box ? ZOOM_MS : 180);
       }
       Array.prototype.forEach.call(document.querySelectorAll('[data-modal]'), function (btn) {
         btn.addEventListener('click', function (e) { openModal(btn.getAttribute('data-modal'), false, e.isTrusted ? btn : null); });
