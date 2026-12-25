@@ -25,7 +25,7 @@ window.UMIN_EN = {
   "產品主視覺 / 跨平台全家福": "Key visual / all platforms",
   "AIoT 跨平台生態系": "AIoT Cross-Platform Ecosystem",
   "安防與智慧工地": "Security & smart construction",
-  "安防系統與智慧工地": "Security systems & smart construction",
+  "智慧工地安防": "Smart construction site security",
   "品牌前台設計": "Brand website design",
   "研究流程 / 決策架構圖": "Research process / decision map",
   "交易平台": " Marketplace",
@@ -164,7 +164,8 @@ window.UMIN_EN = {
   "數據追蹤 / 使用者回饋": "Data tracking / user feedback",
 
   /* AIoT */
-  "AIoT 跨平台生態系｜安防系統與智慧工地": "AIoT Cross-Platform Ecosystem | Security & smart construction",
+  "AIoT 跨平台生態系｜智慧工地安防": "AIoT Cross-Platform Ecosystem | Smart construction site security",
+  "數據來源：兩方法間重複開發的頁面數約略估算": "Source: a rough estimate from the number of pages built twice between the two methods",
   "背景｜跨平台、跨設備的複雜產品生態": "Background｜A complex ecosystem across platforms and devices",
   "產品涵蓋 Web、Desktop、App 等不同類型的監控設備，使用者需要在多平台完成設備設定、即時監控、事件處理與權限管理，除了單一功能設計，也需要建立能跨產品延伸的架構。": "The product spans Web, Desktop, App and other kinds of surveillance devices. Users set up devices, monitor live, handle events and manage permissions across platforms, so it needed a structure that extends across products, not just single features.",
   "跨平台、跨設備產品生態示意": "Cross-platform, cross-device ecosystem",
@@ -226,8 +227,8 @@ window.UMIN_EN = {
   "決策體驗成果畫面": "Decision experience screens",
 
   /* 成果數據卡 */
-  "量化": "Quantitative",
-  "質化": "Qualitative",
+  "量化成果": "Quantitative results",
+  "質化成果": "Qualitative results",
   "開發與迭代成本降低（估計）": "lower build and iteration cost (est.)",
   "項產品套用同一套規範": "products on one shared system",
   "權限、設備與告警架構可延伸到智慧工地": "Permission, device and alert structures extend to smart construction sites",

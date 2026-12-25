@@ -233,6 +233,11 @@ body::before {
 @media (hover: hover) { [data-tip]:hover { z-index: 5; } [data-tip]:hover::after { display: block; } }
 [data-tip]:focus-visible { z-index: 5; }
 [data-tip]:focus-visible::after { display: block; }
+/* a figure with a source note: the note opens under its line, no wider than the paragraph; also on tap */
+.case__p:has(.note) { position: relative; }
+.note.note { position: static; border-bottom: 2px solid currentColor; cursor: help; }
+.note.note::after { left: 0; right: auto; top: auto; width: max-content; max-width: 100%; box-sizing: border-box; margin-top: 6px; font-family: var(--font-cjk); font-weight: 400; line-height: 1.6; letter-spacing: 0; white-space: normal; }
+.note:is(:hover, :focus)::after { display: block; }
 .nav__tools { display: flex; gap: 18px; }
 .btn--sq { width: 46px; height: 46px; padding: 0; justify-content: center; }
 .btn--sq .ico { width: 20px; height: 20px; }
@@ -558,7 +563,7 @@ body::before {
 .proof__h { margin: 0; font-size: 0.85rem; line-height: 1.4; color: #C9C9C9; }
 .proof__nums { display: flex; gap: 28px; margin: 12px 0 16px; padding: 0; list-style: none; }
 .proof__nums li { max-width: 160px; line-height: 1.45; text-wrap: balance; }
-.proof__nums strong { display: block; margin-bottom: 8px; font-family: var(--font-pixel); font-size: 1.7rem; font-weight: 400; line-height: 1; color: var(--accent-hi); }
+.proof__nums strong { display: block; margin-bottom: 8px; font-family: var(--font-pixel); font-size: 1.15rem; font-weight: 400; line-height: 1; color: var(--accent-hi); }
 .proof__soft { margin: 6px 0 0; font-weight: 700; }
 [data-theme="win95"] .proof { --card: #D4D4D4; color: #000000; }
 [data-theme="win95"] .proof__h { color: #4A4A4A; }
