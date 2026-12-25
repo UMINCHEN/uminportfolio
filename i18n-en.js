@@ -166,7 +166,7 @@ window.UMIN_EN = {
   /* AIoT */
   "AIoT 跨平台生態系｜安防系統與智慧工地": "AIoT Cross-Platform Ecosystem | Security & smart construction",
   "背景｜跨平台、跨設備的複雜產品生態": "Background｜A complex ecosystem across platforms and devices",
-  "產品涵蓋 Web、Desktop、App 與不同類型的監控設備，使用者需要在多平台完成設備設定、即時監控、事件處理與權限管理。隨著產品線擴張，各系統的操作邏輯與元件逐漸產生差異，因此除了單一功能設計，也需要建立能跨產品延伸的整體架構。": "The product spans Web, Desktop, App and many kinds of surveillance devices. Users set up devices, monitor live, handle events and manage permissions across platforms. As the line grew, logic and components drifted apart, so it needed a shared structure across products, not just single features.",
+  "產品涵蓋 Web、Desktop、App 等不同類型的監控設備，使用者需要在多平台完成設備設定、即時監控、事件處理與權限管理，除了單一功能設計，也需要建立能跨產品延伸的架構。": "The product spans Web, Desktop, App and other kinds of surveillance devices. Users set up devices, monitor live, handle events and manage permissions across platforms, so it needed a structure that extends across products, not just single features.",
   "跨平台、跨設備產品生態示意": "Cross-platform, cross-device ecosystem",
   "挑戰｜讓複雜系統變得可理解、可操作": "Challenge｜Making a complex system clear and usable",
   "作為主要產品設計者，我負責從需求釐清、流程設計到 UI 落地，並與 PM、前後端及韌體工程師協作。設計範圍涵蓋多層級權限、設備控制、即時監控、異常告警、LLM 功能以及跨產品 Design System。": "As lead product designer, I handled everything from requirements and flows to shipped UI, working with PMs and front-end, back-end and firmware engineers. Scope: multi-level permissions, device control, live monitoring, alerts, LLM features and a cross-product Design System.",
