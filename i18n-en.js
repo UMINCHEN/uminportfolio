@@ -235,6 +235,8 @@ window.UMIN_EN = {
   "份報告整併": "reports merged",
   "份同意書整併": "consent forms merged",
   "用埋點、App 評論與問卷持續驗證成效": "Tracking, app reviews and surveys keep validating the results",
+  "類資訊整合成一條決策流程": "kinds of information in one decision flow",
+  "種研究方法並用": "research methods combined",
   "降低資訊搜尋成本、增加決策依據": "Less searching, better evidence for decisions",
   "設計重點延伸到平台信任與資訊透明度": "Focus widened to platform trust and transparency",
   "無障礙標章認證": "accessibility certification",
