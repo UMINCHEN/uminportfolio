@@ -295,7 +295,7 @@ body::before {
 .vip[hidden] { display: none; }
 /* detection box: .detect is the square photo as object-fit: cover lays it out, so the box stays on the face at any crop */
 .detect { --s: max(100cqw, 100cqh); display: none; z-index: 1; position: absolute; left: calc((100cqw - var(--s)) / 2); top: calc((100cqh - var(--s)) * 0.25); width: var(--s); height: var(--s); pointer-events: none; }
-.ph.has-img > .detect { display: block; animation: detect-on 1ms step-end 2.2s backwards; }   /* locks on about a second after the name tag is fully lit */
+.ph.has-img > .detect { display: block; animation: detect-on 1ms step-end 2.2s backwards; }   /* locks on 1.5s after the name tag is lit */
 .modal.is-lit .detect { animation: none !important; }   /* the box stays on when paging away and back, until the popup is closed; the name tag lights up again each time */
 @keyframes detect-on { from { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .ph.has-img > .detect { animation: none; } }
@@ -398,9 +398,9 @@ body::before {
 }
 .id-tag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 8px; border: 2px solid var(--accent); border-radius: var(--radius-card); background: var(--bg); color: var(--accent); font-family: var(--font-pixel-cjk); font-size: 1.05rem; line-height: 1.4; white-space: nowrap; }
 .id-tag::before { content: ""; flex: none; width: 1.1em; height: 1.1em; background: url('images/pixel-star.gif?v=3') center / contain no-repeat; image-rendering: pixelated; }
-/* neon: only the frame is lit, with a small soft glow outwards; the inside is a step lighter than the page. Dim for about a second, then snaps on like a switch (no fade) and stays on */
-:root:not([data-theme="win95"]) .id-tag { --glow: 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent), 0 0 9px color-mix(in srgb, var(--accent) 30%, transparent); background: var(--surface); border-color: var(--accent-hi); box-shadow: var(--glow); animation: neon-on 1.3s step-end backwards; }
-@keyframes neon-on { from { border-color: var(--accent-deep); box-shadow: none; opacity: 0.45; } }   /* 0.36s of it is under the popup dissolve */
+/* neon: only the frame is lit, with a small soft glow outwards; the inside is a step lighter than the page. Dim for 0.7s, then snaps on like a switch (no fade) and stays on */
+:root:not([data-theme="win95"]) .id-tag { --glow: 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent), 0 0 9px color-mix(in srgb, var(--accent) 30%, transparent); background: var(--surface); border-color: var(--accent-hi); box-shadow: var(--glow); animation: neon-on 0.7s step-end backwards; }
+@keyframes neon-on { from { border-color: var(--accent-deep); box-shadow: none; opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) { :root .id-tag.id-tag { animation: none; } }
 [data-theme="win95"] .id-tag { background: #FFFFFF; }
 @media (prefers-reduced-motion: reduce) { .id-tag::before { background-image: url('images/pixel-star.png?v=3'); } }
