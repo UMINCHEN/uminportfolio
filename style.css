@@ -361,17 +361,12 @@ body::before {
   .tile--sm:hover .tile__cap, .tile--sm:focus-visible .tile__cap { opacity: 1; }
 }
 
-.id-line { display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.7; padding: 2px 3px; background: var(--accent); font-family: var(--font-cjk); font-weight: 700; letter-spacing: 0.03em; color: var(--bg); font-size: 1rem; }
-/* English runs longer: always one line, sized to the space left beside the button (165px = button + gap; the line is about 22em wide) */
-:root[lang="en"] .id-line { white-space: nowrap; font-size: clamp(0.6rem, calc((100cqi - 165px) / 22.5), 1rem); }
-[data-theme="win95"] .id-line { color: #FFFFFF; }   /* accent is navy here */
-/* reflective sweep across the block every 10s: hard-edged stripes, same language as the logo shine */
-.id-line {
-  background-image: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.55) 20% 55%, transparent 55% 65%, rgba(255,255,255,0.3) 65% 80%, transparent 80%);
-  background-repeat: no-repeat; background-size: 70px 100%; background-position: -70px 0;
-  animation: id-shine 10s linear infinite;
-}
-@keyframes id-shine { 0% { background-position: -70px 0; } 7%, 100% { background-position: calc(100% + 70px) 0; } }
+/* who I am: name, then the job title as a name tag (orange frame, pixel star, pixel type) */
+.id-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-family: var(--font-pixel-cjk); font-size: 1rem; line-height: 1.4; }
+.id-tag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 8px; border: 2px solid var(--accent); background: var(--bg); color: var(--accent); font-family: var(--font-pixel-cjk); font-size: 1.05rem; line-height: 1.4; white-space: nowrap; }
+.id-tag::before { content: ""; flex: none; width: 1.1em; height: 1.1em; background: url('images/pixel-star.gif?v=2') center / contain no-repeat; image-rendering: pixelated; }
+[data-theme="win95"] .id-tag { background: #FFFFFF; }
+@media (prefers-reduced-motion: reduce) { .id-tag::before { background-image: url('images/pixel-star.png?v=2'); } }
 
 /* ============================================================ MODALS (滿版彈窗) ============================================================ */
 .modal { position: fixed; inset: 0; z-index: 100; }
@@ -446,7 +441,7 @@ body::before {
 @keyframes draw-line { from { background-size: 0 3px; } }
 @media (prefers-reduced-motion: reduce) { .draw-line { animation: none; } }
 .cover__role { margin-top: 14px; }
-.cover__role .id-line, :root[lang="en"] .cover__role .id-line { font-size: 1.15rem; }   /* same label as the home page, a step larger beside the bigger title */
+.cover__role .id-tag { padding: 6px 14px 6px 10px; font-size: 1.3rem; }   /* same tag as the home page, a step larger beside the bigger title */
 .ph--photo.has-img { container-type: size; padding: 0; }
 .ph--photo.has-img > img { object-fit: cover; object-position: center 25%; }   /* .detect uses the same 25% */
 .slide__hint { margin-top: 20px; font-family: var(--font-pixel-cjk); font-size: 1.1em; color: var(--ink-mid); }
@@ -760,7 +755,6 @@ body::before {
   .nav__tools { gap: 12px; }
   .btn--sq { width: 40px; height: 40px; }
   .win__foot { flex-direction: column; align-items: stretch; padding: 14px 20px 16px; }
-  :root[lang="en"] .id-line { font-size: clamp(0.6rem, calc(100cqi / 22.5), 1rem); }   /* button sits below, so the line gets the full width */
   .win__foot .btn { justify-content: center; }
   .stat { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 12px; font-size: clamp(0.8rem, 4.3cqi, 1rem); letter-spacing: 0; }
   :root[lang="en"] .dash__row--stats { grid-template-columns: 1fr; }   /* phones: one stat per row so the label stays on one line */
@@ -771,6 +765,8 @@ body::before {
   .step { grid-template-columns: 1fr; gap: 10px; }
   .step__n { justify-self: start; }
   .deck__tab { flex-direction: column; gap: 5px; padding: 6px 2px; font-size: 0.8rem; }
+  :root[lang="en"] .id-tag { font-size: min(1.05rem, 4vw); }   /* the English title is long: keep the tag inside narrow phones */
+  :root[lang="en"] .cover__role .id-tag { font-size: min(1.3rem, 5vw); }
   #m-bio .deck__tab { white-space: normal; text-align: center; }   /* longer names: wrap rather than run off a narrow phone */
   .modal--deck .modal__kicker { font-size: 0.8rem; }
   .deck__foot { gap: 10px; padding: 11px 20px 14px; }
@@ -857,7 +853,6 @@ body::before {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
   .nav__brand.is-glitch :is(.nav__logo, .nav__name), .nav__brand.is-glitch :is(.nav__logo, .nav__name)::before, .nav__brand.is-glitch :is(.nav__logo, .nav__name)::after { animation: none; }
-  .id-line { animation: none; }
   .nav__brand:hover { filter: brightness(1.25); }
   .btn:hover, .btn:active, .btn-icon:hover, .btn-icon:active, .tile:hover, .tile:active, .stat--open:hover, .stat--open:active, .proj--open:hover, .proj--open:active { transform: none; }
 }

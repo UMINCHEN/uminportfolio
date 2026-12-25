@@ -15,7 +15,7 @@ window.UMIN_EN = {
   "形象照 / 工作照": "Portrait / at work",
   "哩賀!": "Li-hó!",
   "我是 UMIN!": "I'm UMIN!",
-  "陳宥銘 | 產品設計師(UI/UX)": "You-ming Chen | Product Designer (UI/UX)",
+  "陳宥銘": "You-ming Chen",
   "專案": "Projects",
   "年數位產品設計經驗": "years in digital product design",
   "個設計專案": "design projects",
