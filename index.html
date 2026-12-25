@@ -1058,7 +1058,7 @@
       function scramble() {
         if (reduceMotion.matches) return;
         numbers.forEach(function (n) {
-          var tick = 0, total = 15, hold = 8;   // 約 1 秒
+          var tick = 0, total = 15, hold = 8;   // 約 0.5 秒
           window.clearInterval(n.timer);
           n.timer = window.setInterval(function () {
             tick += 1;
@@ -1067,7 +1067,7 @@
               return i < locked ? c : glyphs.charAt(Math.floor(Math.random() * glyphs.length));
             }).join('');
             if (tick >= total) { window.clearInterval(n.timer); n.el.textContent = n.target; }
-          }, 67);
+          }, 33);
         });
       }
       scramble();
