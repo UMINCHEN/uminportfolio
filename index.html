@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=126" />
+  <link rel="stylesheet" href="style.css?v=127" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -195,7 +195,7 @@
             <figcaption class="ph__name">hero-portrait.jpg</figcaption>
             <span class="ph__desc">形象照 / 工作照</span>
             <!-- 影像辨識框：位置是照片上的百分比，換照片要重抓 -->
-            <div class="detect" aria-hidden="true"><span class="detect__box"><span class="detect__tag">designer:umin</span></span></div>
+            <div class="detect" aria-hidden="true"><span class="detect__box"><span class="detect__tag">Designer:umin</span></span></div>
           </figure>
         </section>
 
@@ -1412,11 +1412,13 @@
         if (m.deck) m.deck.open(back);
         else if (closeBtn) closeBtn.focus();
       }
+      // 辨識框出現後就一直在，翻頁再回來也不重播；關閉彈窗才重新開始
+      document.querySelector('.detect').addEventListener('animationend', function () { this.closest('.modal').classList.add('is-lit'); });
       function closeModal(m) {
         if (!m.classList.contains('is-open')) return;
         var full = !m.classList.contains('modal--confirm');
         if (m.endDissolve) m.endDissolve();
-        m.classList.remove('is-open');
+        m.classList.remove('is-open', 'is-lit');
         if (typing && m.deck) typing();
         if (full) scramble();   // 關閉滿版彈窗回首頁時重跑
         if (full) m.hidden = true;   // 滿版彈窗直接關掉；小彈窗淡出

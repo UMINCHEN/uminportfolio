@@ -295,7 +295,8 @@ body::before {
 .vip[hidden] { display: none; }
 /* detection box: .detect is the square photo as object-fit: cover lays it out, so the box stays on the face at any crop */
 .detect { --s: max(100cqw, 100cqh); display: none; z-index: 1; position: absolute; left: calc((100cqw - var(--s)) / 2); top: calc((100cqh - var(--s)) * 0.25); width: var(--s); height: var(--s); pointer-events: none; }
-.ph.has-img > .detect { display: block; animation: detect-on 1ms step-end 1.05s backwards; }   /* locks on once the name tag has finished flickering (0.35s + 0.6s) */
+.ph.has-img > .detect { display: block; animation: detect-on 1ms step-end 2.2s backwards; }   /* locks on about a second after the name tag is fully lit */
+.modal.is-lit :is(.detect, .cover__role .id-tag) { animation: none !important; }   /* stays on when paging away and back, until the popup is closed */
 @keyframes detect-on { from { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .ph.has-img > .detect { animation: none; } }
 .detect__box { position: absolute; left: 28%; top: 22.5%; width: 30%; height: 30%; border: 3px solid var(--detect); }
@@ -397,9 +398,9 @@ body::before {
 }
 .id-tag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 8px; border: 2px solid var(--accent); border-radius: var(--radius-card); background: var(--bg); color: var(--accent); font-family: var(--font-pixel-cjk); font-size: 1.05rem; line-height: 1.4; white-space: nowrap; }
 .id-tag::before { content: ""; flex: none; width: 1.1em; height: 1.1em; background: url('images/pixel-star.gif?v=3') center / contain no-repeat; image-rendering: pixelated; }
-/* neon: only the frame is lit, with a small soft glow outwards; the inside is a step lighter than the page. Flickers twice when it appears, then stays on */
-:root:not([data-theme="win95"]) .id-tag { --glow: 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent), 0 0 9px color-mix(in srgb, var(--accent) 30%, transparent); background: var(--surface); border-color: var(--accent-hi); box-shadow: var(--glow); animation: neon-on 0.6s step-end 0.35s backwards; }
-@keyframes neon-on { 0%, 45% { border-color: var(--accent-deep); box-shadow: none; opacity: 0.45; } 25%, 75%, 100% { border-color: var(--accent-hi); box-shadow: var(--glow); opacity: 1; } }
+/* neon: only the frame is lit, with a small soft glow outwards; the inside is a step lighter than the page. Fades from dim to lit when it appears, then stays on */
+:root:not([data-theme="win95"]) .id-tag { --glow: 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent), 0 0 9px color-mix(in srgb, var(--accent) 30%, transparent); background: var(--surface); border-color: var(--accent-hi); box-shadow: var(--glow); animation: neon-on 0.9s ease-out 0.35s backwards; }
+@keyframes neon-on { from { border-color: var(--accent-deep); box-shadow: 0 0 3px transparent, 0 0 9px transparent; opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) { :root .id-tag.id-tag { animation: none; } }
 [data-theme="win95"] .id-tag { background: #FFFFFF; }
 @media (prefers-reduced-motion: reduce) { .id-tag::before { background-image: url('images/pixel-star.png?v=3'); } }
@@ -488,7 +489,7 @@ body::before {
 /* gold underline, there from the start (no animation) */
 .draw-line { padding-bottom: 4px; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 3px no-repeat; }
 .cover__role { margin-top: 14px; }
-.cover__role .id-tag { padding: 6px 14px 6px 10px; font-size: 1.3rem; }   /* same tag as the home page, a step larger beside the bigger title */
+.cover__role .id-tag { font-size: 1.05rem; }   /* same size as the home page tag */
 .ph--photo.has-img { container-type: size; padding: 0; }
 .ph--photo.has-img > img { object-fit: cover; object-position: center 25%; }   /* .detect uses the same 25% */
 .slide__hint { margin-top: 20px; font-family: var(--font-cjk); font-size: 1.1em; color: var(--ink-mid); }
@@ -877,7 +878,7 @@ body::before {
   .step__n { justify-self: start; }
   .deck__tab { flex-direction: column; gap: 5px; padding: 6px 2px; font-size: 0.8rem; }
   .id-line { --btn: 0px; }   /* the button sits below here */
-  :root[lang="en"] .cover__role .id-tag { font-size: min(1.3rem, 5vw); }
+  :root[lang="en"] .cover__role .id-tag { font-size: min(1.05rem, 4.2vw); }
   #m-bio .deck__tab { white-space: normal; text-align: center; }   /* longer names: wrap rather than run off a narrow phone */
   .modal--deck .modal__kicker { font-size: 0.8rem; }
   .deck__foot { gap: 10px; padding: 11px 20px 14px; }
