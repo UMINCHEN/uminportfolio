@@ -762,6 +762,7 @@ body::before {
 .loop__list > :first-child { animation: loop-show 1ms step-end 0.425s backwards; }
 .loop__list > :last-child { animation: loop-show 1ms step-end 0.9s backwards; }
 .loop__line .loop__arrow { animation: loop-blink 0.375s step-end 1.125s backwards; }
+.how--loop:has(.say__caret) .loop :is(path, li) { animation-play-state: paused; }   /* waits until the bubble above has finished typing */
 @keyframes loop-show { from { visibility: hidden; } }
 @keyframes loop-blink { 0%, 55% { visibility: hidden; } 33%, 77%, 100% { visibility: visible; } }
 @media (prefers-reduced-motion: reduce) { .loop__line path, .loop__line .loop__arrow, .loop__list > * { animation: none !important; } }
