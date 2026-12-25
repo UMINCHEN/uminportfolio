@@ -380,16 +380,15 @@ body::before {
 .id-line { --em: 14.8; --btn: 185px; line-height: 1; }
 .id-line .id-tag { font-size: clamp(0.6rem, calc((100cqi - var(--btn) - 36px) / var(--em)), 1.05rem); }
 :root[lang="en"] .id-line { --em: 22.8; }
-/* wide enough: greeting and tag side by side, level with the button (--btn then also counts the greeting) */
-@container (min-width: 560px) {
-  :root:not([lang="en"]) .win__id { display: flex; align-items: center; gap: 16px; }
-  :root:not([lang="en"]) .win__hi { font-size: clamp(1.25rem, 3.6cqi, 1.55rem); white-space: nowrap; }
-  :root:not([lang="en"]) .id-line { --btn: calc(166px + clamp(1.25rem, 3.6cqi, 1.55rem) * 8.6); }
-}
-@container (min-width: 690px) {   /* the English line is longer, so it needs a wider window */
-  :root[lang="en"] .win__id { display: flex; align-items: center; gap: 16px; }
-  :root[lang="en"] .win__hi { font-size: 1.25rem; white-space: nowrap; }
-  :root[lang="en"] .id-line { --btn: calc(166px + 1.25rem * 8.4); }
+/* desktop with a mouse: the bar keeps greeting and button; the tag follows the pointer, only inside the intro window.
+   The tag in the bar stays for screen readers. Everywhere else greeting and tag are stacked */
+.win__tag { display: none; position: absolute; z-index: 6; left: 0; top: 0; line-height: 1; pointer-events: none; visibility: hidden; }
+.win__tag.is-on { visibility: visible; }
+.win__tag .id-tag { padding: 6px 14px 6px 10px; font-size: 1.1rem; }
+@media (min-width: 961px) and (hover: hover) {
+  .win__tag { display: block; }
+  .id-line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .win__hi { font-size: clamp(1.4rem, 4.4cqi, 1.9rem); }
 }
 .id-tag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 8px; border: 2px solid var(--accent); border-radius: var(--radius-card); background: var(--bg); color: var(--accent); font-family: var(--font-pixel-cjk); font-size: 1.05rem; line-height: 1.4; white-space: nowrap; }
 .id-tag::before { content: ""; flex: none; width: 1.1em; height: 1.1em; background: url('images/pixel-star.gif?v=3') center / contain no-repeat; image-rendering: pixelated; }
@@ -449,6 +448,8 @@ body::before {
 .phrases { word-break: keep-all; overflow-wrap: anywhere; }
 .step__h { text-wrap: balance; }
 .step__h .phrases > span { display: inline-block; }
+.step__h .phrases > span:first-child { display: block; }   /* every step label reads the same: name on line one, what it does on line two */
+.case__p, .step__body p, .checklist li { text-wrap: pretty; }   /* no single character left on the last line */
 
 .checklist { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
 .checklist li { position: relative; padding-left: 26px; color: var(--ink); font-size: 1em; line-height: 1.7; }
@@ -569,8 +570,15 @@ body::before {
   .slide:not(.slide--cover):not(.slide--text) > .case__h { grid-column: 1; grid-row: 2; margin: 0 0 28px; }
   .slide:not(.slide--cover):not(.slide--text) > .slide__text { grid-column: 1; grid-row: 3; }
   .slide:not(.slide--cover):not(.slide--text) > .ph--wide { grid-column: 2; grid-row: 1 / -1; max-height: max(200px, calc(100vh - 230px)); }
-  .slide .case__h { display: flex; align-items: flex-start; gap: 12px; padding-left: 0; font-size: clamp(1.35rem, 1.9vw, 1.85rem); text-wrap: balance; }
+  .slide .case__h { display: flex; align-items: flex-start; gap: 12px; padding-left: 0; font-size: clamp(1.2rem, 1.6vw, 1.78rem); text-wrap: balance; }   /* sized so the longest Chinese title (15 characters) stays on one line */
   .slide .case__h::before { position: static; }
+}
+/* project pages start at the top: title and picture share one top edge (About keeps its own centring) */
+@media (min-width: 961px) {
+  .modal--deck:not(#m-bio) .slide { align-items: start; align-content: start; }
+  .modal--deck:not(#m-bio) .slide:not(.slide--cover):not(.slide--text) { grid-template-rows: auto 1fr; }
+  .modal--deck:not(#m-bio) .slide:not(.slide--cover):not(.slide--text) > .case__h { grid-row: 1; }
+  .modal--deck:not(#m-bio) .slide:not(.slide--cover):not(.slide--text) > .slide__text { grid-row: 2; }
 }
 @media (min-width: 961px) and (max-width: 1199px) {   /* 窄桌機：左欄給寬一點，長內文才放得下 */
   .slide:not(.slide--cover):not(.slide--text) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 32px; }
@@ -837,7 +845,7 @@ body::before {
   .proj__name { font-size: 1.15rem; }
   .slide, .slide--text .checklist { grid-template-columns: minmax(0, 1fr); }
   .slide { grid-template-rows: none; align-content: start; min-height: 0; gap: 22px; }
-  .slide .case__h { text-wrap: balance; }
+  .slide .case__h { font-size: clamp(1rem, 4.85vw, 1.35rem); text-wrap: balance; }   /* one line on phones too */
   .slide--text .checklist { gap: 16px; }
   .modal--deck .modal__bar { height: auto; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 12px 20px 0; }
   .modal--deck .modal__close { grid-column: 2; }

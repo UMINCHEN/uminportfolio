@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=123" />
+  <link rel="stylesheet" href="style.css?v=124" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -112,6 +112,8 @@
             </div>
             <button type="button" class="btn" data-modal="m-bio">關於我 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </div>
+          <!-- 有滑鼠的桌機：抬頭收起來，滑進這個視窗才跟著游標出現 -->
+          <p class="win__tag" id="winTag" aria-hidden="true"><span class="id-tag">陳宥銘 | 產品設計師(UI/UX)</span></p>
         </div>
         <!-- 照片視窗縮小或被拖開後才露出 -->
         <div class="vip" id="vip" hidden>
@@ -1075,6 +1077,22 @@
         if (document.visibilityState === 'visible') scramble();
       });
       window.addEventListener('pageshow', function (e) { if (e.persisted) scramble(); });
+
+      // 首頁抬頭跟著滑鼠，只在介紹視窗裡（樣式只在有滑鼠的桌機顯示）
+      var winTag = document.getElementById('winTag'), introWin = winTag.parentNode;
+      function hideTag() { winTag.classList.remove('is-on'); }
+      introWin.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse' || e.target.closest('button')) { hideTag(); return; }   // 滑到按鈕上就讓開
+        var box = introWin.getBoundingClientRect(), edge = 10;
+        var w = winTag.offsetWidth, tall = winTag.offsetHeight;
+        var mx = e.clientX - box.left, my = e.clientY - box.top;
+        var x = mx + 18, y = my + 20;
+        if (x + w > box.width - edge) x = Math.max(edge, Math.min(mx - w - 12, box.width - w - edge));   // 靠右邊時換到游標左邊
+        if (y + tall > box.height - edge) y = my - tall - 12;   // 靠下面時換到游標上方
+        winTag.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+        winTag.classList.add('is-on');
+      });
+      introWin.addEventListener('pointerleave', hideTag);
 
       // 深色 / Windows 95 淺色：連點左上 LOGO + UMIN 五次切換（兩下之間超過 1.5 秒就重新計算）
       var root = document.documentElement;
