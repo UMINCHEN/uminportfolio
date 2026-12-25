@@ -225,6 +225,21 @@ window.UMIN_EN = {
   "提出以「降低資訊搜尋成本、增加決策依據」為核心的交易體驗，將設計重點從操作效率延伸至平台信任與資訊透明度。": "Proposed a trading experience built on less searching and better evidence, widening the focus from efficiency to platform trust and transparency.",
   "決策體驗成果畫面": "Decision experience screens",
 
+  /* 成果數據卡 */
+  "量化": "Quantitative",
+  "質化": "Qualitative",
+  "開發與迭代成本降低（估計）": "lower build and iteration cost (est.)",
+  "項產品套用同一套規範": "products on one shared system",
+  "權限、設備與告警架構可延伸到智慧工地": "Permission, device and alert structures extend to smart construction sites",
+  "個步驟縮減": "steps removed",
+  "份報告整併": "reports merged",
+  "份同意書整併": "consent forms merged",
+  "用埋點、App 評論與問卷持續驗證成效": "Tracking, app reviews and surveys keep validating the results",
+  "降低資訊搜尋成本、增加決策依據": "Less searching, better evidence for decisions",
+  "設計重點延伸到平台信任與資訊透明度": "Focus widened to platform trust and transparency",
+  "無障礙標章認證": "accessibility certification",
+  "兼顧前台閱讀與後台管理效率": "Balances public readability and admin efficiency",
+
   /* dialogs */
   "即將離開本站": "Leaving this site",
   "你即將前往外部站台：": "You're about to visit:",

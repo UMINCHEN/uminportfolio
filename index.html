@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=118" />
+  <link rel="stylesheet" href="style.css?v=119" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -527,6 +527,16 @@
 
         <section class="slide" hidden>
           <h3 class="case__h">成果｜從體驗優化到數據驗證</h3>
+          <div class="proof" id="proof-esun">
+            <p class="proof__h">量化</p>
+            <ul class="proof__nums">
+              <li><strong>8</strong><span>個步驟縮減</span></li>
+              <li><strong>20</strong><span>份報告整併</span></li>
+              <li><strong>3</strong><span>份同意書整併</span></li>
+            </ul>
+            <p class="proof__h">質化</p>
+            <p class="proof__soft">用埋點、App 評論與問卷持續驗證成效</p>
+          </div>
           <div class="slide__text">
             <p class="case__p">透過下單流程優化與投顧專區整合，進一步思考如何透過產品數據驗證設計成效。</p>
             <ul class="checklist">
@@ -659,6 +669,15 @@
 
         <section class="slide" hidden>
           <h3 class="case__h">成果｜從單一介面延伸為產品系統</h3>
+          <div class="proof" id="proof-aiot">
+            <p class="proof__h">量化</p>
+            <ul class="proof__nums">
+              <li><strong>30%</strong><span>開發與迭代成本降低（估計）</span></li>
+              <li><strong>6</strong><span>項產品套用同一套規範</span></li>
+            </ul>
+            <p class="proof__h">質化</p>
+            <p class="proof__soft">權限、設備與告警架構可延伸到智慧工地</p>
+          </div>
           <div class="slide__text">
             <p class="case__p">Design System 逐步套用至多項產品，減少重複設計與前端實作成本，估計降低約 <strong>30%</strong> 開發與迭代成本。同時建立可延伸的權限、設備與告警架構，使後續智慧工地與其他 AIoT 情境能沿用既有設計規則。</p>
           </div>
@@ -725,6 +744,14 @@
 
         <section class="slide" hidden>
           <h3 class="case__h">成果｜通過 AA 無障礙標章</h3>
+          <div class="proof" id="proof-forestry">
+            <p class="proof__h">量化</p>
+            <ul class="proof__nums">
+              <li><strong>AA</strong><span>無障礙標章認證</span></li>
+            </ul>
+            <p class="proof__h">質化</p>
+            <p class="proof__soft">兼顧前台閱讀與後台管理效率</p>
+          </div>
           <div class="slide__text">
             <p class="case__p">網站最終通過 AA 無障礙標章認證，在大量資訊與規範限制下，同時兼顧前台閱讀與後台管理效率。</p>
             <div class="modal__foot">
@@ -794,6 +821,11 @@
 
         <section class="slide" hidden>
           <h3 class="case__h">成果｜提升資訊透明與決策效率</h3>
+          <div class="proof" id="proof-nft">
+            <p class="proof__h">質化</p>
+            <p class="proof__soft">降低資訊搜尋成本、增加決策依據</p>
+            <p class="proof__soft">設計重點延伸到平台信任與資訊透明度</p>
+          </div>
           <div class="slide__text">
             <p class="case__p">提出以「降低資訊搜尋成本、增加決策依據」為核心的交易體驗，將設計重點從操作效率延伸至平台信任與資訊透明度。</p>
           </div>
@@ -894,7 +926,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=51"></script>
+  <script src="i18n-en.js?v=52"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1166,7 +1198,16 @@
           }
           btn.appendChild(document.createElement('span')).textContent = name;
           btn.addEventListener('click', function () { go(i); });
-          toc.appendChild(btn);
+          // 成果頁的 .proof 是滑到 R 時跳出的數據卡（只有桌機），移到目錄按鈕旁邊
+          var proof = slide.querySelector('.proof');
+          if (proof) {
+            var hold = document.createElement('div');
+            hold.className = 'deck__hold';
+            btn.setAttribute('aria-describedby', proof.id);
+            hold.appendChild(btn);
+            hold.appendChild(proof);
+            toc.appendChild(hold);
+          } else toc.appendChild(btn);
           chapters.push({ name: name, start: i, btn: btn });
         });
 

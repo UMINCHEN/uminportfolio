@@ -512,6 +512,38 @@ body::before {
 }
 @media (min-width: 961px) and (max-width: 1199px) { .deck__foot .deck__tab { padding: 0 9px; gap: 6px; } }
 
+/* 成果數據卡：滑到（或鍵盤聚焦）目錄的 R 時，從工具列上方跳出；只有數字用像素字，其他黑體 */
+.proof { display: none; }
+.deck__hold { display: contents; }
+@media (min-width: 961px) {
+  .deck__hold { position: relative; display: flex; }
+  .deck__tab:is(:hover, :focus-visible) + .proof { display: block; }
+  .proof {
+    --card: #454545; --px: 4px;
+    position: absolute; z-index: 20; bottom: calc(100% + 18px); left: -20px; width: max-content; min-width: 320px; max-width: 560px;
+    padding: 18px 26px 20px; font-family: var(--font-cjk); font-size: 0.95rem; line-height: 1.6; text-align: left; color: #F5F5F5; pointer-events: none;
+  }
+  .proof::before {   /* stepped pixel corners */
+    content: ""; position: absolute; inset: 0; z-index: -1; background: var(--card);
+    clip-path: polygon(0 calc(var(--px) * 3), var(--px) calc(var(--px) * 3), var(--px) var(--px), calc(var(--px) * 3) var(--px), calc(var(--px) * 3) 0,
+      calc(100% - var(--px) * 3) 0, calc(100% - var(--px) * 3) var(--px), calc(100% - var(--px)) var(--px), calc(100% - var(--px)) calc(var(--px) * 3), 100% calc(var(--px) * 3),
+      100% calc(100% - var(--px) * 3), calc(100% - var(--px)) calc(100% - var(--px) * 3), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - var(--px) * 3) calc(100% - var(--px)), calc(100% - var(--px) * 3) 100%,
+      calc(var(--px) * 3) 100%, calc(var(--px) * 3) calc(100% - var(--px)), var(--px) calc(100% - var(--px)), var(--px) calc(100% - var(--px) * 3), 0 calc(100% - var(--px) * 3));
+  }
+  .proof::after {   /* tail points down at the R tab */
+    content: ""; position: absolute; top: 100%; left: 50px; width: calc(var(--px) * 5); height: calc(var(--px) * 3); background: var(--card);
+    clip-path: polygon(0 0, 100% 0, 100% 33.4%, 80% 33.4%, 80% 66.7%, 60% 66.7%, 60% 100%, 40% 100%, 40% 66.7%, 20% 66.7%, 20% 33.4%, 0 33.4%);
+  }
+}
+.proof__h { margin: 0; font-size: 0.85rem; line-height: 1.4; color: #C9C9C9; }
+.proof__nums { display: flex; gap: 28px; margin: 12px 0 16px; padding: 0; list-style: none; }
+.proof__nums li { max-width: 160px; line-height: 1.45; text-wrap: balance; }
+.proof__nums strong { display: block; margin-bottom: 8px; font-family: var(--font-pixel); font-size: 1.7rem; font-weight: 400; line-height: 1; color: #FFB27D; }
+.proof__soft { margin: 6px 0 0; font-weight: 700; }
+[data-theme="win95"] .proof { --card: #D4D4D4; color: #000000; }
+[data-theme="win95"] .proof__h { color: #4A4A4A; }
+[data-theme="win95"] .proof__nums strong { color: #000080; }
+
 /* 桌機內頁：標題跟內文疊在左欄、整組上下置中；圖片吃滿高度；橘條換成旋轉的像素星星 */
 @media (min-width: 961px) {
   .slide:not(.slide--cover):not(.slide--text) { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: 1fr auto auto 1fr; row-gap: 0; }
