@@ -380,6 +380,10 @@ body::before {
 :root[lang="en"] .id-line { --em: 22.8; }
 .id-tag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 8px; border: 2px solid var(--accent); border-radius: var(--radius-card); background: var(--bg); color: var(--accent); font-family: var(--font-pixel-cjk); font-size: 1.05rem; line-height: 1.4; white-space: nowrap; }
 .id-tag::before { content: ""; flex: none; width: 1.1em; height: 1.1em; background: url('images/pixel-star.gif?v=2') center / contain no-repeat; image-rendering: pixelated; }
+/* neon: only the frame is lit and glows outwards, the inside stays dark; it flickers twice when it appears, then stays on */
+:root:not([data-theme="win95"]) .id-tag { border-color: #FFC79B; box-shadow: 0 0 5px var(--accent), 0 0 16px rgba(255,122,30,0.7), 0 0 36px rgba(255,106,0,0.35); animation: neon-on 0.6s step-end 0.35s backwards; }
+@keyframes neon-on { 0%, 45% { border-color: #6B3A17; box-shadow: none; opacity: 0.45; } 25%, 75%, 100% { border-color: #FFC79B; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { :root .id-tag.id-tag { animation: none; } }
 [data-theme="win95"] .id-tag { background: #FFFFFF; }
 @media (prefers-reduced-motion: reduce) { .id-tag::before { background-image: url('images/pixel-star.png?v=2'); } }
 
@@ -457,9 +461,7 @@ body::before {
 #m-bio-t { text-shadow: 3px 3px 0 var(--accent-deep); }   /* same hard orange shadow as the home page greeting */
 @media (max-width: 960px) { #m-bio-t { text-shadow: 2px 2px 0 var(--accent-deep); } }
 /* orange underline drawn left to right each time the page opens, continuing onto the next line; stepped like pixels */
-.draw-line { padding-bottom: 4px; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 3px no-repeat; animation: draw-line 0.55s steps(36) 0.25s backwards; }
-@keyframes draw-line { from { background-size: 0 3px; } }
-@media (prefers-reduced-motion: reduce) { .draw-line { animation: none; } }
+.draw-line { padding-bottom: 4px; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 3px no-repeat; }
 .cover__role { margin-top: 14px; }
 .cover__role .id-tag { padding: 6px 14px 6px 10px; font-size: 1.3rem; }   /* same tag as the home page, a step larger beside the bigger title */
 .ph--photo.has-img { container-type: size; padding: 0; }
@@ -535,7 +537,8 @@ body::before {
 .job:last-child { padding-bottom: 0; }
 .job__date { grid-column: 1; font-size: 0.7rem; line-height: 1.8; color: var(--ink-mid); word-spacing: -0.4em; }
 .job__h { grid-column: 1; display: flex; flex-direction: column; gap: 4px; font-family: var(--font-pixel-cjk); font-size: 1.35rem; font-weight: 400; line-height: 1.4; }
-.job__h > :first-child { font-family: var(--font-cjk); font-weight: 700; }   /* company names in sans */
+.job__h { font-family: var(--font-cjk); font-weight: 700; }   /* names and roles in sans, here and in the project list */
+:is(.job__h, .proj__name) > .job__role { font-weight: 400; }
 .job__role { font-size: 1rem; color: var(--ink-dim); }
 .job__list { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 8px; }
 .job__list li { position: relative; padding-left: 18px; line-height: 1.75; }
@@ -556,7 +559,7 @@ body::before {
 .proj--open:hover { transform: translate(1px, 1px); filter: brightness(1.12); }
 .proj--open:active { transform: translate(3px, 3px); }
 .proj__year { font-size: 0.85rem; color: var(--ink-mid); }
-.proj__name { display: flex; flex-direction: column; gap: 2px; font-size: 1.35rem; line-height: 1.4; }
+.proj__name { display: flex; flex-direction: column; gap: 2px; font-family: var(--font-cjk); font-size: 1.25rem; font-weight: 700; line-height: 1.5; }
 
 /* ---- shared timeline (About): education left, work right, start years on the axis ---- */
 .slide--axis { gap: 24px; }
