@@ -176,7 +176,7 @@ body::before {
 .nav__logo, .nav__name { position: relative; }
 .nav__logo::before, .nav__logo::after,
 .nav__name::before, .nav__name::after { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
-.nav__logo::before, .nav__logo::after { content: ""; background: url("images/logo.png?v=2") 0 0 / 100% 100% no-repeat; }
+.nav__logo::before, .nav__logo::after { content: ""; background: url("images/logo.png?v=3") 0 0 / 100% 100% no-repeat; }
 .nav__name::before, .nav__name::after { content: ""; }
 .nav__name::before { color: var(--accent); }
 .nav__name::after { color: #6FE3A1; }
@@ -300,11 +300,12 @@ body::before {
   display: flex; flex-direction: column; padding: 0;
   font: inherit; letter-spacing: inherit; text-align: left; color: var(--ink);
   background: transparent; border: 2px solid var(--line); border-radius: 0; box-shadow: var(--shadow);
-  cursor: pointer; transition: transform 0.08s var(--ease), filter 0.15s var(--ease);
+  cursor: pointer; transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease), filter 0.15s var(--ease);
 }
 .tile::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: var(--corner-studs); }
-.tile:hover { transform: translate(1px, 1px); filter: brightness(1.12); }
-.tile:active { transform: translate(3px, 3px); }
+/* home cards lift off the page under a pointer and drop back down when pressed */
+@media (hover: hover) { :is(.tile, .stat--open):hover { transform: translate(-4px, -4px); filter: brightness(1.12); z-index: 5; box-shadow: 6px 6px 0 var(--line); } }
+:is(.tile, .stat--open):active { transform: translate(3px, 3px); box-shadow: none; }
 .tile__cap { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 20px; border-top: 2px solid var(--line); font-family: var(--font-pixel-cjk); font-size: var(--cap-size); line-height: 1.4; word-break: keep-all; }
 .tile__title { text-shadow: 2px 2px 0 var(--accent-deep); }
 .tile__name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -324,9 +325,7 @@ body::before {
 .stat__plus { font-size: 0.65em; line-height: 0; vertical-align: 0.55em; margin-left: 1px; }
 
 /* the experience stat opens the work history, so it presses like a tile */
-.stat--open { min-width: 0; margin: 0; text-align: left; letter-spacing: inherit; color: var(--ink); background: transparent; border-radius: 0; cursor: pointer; transition: transform 0.08s var(--ease), filter 0.15s var(--ease); }
-.stat--open:hover { transform: translate(1px, 1px); filter: brightness(1.12); }
-.stat--open:active { transform: translate(3px, 3px); }
+.stat--open { min-width: 0; margin: 0; text-align: left; letter-spacing: inherit; color: var(--ink); background: transparent; border-radius: 0; cursor: pointer; transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease), filter 0.15s var(--ease); }
 
 /* English runs longer: smaller captions on the three small tiles so they do not crowd out the images */
 @media (min-width: 521px) {
@@ -834,6 +833,7 @@ body::before {
 [data-theme="win95"] :is(.btn, .btn-icon):hover { transform: none; filter: none; box-shadow: var(--raised); }
 [data-theme="win95"] :is(.btn, .btn-icon):active { transform: none; border-color: #000000 #FFFFFF #FFFFFF #000000; box-shadow: inset 1px 1px 0 #808080; }
 [data-theme="win95"] .btn--primary { --btn-fill: #000080; color: #FFFFFF; background: #000080; }
+@media (hover: hover) { [data-theme="win95"] :is(.tile, .stat--open):hover { box-shadow: var(--raised), 5px 5px 0 rgba(0,0,0,0.45); } }
 [data-theme="win95"] .btn--primary:hover { background: var(--accent-hi); }
 [data-theme="win95"] .btn:disabled .ico { filter: drop-shadow(1px 1px 0 #FFFFFF); }
 [data-theme="win95"] .btn:disabled { --btn-fill: #C0C0C0; color: #808080; text-shadow: 1px 1px 0 #FFFFFF; border-color: var(--raised-bd); box-shadow: var(--raised); background: #C0C0C0; }
