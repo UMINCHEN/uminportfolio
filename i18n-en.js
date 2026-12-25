@@ -97,7 +97,7 @@ window.UMIN_EN = {
   "工作上我喜歡跟大家討論，吸收不同觀點、寫作分享想法並持續調整工作方式與交付內容。": "At work I like talking things through, taking in different views, writing to share ideas, and refining how I work and what I deliver.",
   "在社群上發問卷交流": "Sharing surveys in communities",
   "LinkedIn 寫作": "LinkedIn writing",
-  "同事評價": "Peer feedback",
+  "同事正面評價": "Positive peer feedback",
 
   /* work experience：文字照英文履歷；英文履歷條列較少，沒有對應的那條留空字串，畫面會自動隱藏 */
   "工作經歷": "Work experience",
