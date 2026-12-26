@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=131" />
+  <link rel="stylesheet" href="style.css?v=132" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -117,7 +117,7 @@
         </div>
         <!-- 照片視窗縮小或被拖開後才露出 -->
         <div class="vip" id="vip" hidden>
-          <button type="button" class="btn" data-confirm-external="https://www.youtube.com/watch?v=dQw4w9WgXcQ&amp;list=RDdQw4w9WgXcQ&amp;start_radio=1">前往 VIP 特區 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="button" class="btn" data-confirm-external="https://www.youtube.com/watch?v=dQw4w9WgXcQ&amp;list=RDdQw4w9WgXcQ&amp;start_radio=1" data-confirm-name="VIP特區">前往 VIP 特區 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
       </div>
       <div class="dash__row dash__row--stats">
@@ -154,7 +154,7 @@
             <span class="ph__name">work-nft-cover.jpg</span>
             <span class="ph__desc">研究流程 / 決策架構圖</span>
           </span>
-          <span class="tile__cap"><span class="tile__name"><span class="tile__title">NFT<wbr>交易平台</span><span class="tile__sub">UX研究</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <span class="tile__cap"><span class="tile__name"><span class="tile__title">提升NFT交易<wbr>信任感</span><span class="tile__sub">UX研究</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
         <button type="button" class="tile tile--sm" data-modal="m-forestry">
           <span class="ph" data-name="work-forestry-cover.jpg">
@@ -444,7 +444,7 @@
               <div class="proj"><span class="pixel-num proj__year">2023</span><span class="proj__name"><span>野生動物救傷</span><span class="job__role">B2B RWD 系統設計</span></span></div>
             </li>
             <li class="job job--proj">
-              <button type="button" class="proj proj--open" data-modal="m-nft"><span class="pixel-num proj__year">2022</span><span class="proj__name"><span>NFT交易平台</span><span class="job__role">UX研究</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <button type="button" class="proj proj--open" data-modal="m-nft"><span class="pixel-num proj__year">2022</span><span class="proj__name"><span>提升NFT交易信任感</span><span class="job__role">UX研究</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </li>
             <li class="job job--proj">
               <button type="button" class="proj proj--open" data-modal="m-gian"><span class="pixel-num proj__year">2020</span><span class="proj__name"><span>匠家具</span><span class="job__role">品牌前台設計</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -780,13 +780,13 @@
     <div class="modal__scrim" data-close></div>
     <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="m-nft-t">
       <div class="modal__bar">
-        <div class="modal__name"><svg class="modal__ico" aria-hidden="true"><use href="#i-gem"/></svg><span class="modal__kicker">NFT交易平台｜UX研究</span></div>
+        <div class="modal__name"><svg class="modal__ico" aria-hidden="true"><use href="#i-gem"/></svg><span class="modal__kicker">提升NFT交易信任感｜UX研究</span></div>
         <button class="btn-icon modal__close" aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
       <div class="modal__scroll">
         <section class="slide slide--cover">
           <div class="slide__text">
-            <h2 class="modal__title" id="m-nft-t"><span>NFT交易平台<span class="modal__sub">UX研究</span></span><span class="pixel-num modal__title-year">2022</span></h2>
+            <h2 class="modal__title" id="m-nft-t"><span>提升NFT交易信任感<span class="modal__sub">UX研究</span></span><span class="pixel-num modal__title-year">2022</span></h2>
           </div>
           <figure class="ph ph--wide" data-name="work-nft-cover.jpg">
             <figcaption class="ph__name">work-nft-cover.jpg</figcaption>
@@ -939,7 +939,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=57"></script>
+  <script src="i18n-en.js?v=58"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -976,6 +976,20 @@
         var key = zh.trim();
         return lang === 'en' ? zh.replace(key, function () { return EN[key]; }) : zh;
       }
+      // 手機版內文只在詞和詞之間換行：在詞的交界放看不見的換行點（ZWSP），搭配 CSS 的 keep-all
+      var SOFT = '.modal :is(.case__p, .step__body p, .checklist li, .job__list li, .slide--text p, .proj__name):not(.how--chat *)';
+      var KEEP = /監控|優化|投顧|涵蓋|下單|用戶|色票|語意化|元件庫|儀表板|前後台|前後端|後台|權限|層級|架構|不同|步驟|整併|同意書|埋點|客服|點擊|產品設計者|韌體|工程端|操作者|接觸到|不屬於|不只是|頁面|聊天室|而非|新功能|無障礙|標章|分層|元件化|競品|門檻|開戶率|使用率|證券|具備|具體化|上下游|建置|即時|維運|新需求|動線|並與|並主導/g;
+      var segmenter = window.Intl && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
+      function softBreaks(text) {
+        if (!segmenter) return text;
+        var cuts = {}, han = /[\u4e00-\u9fff]/;
+        Array.from(segmenter.segment(text)).forEach(function (s) {
+          // 只有中文字開頭的詞前面可以換；「的、了、者…」不放在行首
+          if (s.index && han.test(s.segment[0]) && !/^[的了者化率端間中時後]$/.test(s.segment) && !/[「（(\s]/.test(text[s.index - 1])) cuts[s.index] = true;
+        });
+        text.replace(KEEP, function (word, at) { for (var i = 1; i < word.length; i++) delete cuts[at + i]; return word; });
+        return Array.from({ length: text.length }, function (_, i) { return (cuts[i] ? '\u200B' : '') + text[i]; }).join('');
+      }
       function translate(scope) {
         var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT), node;
         while ((node = walker.nextNode())) {
@@ -983,7 +997,7 @@
           var zh = originalText(node);
           if (!Object.prototype.hasOwnProperty.call(EN, zh.trim())) continue;
           zhText.set(node, zh);
-          node.nodeValue = toLang(zh);
+          node.nodeValue = lang === 'zh' && node.parentNode.closest(SOFT) ? softBreaks(zh) : toLang(zh);
         }
         [scope].concat(Array.prototype.slice.call(scope.querySelectorAll('[data-tip], [aria-label], [alt]'))).forEach(function (el) {
           ['data-tip', 'aria-label', 'alt'].forEach(function (name) {
@@ -1049,7 +1063,7 @@
       var wanted = (/[?&]lang=(en|zh)\b/.exec(location.search) || [])[1];
       try { wanted = wanted || localStorage.getItem('umin-lang'); } catch (e) {}
       if (wanted === 'en' && window.UMIN_EN) setLang('en');
-      else renderHeads();
+      else { translate(document.body); renderHeads(); }
 
       // 數字亂碼跳：進站、以及每次回到這個頁面（切回分頁 / 上一頁返回）都跑一次
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1517,7 +1531,8 @@
       Array.prototype.forEach.call(document.querySelectorAll('[data-confirm-external]'), function (el) {
         el.addEventListener('click', function () {
           var url = el.getAttribute('data-confirm-external');
-          confirmUrlEl.textContent = url;
+          var name = el.getAttribute('data-confirm-name');   // 有名稱就顯示名稱，不露出網址
+          confirmUrlEl.textContent = name && lang === 'en' ? EN[name] : name || url;
           confirmGo.href = url;
           openModal('m-confirm');
         });

@@ -28,7 +28,8 @@ window.UMIN_EN = {
   "智慧工地安防": "Smart construction site security",
   "品牌前台設計": "Brand website design",
   "研究流程 / 決策架構圖": "Research process / decision map",
-  "交易平台": " Marketplace",
+  "提升NFT交易": "Building trust",
+  "信任感": " in NFT trading",
   "UX研究": "UX research",
   "前台 RWD / 管理後台畫面": "Responsive site / admin screens",
   "社區林業": "Community Forestry",
@@ -91,6 +92,7 @@ window.UMIN_EN = {
   "縮小照片": "Minimize photo",
   "放大，打開關於我": "Maximize, open About me",
   "前往 VIP 特區": "Go to VIP zone",
+  "VIP特區": "VIP zone",
   "謝謝你看到這裡，歡迎找我聊聊，開始我們的下一段合作!(・∀・)": "Thanks for reading this far. Come and chat with me, and let's start our next collaboration! (・∀・)",
   "寫信給我": "Email me",
   "看履歷": "View resume",
@@ -211,8 +213,8 @@ window.UMIN_EN = {
   "前往站台": "Visit site",
 
   /* NFT */
-  "NFT交易平台｜UX研究": "NFT Marketplace | UX research",
-  "NFT交易平台": "NFT Marketplace",
+  "提升NFT交易信任感｜UX研究": "Building trust in NFT trading | UX research",
+  "提升NFT交易信任感": "Building trust in NFT trading",
   "背景｜交易前的信任問題": "Background｜Trust before the transaction",
   "NFT 資訊分散且專業門檻高，使用者真正的困難不只是「如何購買」，而是如何判斷項目的可信度與價值。": "NFT information is scattered and technical. The hard part is not how to buy, but how to judge whether a project is credible and worth it.",
   "交易信任情境示意": "Trust in transactions",
