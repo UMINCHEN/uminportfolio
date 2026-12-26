@@ -88,6 +88,8 @@ window.UMIN_EN = {
   "驗證成果": "Validate results",
   "執行設計前，我習慣從上下游確認資訊、開發可行性，最後收斂成設計成果，將模糊的情境與需求具體化並持續追蹤成效。": "Before designing, I check facts and feasibility up and downstream, narrow vague needs into a concrete design, and keep tracking the results.",
   "工作流程": "Workflow",
+  "解決問題流程": "Process",
+  "切換內容": "Switch content",
   "這個網站是我和 Claude 一起做的：它讀資料、做版本、檢查畫面，方向和取捨由我決定。": "I made this site with Claude: it reads, drafts versions and checks the screens, while I set the direction and make the calls.",
   "預覽頁": "Preview page",
   "寫大綱": "Write the outline",
@@ -158,9 +160,8 @@ window.UMIN_EN = {
 
   /* E.SUN */
   "玉山證券 App｜股票下單&投顧引流設計": "E.SUN Securities App | Stock trading & advisory funnel",
-  "參與證券 App 核心交易與投資服務體驗設計，涵蓋下單流程優化、投顧專區整合，結合使用者回饋與產品數據，改善金融服務的操作體驗與資訊架構。": "Designed the core trading and investment experience of a securities app, including order flow improvements and an integrated advisory hub, using user feedback and product data to improve usability and information architecture.",
   "背景｜整合交易與投資服務體驗": "Background｜Bringing trading and investment services together",
-  "負責新推出的玉山證券APP第一版上線與維運，並主導跨單位新需求。": "Owned the launch and upkeep of the first version of the new E.SUN Securities app, and led new cross-department requirements.",
+  "負責新推出的玉山證券APP第一版上線與維運，主導下單流程優化、投顧專區整合等跨單位需求，並結合使用者回饋與產品數據，改善操作體驗與資訊架構。": "Owned the launch and upkeep of the first version of the new E.SUN Securities app, led cross-department work such as order flow improvements and the advisory hub, and used feedback and product data to improve usability and information architecture.",
   "App 第一版上線畫面": "First release screens",
   "挑戰｜優化核心交易與投資服務體驗": "Challenge｜Improving core trading and investment flows",
   "主導玉山證券 App 產品設計，負責下單流程與投顧專區整合等功能設計，從跨單位需求、Firebase後台數據、操作情境與資訊架構出發，改善APP使用體驗。": "Led product design for the E.SUN Securities app, covering the order flow and advisory hub. Worked from cross-department needs, Firebase analytics, usage scenarios and information architecture to improve the app experience.",
@@ -327,6 +328,7 @@ window.UMIN_EN = {
   "網站最終通過 AA 無障礙標章認證，在大量資訊與規範限制下，同時兼顧前台閱讀與後台管理效率。": "The site passed Taiwan's AA web accessibility certification, balancing public readability and admin efficiency despite heavy content and strict rules.",
   "AA 無障礙標章認證成果": "AA accessibility certification",
   "前往站台": "Visit site",
+  "前往商店": "Get the app",
 
   /* NFT */
   "提升NFT交易信任感｜UX研究": "Building trust in NFT trading | UX research",

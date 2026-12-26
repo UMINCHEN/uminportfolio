@@ -869,9 +869,12 @@ body::before {
 .slide--how { gap: clamp(20px, 4vh, 40px); }
 .slide--text.slide--how .slide__text { align-self: center; display: grid; gap: clamp(28px, 6.5vh, 60px); font-size: clamp(1rem, 1.4vw, 1.25rem); }
 .how { display: grid; gap: clamp(12px, 2.4vh, 20px); }
-.slide--text.slide--how .slide__text:has(.how--loop, .how--flow, .how--shots, .how--chat) { align-self: stretch; }   /* text right under the title, the drawing centred in the rest */
-.how--loop { grid-template-rows: auto auto 1fr; }
-.how--loop .loop { align-self: center; }
+.slide--text.slide--how .slide__text:has(.how--loop, .how--shots, .how--chat) { align-self: stretch; }   /* text right under the title, the drawing centred in the rest */
+.how--loop { grid-template-rows: auto 1fr; }
+.how--loop .views__bar { margin: 0 0 clamp(12px, 2.4vh, 20px); border-bottom: 2px solid var(--line); }   /* two tabs on one line: the process, and working with Claude */
+.how--loop .seg { margin-bottom: -2px; }
+.how--loop .view { gap: clamp(12px, 2.4vh, 20px); }
+.how--loop .view > :is(.loop, .workflow) { margin-block: auto; }
 .how p { margin: 0; color: var(--ink); line-height: 1.7; }
 @media (max-width: 640px) { .slide--text.slide--how .slide__text { gap: 32px; } .how--loop { gap: 36px; } }
 
@@ -948,8 +951,7 @@ body::before {
 .how--chat { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: center; }
 .chat { display: grid; gap: 26px; justify-self: start; }
 /* workflow (About): four steps, each split into what I do and what Claude does */
-.how--flow { grid-template-rows: auto 1fr; gap: clamp(24px, 5vh, 48px); }
-.workflow { list-style: none; margin: 0; padding: 0; align-self: center; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; font-size: 1rem; }
+.workflow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; font-size: 1rem; }
 .workflow li { position: relative; padding: 20px; border: 2px solid var(--line); border-radius: var(--radius-card); }
 .workflow .workflow__tool { display: flex; white-space: nowrap; align-items: center; gap: 10px; font-weight: 700; color: var(--accent); }
 .workflow .step__n { margin: 0; }
@@ -959,12 +961,19 @@ body::before {
 .workflow dt { font-size: 0.88em; font-weight: 700; line-height: 1.5; color: var(--ink-mid); }
 .workflow dd { margin: 2px 0 0; line-height: 1.65; text-wrap: pretty; }
 .workflow__arrow { position: absolute; top: calc(50% - 9px); left: calc(100% + 11px); width: 18px; height: 18px; color: var(--ink-mid); }
-@media (min-width: 961px) { .how--flow .say .say__bubble { font-size: 1.05em; } .workflow { row-gap: 0; }
+@media (min-width: 961px) { .workflow { row-gap: 0; }
   .workflow li { display: grid; grid-row: span 4; grid-template-rows: subgrid; }   /* the four cards line up row by row */
   .workflow dl { display: contents; }
   .workflow dl > div { padding-bottom: 14px; }
 }
 @media (min-width: 961px) and (max-width: 1199px) { .workflow { column-gap: 28px; font-size: 0.9rem; } .workflow li { padding: 14px; } .workflow__arrow { left: calc(100% + 7px); width: 14px; } }
+@media (min-width: 961px) and (max-height: 800px) {   /* short laptops: the cards still fit without scrolling */
+  .workflow { font-size: 0.9rem; }
+  .workflow li { padding: 10px 14px; }
+  .workflow__h { margin: 4px 0 8px; font-size: 1.15em; }
+  .workflow dl > div { padding: 6px 0; }
+  .workflow :is(dt, dd) { line-height: 1.45; }
+}
 @media (min-width: 641px) and (max-width: 960px) { .workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
 @media (max-width: 640px) { .workflow { grid-template-columns: minmax(0, 1fr); gap: 14px; } .workflow li { padding: 14px 16px; } .workflow__h { margin: 8px 0 10px; } .workflow dl { gap: 10px; } .workflow dl > div { display: grid; grid-template-columns: 4em minmax(0, 1fr); padding-top: 10px; } .workflow dd { margin: 0; } }
 @media (max-width: 960px) { .workflow__arrow { display: none; } }
@@ -1065,7 +1074,7 @@ body::before {
 }
 /* Gian and forestry first pages: title on the left, button on the right */
 @media (max-width: 960px) {
-  .slide--cover .slide__text:has(.modal__foot) { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .slide--cover .slide__text:has(.modal__foot) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }   /* the button drops below a title that needs the whole line */
   .slide--cover .modal__foot { flex: none; margin-top: 0; }
 }
 
@@ -1088,7 +1097,6 @@ body::before {
   .id-line { --btn: 0px; }   /* the button sits below here */
   :root[lang="en"] .cover__role .id-tag { font-size: min(1.05rem, 4.2vw); }
   #m-bio .deck__tab { white-space: normal; text-align: center; }   /* longer names: wrap rather than run off a narrow phone */
-  :root[lang="en"] #m-bio .deck__tab { font-size: clamp(0.62rem, 3vw, 0.8rem); }   /* six English names across a phone */
   .modal--deck .modal__kicker { font-size: 0.8rem; }
   :root[lang="en"] .modal--deck .modal__kicker { gap: 8px; font-size: 0.7rem; letter-spacing: 0; }   /* longer names: two lines at most */
   :root[lang="en"] .modal--deck .modal__kicker-sub { flex: 0 0 auto; max-width: 46%; }
