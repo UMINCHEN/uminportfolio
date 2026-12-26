@@ -654,6 +654,7 @@ body::before {
 .axis__item--l { grid-column: 1; text-align: right; }
 .axis__item--r { grid-column: 3; }
 .axis__name { font-family: var(--font-cjk); font-size: 1.15rem; font-weight: 700; line-height: 1.5; }
+.axis__link { padding: 0; font: inherit; letter-spacing: inherit; color: inherit; text-align: inherit; background: none; border: 0; cursor: pointer; }   /* opens the official site; looks like plain text (U, 2026-12-26) */
 .axis__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; line-height: 1.5; }
 .axis__item--l .axis__meta { flex-direction: row-reverse; }   /* mirrored: the role stays next to the axis side */
 .axis__date { font-size: 0.65rem; line-height: 1.8; color: var(--ink-dim); word-spacing: -0.4em; }
@@ -810,6 +811,7 @@ body::before {
 .collage .ph:first-child { grid-row: 1 / 3; }
 @media (max-width: 960px) {
   /* bubble, signature row, then the photos (U, 2026-12-26) */
+  .slide:has(.how--chat) { min-height: 100%; grid-template-rows: minmax(0, 1fr); align-content: stretch; }
   .how--chat { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
   .chat { display: contents; }
   .collage { order: 1; flex: 1 1 280px; max-height: 460px; }
@@ -883,16 +885,18 @@ body::before {
   :root:not([lang="en"]) .modal :is(.case__p, .step__body p, .checklist li, .job__list li, .slide--text p) { word-break: keep-all; overflow-wrap: anywhere; }
 }
 
-/* phones: project pages and About are one long page instead of slides; .is-flow comes from index.html at ≤960px (U, 2026-12-26) */
-.modal--deck.is-flow .modal__scroll { padding-top: 0; padding-bottom: 40px; }
-.is-flow .slide { padding-block: 28px 44px; }
-.is-flow .slide:last-of-type { padding-bottom: 0; }
-.is-flow .slide--cont > .case__h { display: none; }   /* next step of the same section: the title is not repeated */
-#m-bio.is-flow .case__h { position: relative; width: auto; height: auto; padding-left: calc(1.15em + 10px); overflow: visible; clip-path: none; font-size: 1.35rem; }
-#m-bio.is-flow .slide--text { grid-template-rows: none; }
-#m-bio.is-flow .info__h::before { display: none; }   /* the section title above already carries the star */
-.is-flow .slide:not(.is-seen) :is(.loop path, .loop li, .id-tag, .detect) { animation-play-state: paused; }
-.is-flow .slide:not(.is-seen) .say__bubble { visibility: hidden; }
+/* phones: one page at a time, turned with two icon buttons floating bottom right, same size as the close button (U, 2026-12-26) */
+@media (max-width: 960px) {
+  .modal--deck .modal__scroll { padding-bottom: 92px; }   /* the last line can always scroll clear of the buttons */
+  .deck__foot { position: absolute; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 1; gap: 12px; padding: 0; border: 0; pointer-events: none; }
+  .deck__foot .btn { width: 40px; height: 40px; padding: 0; justify-content: center; font-size: 1.35rem; pointer-events: auto; }
+  .deck__foot .btn > span, .deck__count { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* Gian page: title on the left, button on the right */
+@media (max-width: 960px) {
+  #m-gian .slide__text { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  #m-gian .modal__foot { flex: none; margin-top: 0; }
+}
 
 @media (max-width: 520px) {
   :root { --dash-pad: 18px; }
