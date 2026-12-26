@@ -595,6 +595,53 @@ body::before {
   .slide:not(.slide--cover):not(.slide--text) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 32px; }
 }
 
+/* ---- AIoT case, laid out like U's Figma deck (2026-12-26): full-width pages, two-column cards, role table, before / after ---- */
+@media (min-width: 961px) {
+  .modal--deck .slide.slide--full:not(.slide--cover):not(.slide--text) { grid-template-columns: minmax(0, 1fr); }
+  .modal--deck .slide.slide--full:not(.slide--cover):not(.slide--text) > .slide__text { grid-column: 1; }
+}
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; font-size: 0.92em; }
+.duo__h, .flow__h { font-weight: 700; color: var(--accent); }
+.duo__h { margin-bottom: 14px; font-size: 1.05em; line-height: 1.5; }
+.duo__list, .flow ol { margin: 0; padding: 0; list-style: none; }
+.duo__list { display: flex; flex-direction: column; gap: 12px; }
+.duo__list li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; padding: 14px 18px; border: 2px solid var(--line); border-radius: var(--radius-card); }
+.duo__list .step__n { margin-top: 0.3em; }
+.duo__t { font-weight: 700; line-height: 1.65; }
+.duo__t s { font-weight: 400; color: var(--ink-dim); }
+.duo__p { grid-column: 2; margin-top: 4px; font-size: 0.92em; line-height: 1.75; }
+.team > div { padding: 12px 0; border-bottom: 2px solid var(--line-soft); }
+.team > div:first-child { padding-top: 0; }
+.team dt { font-weight: 700; color: var(--accent); line-height: 1.6; }
+.team dd { margin: 0; line-height: 1.7; }
+.roles { width: 100%; margin-top: 24px; border-collapse: collapse; text-align: left; }
+.roles :is(th, td) { padding: 18px 24px 18px 0; border-bottom: 2px solid var(--line-soft); line-height: 1.6; vertical-align: top; }
+.roles thead :is(th, td) { padding-block: 0 10px; border-color: var(--line); color: var(--accent); font-weight: 700; }
+.roles tbody th { font-weight: 700; }
+.roles tbody :is(th, td) { word-break: keep-all; }
+.duo :is(.duo__t, .duo__p) { text-wrap: pretty; }
+.flows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+.flow__h { margin-bottom: 10px; font-size: 0.85em; line-height: 1.4; color: var(--ink-mid); }
+:is(.flow--new, .pair > :last-child) .flow__h { color: var(--accent); }
+.flow ol { display: flex; flex-direction: column; font-size: 0.88em; }
+.flow li { position: relative; padding: 7px 10px; border: 2px solid var(--line); border-radius: var(--radius-card); line-height: 1.5; text-align: center; }
+.flow li + li:not(.flow__note) { margin-top: 18px; }
+.flow li + li:not(.flow__note)::before { content: ""; position: absolute; left: calc(50% - 1px); bottom: calc(100% + 2px); width: 2px; height: 18px; background: var(--line); }
+.flow li.flow__note { padding: 18px 0 0; border: 0; font-size: 0.92em; color: var(--accent); }
+.flow li.flow__note::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; width: 2px; height: 16px; background: var(--line); }
+.flow--new li { border-color: var(--accent-deep); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; min-width: 0; margin-top: 28px; }
+@media (min-width: 961px) { .slide .pair .ph--wide { max-height: max(200px, calc(100vh - 420px)); } }
+.pair > div { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 12px; }
+.pair__h { display: flex; flex-direction: column; font-size: clamp(0.95rem, 1.1vw, 1.2rem); font-weight: 700; line-height: 1.6; }
+.pair__h .flow__h { margin-bottom: 2px; }
+@media (max-width: 960px) {
+  .duo, .pair { grid-template-columns: minmax(0, 1fr); }
+  .pair > div { grid-template-rows: auto; grid-row: auto; }
+  .roles { margin-top: 16px; font-size: 0.92em; }
+  .roles :is(th, td) { padding: 12px 10px 12px 0; }
+}
+
 /* ---- work history: title on the left, timeline on the right ---- */
 .work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 32px 48px; align-items: start; width: 100%; max-width: 1360px; margin: 0 auto; }
 :is(#m-work, #m-projects, #m-values) .modal__kicker { font-size: 0.95rem; }
@@ -884,7 +931,7 @@ body::before {
   .deck__tab { flex: 1 1 auto; min-height: 40px; padding: 2px 6px 0; }
   /* copy fills the whole line on phones; both edges line up in Chinese (U, 2026-12-26) */
   .modal :is(.case__p, .step__body p, .checklist li, .job__list li, .asks p, .say .say__bubble) { text-wrap: wrap; }
-  :root:not([lang="en"]) .modal :is(.case__p, .step__body p, .checklist li, .job__list li, .asks p) { word-break: normal; text-align: justify; text-wrap: pretty; }   /* pretty: no single character alone on the last line */
+  :root:not([lang="en"]) .modal :is(.case__p, .step__body p, .checklist li, .job__list li, .asks p, .duo__p) { word-break: normal; text-align: justify; text-wrap: pretty; }   /* pretty: no single character alone on the last line */
 }
 
 /* phones: one page at a time, turned with two icon buttons floating bottom right, same size as the close button (U, 2026-12-26) */

@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=143" />
+  <link rel="stylesheet" href="style.css?v=144" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -619,91 +619,174 @@
           </div>
           <figure class="ph ph--wide" data-name="work-aiot-context.jpg">
             <figcaption class="ph__name">work-aiot-context.jpg</figcaption>
-            <span class="ph__desc">跨平台、跨設備產品生態示意</span>
+            <span class="ph__desc">跨平台產品畫面總覽</span>
           </figure>
         </section>
 
-        <section class="slide" hidden>
-          <h3 class="case__h">挑戰｜讓複雜系統變得<wbr>可理解、可操作</h3>
+        <section class="slide slide--full" hidden>
+          <h3 class="case__h">挑戰｜挑戰與核心決策</h3>
           <div class="slide__text">
-            <p class="case__p">作為主要產品設計者，我負責從需求釐清、流程設計到 UI 落地，並與 PM、前後端及韌體工程師協作。設計範圍涵蓋多層級權限、設備控制、即時監控、異常告警、LLM 功能以及跨產品 Design System。</p>
-          </div>
-          <figure class="ph ph--wide" data-name="work-aiot-role.jpg">
-            <figcaption class="ph__name">work-aiot-role.jpg</figcaption>
-            <span class="ph__desc">協作角色 / 任務範圍</span>
-          </figure>
-        </section>
-
-        <section class="slide" hidden>
-          <h3 class="case__h">設計｜建立<wbr>可跨產品延伸的<wbr>核心規則</h3>
-          <div class="slide__text">
-            <div class="step">
-              <span class="pixel-num step__n">01</span>
-              <div class="step__body">
-                <h4 class="step__h">權限設計：<wbr>釐清角色、設備與資料關係</h4>
-                <p>面對不同客戶、組織層級與使用角色，我先拆解「誰能看到什麼、控制什麼、管理什麼」，整理角色、設備與資料範圍之間的關係。</p>
-                <p>將複雜權限轉換為可理解的設定流程與介面層級，讓管理者能快速確認不同角色的操作範圍，也避免使用者接觸到不屬於自身權限的設備與資訊。</p>
+            <div class="duo">
+              <div>
+                <h4 class="duo__h">挑戰</h4>
+                <ol class="duo__list">
+                  <li><span class="pixel-num step__n">01</span><p class="duo__t">沒有PM、規格書或文件不足、需求模糊，啟動成本極高。</p></li>
+                  <li><span class="pixel-num step__n">02</span><p class="duo__t">既有產品操作間不一致，且有許多違反易用性原則的地方。</p></li>
+                  <li><span class="pixel-num step__n">03</span><p class="duo__t">需要同時啟動多個產品，包含網頁、APP與桌面應用程式</p></li>
+                  <li><span class="pixel-num step__n">04</span><p class="duo__t"><s>老闆馬上就要</s></p></li>
+                </ol>
+              </div>
+              <div>
+                <h4 class="duo__h">核心決策</h4>
+                <ol class="duo__list">
+                  <li><span class="pixel-num step__n">01</span><p class="duo__t">主動補位收集數據、制定設計目標</p><p class="duo__p">在需求模糊的情境下，透過功能盤點、競品分析與跨部門協作，將問題收斂成可執行的設計方案。</p></li>
+                  <li><span class="pixel-num step__n">02</span><p class="duo__t">設計系統導入提升開發效率</p><p class="duo__p">建立並維護跨產品設計系統，提升介面一致性與設計/開發效率。</p></li>
+                  <li><span class="pixel-num step__n">03</span><p class="duo__t">梳理流程，建立文件，建立跨平台工作流程</p><p class="duo__p">整合既有產品與競品流程，設計 AIoT 跨平台產品，並在交付時建立團隊工作流程。</p></li>
+                </ol>
               </div>
             </div>
           </div>
-          <figure class="ph ph--wide" data-name="work-aiot-permission.jpg">
-            <figcaption class="ph__name">work-aiot-permission.jpg</figcaption>
-            <span class="ph__desc">權限設定畫面</span>
-          </figure>
         </section>
 
         <section class="slide" hidden>
-          <h3 class="case__h">設計｜建立<wbr>可跨產品延伸的<wbr>核心規則</h3>
+          <h3 class="case__h">設計｜建立協作機制</h3>
           <div class="slide__text">
-            <div class="step">
-              <span class="pixel-num step__n">02</span>
-              <div class="step__body">
-                <h4 class="step__h">監控與告警：<wbr>縮短從發現到處理的流程</h4>
-                <p>監控情境需要同時處理大量即時影像、設備狀態與異常事件，因此設計重點不是顯示更多資訊，而是協助操作者快速判斷「現在需要處理什麼」。</p>
-                <p>我重新整理儀表板資訊層級，將即時狀態、異常事件與設備資訊集中呈現，並建立從 發現異常 → 查看事件 → 確認設備 → 執行處置 的操作流程，降低在不同頁面間切換的成本。</p>
-              </div>
-            </div>
+            <dl class="team">
+              <div><dt>PO</dt><dd>以競品確認各產品定位、功能</dd></div>
+              <div><dt>Firmware / Back-end</dt><dd>確認欄位/可行性</dd></div>
+              <div><dt>Front-end / iOS / Android</dt><dd>資料與互動邏輯</dd></div>
+              <div><dt>UI/UX</dt><dd>提供設計系統與欄位，同步進度</dd></div>
+            </dl>
           </div>
-          <figure class="ph ph--wide" data-name="work-aiot-dashboard.jpg">
-            <figcaption class="ph__name">work-aiot-dashboard.jpg</figcaption>
-            <span class="ph__desc">監控儀表板 / 告警處置流程</span>
+          <figure class="ph ph--wide" data-name="work-aiot-team.jpg">
+            <figcaption class="ph__name">work-aiot-team.jpg</figcaption>
+            <span class="ph__desc">跨部門協作關係圖</span>
           </figure>
         </section>
 
-        <section class="slide" hidden>
-          <h3 class="case__h">設計｜建立<wbr>可跨產品延伸的<wbr>核心規則</h3>
+        <section class="slide slide--full" hidden>
+          <h3 class="case__h">設計｜釐清產品策略<wbr>與設計方向</h3>
           <div class="slide__text">
-            <div class="step">
-              <span class="pixel-num step__n">03</span>
-              <div class="step__body">
-                <h4 class="step__h">LLM 功能：<wbr>讓 AI 進入既有工作流程</h4>
-                <p>LLM 並非獨立聊天室，而是作為既有監控與管理流程的輔助工具。</p>
-                <p>我從實際任務出發，定義 AI 可以協助查詢、摘要與操作的位置，並設計提示、回覆與操作回饋方式，讓使用者能以自然語言取得系統資訊，同時保留必要的操作確認與系統狀態，避免 AI 回覆與實際設備操作脫節。</p>
-              </div>
-            </div>
+            <p class="case__p">釐清商業模式，梳理不同產品定位與設計目標。</p>
+            <table class="roles">
+              <thead><tr><td></td><th scope="col">角色需求</th><th scope="col">對應產品</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">FAE (現場工程師)</th><td>搜尋設備、設備設定</td><td>IPfinder / WEB</td></tr>
+                <tr><th scope="row">管理者 (Admin)</th><td>監看、回放、事件、權限、排程</td><td>WEB / VMS / APP</td></tr>
+                <tr><th scope="row">一般使用者 (User)</th><td>遠端查看、簡易操作</td><td>WEB / VMS / APP</td></tr>
+                <tr><th scope="row">訪客 (Guest)</th><td>純瀏覽</td><td>WEB/本地裝置</td></tr>
+              </tbody>
+            </table>
           </div>
-          <figure class="ph ph--wide" data-name="work-aiot-llm.jpg">
-            <figcaption class="ph__name">work-aiot-llm.jpg</figcaption>
-            <span class="ph__desc">LLM 功能畫面</span>
+        </section>
+
+        <section class="slide" hidden>
+          <h3 class="case__h">設計｜競品分析</h3>
+          <div class="slide__text">
+            <p class="case__p">與主管討論並決定生態系產品策略</p>
+            <p class="case__p"><strong>不與大廠拼功能，而是朝向小眾、低彈性、高特色設計</strong></p>
+          </div>
+          <figure class="ph ph--wide" data-name="work-aiot-competitors.jpg">
+            <figcaption class="ph__name">work-aiot-competitors.jpg</figcaption>
+            <span class="ph__desc">競品定位圖：B2B / B2C、功能完整 / 功能精簡</span>
           </figure>
         </section>
 
         <section class="slide" hidden>
-          <h3 class="case__h">設計｜建立<wbr>可跨產品延伸的<wbr>核心規則</h3>
+          <h3 class="case__h">設計｜以設計系統<wbr>降低開發成本</h3>
           <div class="slide__text">
-            <div class="step">
-              <span class="pixel-num step__n">04</span>
-              <div class="step__body">
-                <h4 class="step__h">Design System：<wbr>統一多產品的設計與開發規則</h4>
-                <p>因產品橫跨 Web、Desktop、App 與不同專案，早期各產品存在元件與視覺規則不一致的問題。</p>
-                <p>我建立跨產品 Design System，包含語意化色票、深淺模式、狀態規則與共用元件，並與工程端確認可重複使用的實作方式，使新功能能直接沿用既有規則，而非每次重新設計與開發。</p>
-              </div>
-            </div>
+            <p class="case__p">制定團隊準設計系統，並複用於多個產品，希望降低開發成本和教學文件製作成本</p>
+            <ul class="checklist">
+              <li>語意化色彩命名</li>
+              <li>元件庫建置與交付</li>
+              <li>深淺色票對應轉換</li>
+            </ul>
           </div>
           <figure class="ph ph--wide" data-name="work-aiot-tokens.jpg">
             <figcaption class="ph__name">work-aiot-tokens.jpg</figcaption>
-            <span class="ph__desc">語意化色票 / 共用元件</span>
+            <span class="ph__desc">語意化色票 / 元件庫 / 深淺模式</span>
           </figure>
+        </section>
+
+        <section class="slide" hidden>
+          <h3 class="case__h">設計｜LLM操作流程設計</h3>
+          <div class="slide__text">
+            <p class="case__p">相比手動操作，預期提升30%的查詢效率</p>
+            <ul class="checklist">
+              <li>預先列出使用者需求</li>
+              <li>運作狀態透明化</li>
+              <li>錯誤引導</li>
+            </ul>
+          </div>
+          <figure class="ph ph--wide" data-name="work-aiot-llm.jpg">
+            <figcaption class="ph__name">work-aiot-llm.jpg</figcaption>
+            <span class="ph__desc">LLM 語音指令流程畫面</span>
+          </figure>
+        </section>
+
+        <section class="slide" hidden>
+          <h3 class="case__h">設計｜將複雜規則<wbr>轉化為清晰流程</h3>
+          <div class="slide__text">
+            <ul class="checklist">
+              <li>梳理流程並減少2次點擊，更好上手</li>
+              <li>依照平台特性轉化為適用操作</li>
+            </ul>
+            <div class="flows">
+              <div class="flow"><p class="flow__h">BEFORE</p><ol><li>新增設備</li><li>掃描</li><li>選取設備</li><li>測試</li><li>成功連線設備</li></ol></div>
+              <div class="flow flow--new"><p class="flow__h">AFTER</p><ol><li>新增設備</li><li class="flow__note">自動掃描</li><li>選取設備</li><li class="flow__note">自動測試</li><li>成功連線設備</li></ol></div>
+            </div>
+          </div>
+          <figure class="ph ph--wide" data-name="work-aiot-add-device.jpg">
+            <figcaption class="ph__name">work-aiot-add-device.jpg</figcaption>
+            <span class="ph__desc">新增設備：桌面版 / 手機版</span>
+          </figure>
+        </section>
+
+        <section class="slide slide--full" hidden>
+          <h3 class="case__h">設計｜整合並優化<wbr>既有產品</h3>
+          <div class="slide__text">
+            <p class="case__p">針對核心操作，以最低的開發成本再設計，希望減少30%的操作時間、提升滿意度</p>
+            <p class="case__p"><strong>流程: 掃描 → 選取 → 設定 → 套用</strong></p>
+            <div class="pair">
+              <div>
+                <p class="pair__h"><span class="flow__h">BEFORE</span><span>不易閱讀與操作的排版</span></p>
+                <figure class="ph ph--wide" data-name="work-aiot-ipfinder-before.jpg">
+                  <figcaption class="ph__name">work-aiot-ipfinder-before.jpg</figcaption>
+                  <span class="ph__desc">IPfinder 改版前</span>
+                </figure>
+              </div>
+              <div>
+                <p class="pair__h"><span class="flow__h">AFTER</span><span>依照任務順序重組資訊與操作區</span></p>
+                <figure class="ph ph--wide" data-name="work-aiot-ipfinder-after.jpg">
+                  <figcaption class="ph__name">work-aiot-ipfinder-after.jpg</figcaption>
+                  <span class="ph__desc">IPfinder 改版後</span>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide slide--full" hidden>
+          <h3 class="case__h">設計｜權限規劃：<wbr>降低溝通成本</h3>
+          <div class="slide__text">
+            <p class="case__p">以文件降低複雜功能溝通成本</p>
+            <div class="pair">
+              <div>
+                <p class="pair__h"><span>規劃權限與極限案例</span></p>
+                <figure class="ph ph--wide" data-name="work-aiot-permission-doc.jpg">
+                  <figcaption class="ph__name">work-aiot-permission-doc.jpg</figcaption>
+                  <span class="ph__desc">權限規劃文件</span>
+                </figure>
+              </div>
+              <div>
+                <p class="pair__h"><span>在權限頁面設計對應機制</span></p>
+                <figure class="ph ph--wide" data-name="work-aiot-permission.jpg">
+                  <figcaption class="ph__name">work-aiot-permission.jpg</figcaption>
+                  <span class="ph__desc">權限設定畫面</span>
+                </figure>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section class="slide" hidden>
@@ -970,7 +1053,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=60"></script>
+  <script src="i18n-en.js?v=61"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
