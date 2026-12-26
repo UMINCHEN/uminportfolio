@@ -653,6 +653,7 @@ body::before {
 
 /* ---- work history: title on the left, timeline on the right ---- */
 .work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 32px 48px; align-items: start; width: 100%; max-width: 1360px; margin: 0 auto; }
+:is(#m-work, #m-projects, #m-values) .modal__title { font-weight: 400; }   /* popup titles are never bold (U, 2026-12-26) */
 :is(#m-work, #m-projects, #m-values) .modal__kicker { font-size: 0.95rem; }
 .work__sum { display: flex; align-items: center; gap: 12px; margin-top: 20px; font-family: var(--font-cjk); font-size: 1.1rem; line-height: 1.4; }
 .work__intro { margin-top: 20px; line-height: 1.85; }
@@ -819,7 +820,7 @@ body::before {
 }
 .say__body { min-height: calc(var(--px) * 17); display: grid; align-items: center; }
 .say__body::after { content: ""; position: absolute; right: calc(100% - 1px); top: calc(var(--px) * 7); width: calc(var(--px) * 3); height: calc(var(--px) * 3); background: var(--say); clip-path: polygon(0 0, 100% 0, 100% 100%, 66.66% 100%, 66.66% 66.66%, 33.33% 66.66%, 33.33% 33.33%, 0 33.33%); }
-.say .say__bubble { text-wrap: pretty; }
+.say .say__bubble { text-wrap: pretty; font-weight: 600; }   /* semibold (U, 2026-12-26) */
 .how--chat .say__bubble { word-break: keep-all; overflow-wrap: anywhere; }   /* wraps after punctuation, never inside a word */
 @media (min-width: 961px) { .how--shots .say .say__bubble { font-size: 1.05em; } .how--chat .say .say__bubble { font-size: 1.1em; } :root[lang="en"] .how--chat .say .say__bubble { padding-inline: 18px; font-size: 1.03em; } }   /* keeps the longest bubble on one line */
 .say__rest { visibility: hidden; }
@@ -904,7 +905,7 @@ body::before {
 }
 .confirm-box::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: var(--corner-studs); }
 .modal--confirm.is-open .confirm-box { opacity: 1; transform: none; }
-.confirm-box__title { font-family: var(--font-pixel-cjk); font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+.confirm-box__title { font-family: var(--font-pixel-cjk); font-size: 1.1rem; font-weight: 400; color: var(--ink); margin-bottom: 14px; }
 .confirm-box__desc { color: var(--ink-mid); font-size: 0.95rem; line-height: 1.75; margin-bottom: 26px; }
 .confirm-box__url { display: inline-block; margin-top: 4px; color: var(--accent); font-weight: 700; word-break: break-all; }
 .confirm-box__actions { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
