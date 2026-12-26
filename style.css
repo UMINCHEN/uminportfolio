@@ -444,9 +444,10 @@ body::before {
 .case__p { color: var(--ink); font-size: 1em; line-height: 1.85; margin-bottom: 12px; }
 .case__p strong { color: var(--accent); font-weight: 900; }
 
-.step { display: grid; grid-template-columns: auto 1fr; gap: 18px; }
-.step__n { font-size: 1.35rem; color: var(--on-accent); background: var(--accent); padding: 10px 12px; height: max-content; border-radius: var(--radius); box-shadow: 3px 3px 0 var(--accent-deep); }
-.step__body { min-width: 0; }
+.step { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: start; }   /* small number beside the title, text full width below (U, 2026-12-26) */
+.step__n { margin-top: 0.3em; font-size: 0.8rem; line-height: 1; color: var(--on-accent); background: var(--accent); padding: 5px 4px 4px 6px; border-radius: 2px; box-shadow: 2px 2px 0 var(--accent-deep); }
+.step__body { display: contents; }
+.step__body p { grid-column: 1 / -1; }
 .step__h { font-size: 1.12em; line-height: 1.5; font-weight: 900; color: var(--ink); margin-bottom: 8px; }
 .step__body p { color: var(--ink); font-size: 1em; line-height: 1.82; margin-bottom: 8px; }
 
@@ -905,8 +906,6 @@ body::before {
   .dash__row--minor { grid-template-columns: 1fr; }
   .tile.tile--sm .ph { aspect-ratio: 16 / 9; }
   .tile--sm .tile__cap { padding-left: 20px; padding-right: 20px; min-height: 0; }
-  .step { grid-template-columns: 1fr; gap: 10px; }
-  .step__n { justify-self: start; }
   .deck__tab { gap: 6px; padding: 2px 2px 0; font-size: 0.8rem; }   /* letter and name on one line, to leave the screen to the content */
   :root[lang="en"] .deck__tab { gap: 3px; }
   .id-line { --btn: 0px; }   /* the button sits below here */
