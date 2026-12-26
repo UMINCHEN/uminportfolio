@@ -444,10 +444,10 @@ body::before {
 .case__p { color: var(--ink); font-size: 1em; line-height: 1.85; margin-bottom: 12px; }
 .case__p strong { color: var(--accent); font-weight: 900; }
 
-.step { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: start; }   /* small number beside the title, text full width below (U, 2026-12-26) */
-.step__n { margin-top: 0.3em; font-size: 0.8rem; line-height: 1; color: var(--on-accent); background: var(--accent); padding: 5px 4px 4px 6px; border-radius: 2px; box-shadow: 2px 2px 0 var(--accent-deep); }
+.step { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; }   /* 編號是小標前的小標籤，跟小標第一行同一排；內文吃滿整欄 */
+.step__n { font-size: 0.75rem; line-height: 1; color: var(--on-accent); background: var(--accent); padding: 5px 5px 4px 6px; height: max-content; margin-top: 4px; border-radius: var(--radius); }
 .step__body { display: contents; }
-.step__body p { grid-column: 1 / -1; }
+.step__body p { grid-column: 1 / -1; min-width: 0; }
 .step__h { font-size: 1.12em; line-height: 1.5; font-weight: 900; color: var(--ink); margin-bottom: 8px; }
 .step__body p { color: var(--ink); font-size: 1em; line-height: 1.82; margin-bottom: 8px; }
 
