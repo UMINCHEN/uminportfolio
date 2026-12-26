@@ -854,7 +854,9 @@ body::before {
 
 /* ============================================================ RESPONSIVE ============================================================ */
 @media (max-width: 960px) {
-  .nav { position: sticky; top: 0; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(8px); border-bottom: 2px solid var(--line); }
+  /* pixel screen instead of frosted glass: solid bar with a grid of 3px holes, the page only just shows through (U, 2026-12-26) */
+  .nav { background: conic-gradient(var(--bg) 75%, color-mix(in srgb, var(--bg) 90%, transparent) 0) 0 0 / 6px 6px; }
+  .nav { position: sticky; top: 0; border-bottom: 2px solid var(--line); }
   body.no-scroll .nav { transform: translateY(var(--locked-y)); }   /* the locked page is shifted up; keep the header in view behind small dialogs */
   .nav__inner { padding-top: 10px; padding-bottom: 12px; }
   .dash { display: flex; flex-direction: column; }
