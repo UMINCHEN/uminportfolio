@@ -869,6 +869,9 @@ body::before {
   .slide { grid-template-rows: none; align-content: start; min-height: 0; gap: 22px; }
   .slide .case__h { font-size: clamp(1rem, 4.85vw, 1.35rem); text-wrap: balance; }   /* one line on phones too */
   .slide--text .checklist { gap: 16px; }
+  /* project name on the left, subtitle on the right next to the close button (U, 2026-12-26) */
+  .modal--deck .modal__kicker { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-right: 0; }
+  .modal--deck .modal__kicker-sub { margin-left: 0; text-align: right; text-wrap: balance; }
   .modal--deck .modal__bar { height: auto; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 12px 20px 0; }
   .modal--deck .modal__close { grid-column: 2; }
   .deck__toc { grid-column: 1 / -1; grid-row: 2; margin: 8px -20px -2px; }
@@ -910,6 +913,8 @@ body::before {
   :root[lang="en"] .cover__role .id-tag { font-size: min(1.05rem, 4.2vw); }
   #m-bio .deck__tab { white-space: normal; text-align: center; }   /* longer names: wrap rather than run off a narrow phone */
   .modal--deck .modal__kicker { font-size: 0.8rem; }
+  :root[lang="en"] .modal--deck .modal__kicker { gap: 8px; font-size: 0.7rem; letter-spacing: 0; }   /* longer names: two lines at most */
+  :root[lang="en"] .modal--deck .modal__kicker-sub { flex: 0 0 auto; max-width: 46%; }
 }
 
 @media (max-width: 380px) {
