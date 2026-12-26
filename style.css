@@ -399,7 +399,7 @@ body::before {
   .id-line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .win__hi { font-size: clamp(1.4rem, 4.4cqi, 1.9rem); }
 }
-.id-tag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 8px; border: 2px solid var(--accent); border-radius: var(--radius-card); background: var(--bg); color: var(--accent); font-family: var(--font-pixel-cjk); font-size: 1.05rem; line-height: 1.4; white-space: nowrap; }
+.id-tag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 8px; border: 1px solid var(--accent); border-radius: var(--radius-card); background: var(--bg); color: var(--accent); font-family: var(--font-pixel-cjk); font-size: 1.05rem; line-height: 1.4; white-space: nowrap; }
 .id-tag::before { content: ""; flex: none; width: 1.1em; height: 1.1em; background: url('images/pixel-star.gif?v=3') center / contain no-repeat; image-rendering: pixelated; }
 /* neon: only the frame is lit, with a small soft glow outwards; the inside is a step lighter than the page. Dim for 0.7s, then snaps on like a switch (no fade) and stays on */
 :root:not([data-theme="win95"]) .id-tag { --glow: 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent), 0 0 9px color-mix(in srgb, var(--accent) 30%, transparent); background: var(--surface); border-color: var(--accent-hi); box-shadow: var(--glow); animation: neon-on 0.7s step-end backwards; }
@@ -441,6 +441,7 @@ body::before {
   font-size: clamp(1.7rem, 3.4vw, 3rem); font-weight: 700; line-height: 1.35; letter-spacing: 0.02em; color: var(--ink);
   word-break: keep-all; overflow-wrap: anywhere;   /* wrap at spaces and ｜, not inside a word */
 }
+.slide--cover .modal__title:has(.modal__title-year) { font-family: var(--font-cjk); }   /* project covers in sans (U, 2026-12-26) */
 .modal__sub { font-family: var(--font-cjk); display: block; margin-top: 0.4em; font-size: 0.5em; font-weight: 400; color: var(--ink-dim); }
 .modal__title-year { flex: none; white-space: nowrap; font-size: 0.42em; font-weight: 400; color: var(--ink-mid); }
 .case__h { font-family: var(--font-cjk); font-size: clamp(1.35rem, 2.1vw, 1.9rem); font-weight: 700; line-height: 1.45; color: var(--ink); padding-left: 14px; border-left: 4px solid var(--accent); }
@@ -649,7 +650,7 @@ body::before {
 .axis__heads { --axis-gap: 18px; margin-bottom: var(--axis-gap); font-family: var(--font-cjk); font-size: 1rem; line-height: 1.4; color: var(--ink-mid); }
 .axis__heads > :first-child { text-align: right; }
 .axis__heads > :last-child { grid-column: 3; }
-.axis__year { position: relative; grid-column: 2; grid-row: 1; justify-self: center; align-self: start; padding: 8px 0; font-size: 0.7rem; color: var(--ink-dim); background: var(--axis-bg); }
+.axis__year { position: relative; grid-column: 2; grid-row: 1; justify-self: center; align-self: start; padding: 8px 0; font-size: 0.7rem; color: var(--accent); background: var(--axis-bg); }
 .axis__item { grid-row: 1; min-width: 0; margin-top: -2px; }   /* the pixel digits sit high in their box: lift the names level with them */
 .axis__item--l { grid-column: 1; text-align: right; }
 .axis__item--r { grid-column: 3; }
@@ -789,7 +790,7 @@ body::before {
 @keyframes loop-blink { 0%, 55% { visibility: hidden; } 33%, 77%, 100% { visibility: visible; } }
 @media (prefers-reduced-motion: reduce) { .loop__line path, .loop__line .loop__arrow, .loop__list > * { animation: none !important; } }
 /* same frame as the job title tag (.id-tag) */
-.loop__core { display: flex; align-items: center; gap: 0.45em; white-space: nowrap; padding: 0.55em 0.8em 0.55em 0.65em; font-size: 1.25em; font-weight: 700; color: var(--accent); background: var(--bg); border: 2px solid var(--accent); }
+.loop__core { display: flex; align-items: center; gap: 0.45em; white-space: nowrap; padding: 0.55em 0.8em 0.55em 0.65em; font-size: 1.25em; font-weight: 700; color: var(--accent); background: var(--bg); border: 1px solid var(--accent); }
 .loop__core::before { content: ""; flex: none; width: 1.1em; height: 1.1em; background: url('images/pixel-star.gif?v=3') center / contain no-repeat; image-rendering: pixelated; }
 [data-theme="win95"] .loop__core { background: #FFFFFF; }
 @media (prefers-reduced-motion: reduce) { .loop__core::before { background-image: url('images/pixel-star.png?v=3'); } }
@@ -881,8 +882,9 @@ body::before {
   .modal--deck .modal__close { grid-column: 2; }
   .deck__toc { grid-column: 1 / -1; grid-row: 2; margin: 8px -20px -2px; }
   .deck__tab { flex: 1 1 auto; min-height: 40px; padding: 2px 6px 0; }
-  /* Chinese copy breaks between words only: index.html puts a break point at every word edge */
-  :root:not([lang="en"]) .modal :is(.case__p, .step__body p, .checklist li, .job__list li, .slide--text p) { word-break: keep-all; overflow-wrap: anywhere; }
+  /* copy fills the whole line on phones; both edges line up in Chinese (U, 2026-12-26) */
+  .modal :is(.case__p, .step__body p, .checklist li, .job__list li, .asks p, .say .say__bubble) { text-wrap: wrap; }
+  :root:not([lang="en"]) .modal :is(.case__p, .step__body p, .checklist li, .job__list li, .asks p) { word-break: normal; text-align: justify; text-wrap: pretty; }   /* pretty: no single character alone on the last line */
 }
 
 /* phones: one page at a time, turned with two icon buttons floating bottom right, same size as the close button (U, 2026-12-26) */
@@ -890,6 +892,7 @@ body::before {
   .modal--deck .modal__scroll { padding-bottom: 92px; }   /* the last line can always scroll clear of the buttons */
   .deck__foot { position: absolute; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 1; gap: 12px; padding: 0; border: 0; pointer-events: none; }
   .deck__foot .btn { width: 40px; height: 40px; padding: 0; justify-content: center; font-size: 1.35rem; pointer-events: auto; }
+  .deck__foot .btn:disabled { background: var(--surface-2); border-color: var(--line); }   /* filled, so the page text never shows through */
   .deck__foot .btn > span, .deck__count { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 /* Gian page: title on the left, button on the right */

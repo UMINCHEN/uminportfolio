@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=142" />
+  <link rel="stylesheet" href="style.css?v=143" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -402,14 +402,14 @@
           <ol class="jobs">
             <li class="job">
               <p class="pixel-num job__date">2026.08 - 2026.12</p>
-              <h3 class="job__h"><span>玉山證券</span><span class="job__role">產品經理</span></h3>
+              <h3 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.esunsec.com.tw/">玉山證券</button></span><span class="job__role">產品經理</span></h3>
               <ul class="job__list">
                 <li>主責股票下單與投顧引流功能，整合跨部門需求、2,000+ 筆用戶評論分析及產品發布流程，推動產品優化與每週版本更新。</li>
               </ul>
             </li>
             <li class="job">
               <p class="pixel-num job__date">2024.02 - 2026.06</p>
-              <h3 class="job__h"><span>昇銳智慧科技</span><span class="job__role">產品設計師</span></h3>
+              <h3 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.hisharp.com/zh-tw">昇銳智慧科技</button></span><span class="job__role">產品設計師</span></h3>
               <ul class="job__list">
                 <li>負責 0-1 AIoT 跨平台 B2B 產品（Web、Desktop、App）設計，推動 6 項產品落地</li>
                 <li>規劃 LLM AI 功能並設計對話流程</li>
@@ -419,21 +419,21 @@
             </li>
             <li class="job">
               <p class="pixel-num job__date">2023.02 - 2024.02</p>
-              <h3 class="job__h"><span>崧旭資訊</span><span class="job__role">UI/UX 設計師</span></h3>
+              <h3 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.supergeotek.com/tw/">崧旭資訊</button></span><span class="job__role">UI/UX 設計師</span></h3>
               <ul class="job__list">
                 <li>負責 B2G 業務系統前後台與 GIS RWD 網頁設計，透過客戶需求訪談釐清情境，並提出相應的解決方案。</li>
               </ul>
             </li>
             <li class="job">
               <p class="pixel-num job__date">2022.02 - 2022.11</p>
-              <h3 class="job__h"><span>台灣設計研究院 (TDRI)</span><span class="job__role">設計研究助理</span></h3>
+              <h3 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.tdri.org.tw/">台灣設計研究院 (TDRI)</button></span><span class="job__role">設計研究助理</span></h3>
               <ul class="job__list">
                 <li>中英文文獻分析、訪談資料分析</li>
               </ul>
             </li>
             <li class="job">
               <p class="pixel-num job__date">2019.02 - 2020.07</p>
-              <h3 class="job__h"><span>匠家具</span><span class="job__role">UI/UX 設計師</span></h3>
+              <h3 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.gian-tw.com/about">匠家具</button></span><span class="job__role">UI/UX 設計師</span></h3>
               <ul class="job__list">
                 <li>品牌官網規劃、網站資訊架構與 UI 設計</li>
               </ul>
@@ -1007,8 +1007,8 @@
         var key = zh.trim();
         return lang === 'en' ? zh.replace(key, function () { return EN[key]; }) : zh;
       }
-      // 手機版內文只在詞和詞之間換行：在詞的交界放看不見的換行點（ZWSP），搭配 CSS 的 keep-all
-      var SOFT = '.modal :is(.case__p, .step__body p, .checklist li, .job__list li, .slide--text p, .proj__name, .asks p):not(.how--chat *)';
+      // 專案列表與價值觀對焦只在詞和詞之間換行：在詞的交界放看不見的換行點（ZWSP），搭配 CSS 的 keep-all；內頁內文填滿寬度，不用這個
+      var SOFT = '.modal :is(.proj__name, .asks p)';
       var KEEP = /監控|優化|投顧|涵蓋|下單|用戶|色票|語意化|元件庫|儀表板|前後台|前後端|後台|權限|層級|架構|不同|步驟|整併|同意書|埋點|客服|點擊|產品設計者|韌體|工程端|操作者|接觸到|不屬於|不只是|頁面|聊天室|而非|新功能|無障礙|標章|分層|元件化|競品|門檻|開戶率|使用率|證券|具備|具體化|上下游|建置|即時|維運|新需求|動線|並與|並主導|您覺得|為甚麼|上下班/g;
       var segmenter = window.Intl && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
       function softBreaks(text) {
