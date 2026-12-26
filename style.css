@@ -789,7 +789,6 @@ body::before {
 .collage .ph:first-child { grid-row: 1 / 3; }
 @media (max-width: 960px) {
   /* bubble, signature row, then the photos (U, 2026-12-26) */
-  .slide:has(.how--chat) { min-height: 100%; grid-template-rows: minmax(0, 1fr); align-content: stretch; }
   .how--chat { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
   .chat { display: contents; }
   .collage { order: 1; flex: 1 1 280px; max-height: 460px; }
@@ -856,11 +855,21 @@ body::before {
   .modal--deck .modal__bar { height: auto; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 12px 20px 0; }
   .modal--deck .modal__close { grid-column: 2; }
   .deck__toc { grid-column: 1 / -1; grid-row: 2; margin: 8px -20px -2px; }
-  .deck__foot .btn { font-size: 0.95rem; }   /* same size as the menu */
   .deck__tab { flex: 1 1 auto; min-height: 40px; padding: 2px 6px 0; }
   /* Chinese copy breaks between words only: index.html puts a break point at every word edge */
   :root:not([lang="en"]) .modal :is(.case__p, .step__body p, .checklist li, .job__list li, .slide--text p) { word-break: keep-all; overflow-wrap: anywhere; }
 }
+
+/* phones: project pages and About are one long page instead of slides; .is-flow comes from index.html at ≤960px (U, 2026-12-26) */
+.modal--deck.is-flow .modal__scroll { padding-top: 0; padding-bottom: 40px; }
+.is-flow .slide { padding-block: 28px 44px; }
+.is-flow .slide:last-of-type { padding-bottom: 0; }
+.is-flow .slide--cont > .case__h { display: none; }   /* next step of the same section: the title is not repeated */
+#m-bio.is-flow .case__h { position: relative; width: auto; height: auto; padding-left: calc(1.15em + 10px); overflow: visible; clip-path: none; font-size: 1.35rem; }
+#m-bio.is-flow .slide--text { grid-template-rows: none; }
+#m-bio.is-flow .info__h::before { display: none; }   /* the section title above already carries the star */
+.is-flow .slide:not(.is-seen) :is(.loop path, .loop li, .id-tag, .detect) { animation-play-state: paused; }
+.is-flow .slide:not(.is-seen) .say__bubble { visibility: hidden; }
 
 @media (max-width: 520px) {
   :root { --dash-pad: 18px; }
@@ -884,9 +893,6 @@ body::before {
   :root[lang="en"] .cover__role .id-tag { font-size: min(1.05rem, 4.2vw); }
   #m-bio .deck__tab { white-space: normal; text-align: center; }   /* longer names: wrap rather than run off a narrow phone */
   .modal--deck .modal__kicker { font-size: 0.8rem; }
-  .deck__foot { gap: 10px; padding: 11px 20px 14px; }
-  .deck__foot .btn { gap: 5px; padding: 14px 10px; font-size: 0.8rem; }
-  .deck__count { font-size: 0.65rem; word-spacing: -0.5em; }
 }
 
 @media (max-width: 380px) {

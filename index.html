@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=132" />
+  <link rel="stylesheet" href="style.css?v=133" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -1273,7 +1273,12 @@
           else m.querySelector('.modal__name').insertAdjacentElement('afterend', toc);
         }
         placeToc();
-        wide.addEventListener('change', placeToc);
+        wide.addEventListener('change', function () {
+          placeToc();
+          if (!m.classList.contains('is-open')) return;
+          foot.hidden = slides.length === 1 && !m.prevDeck;
+          go(current);   // 手機轉橫、視窗拉寬時停在同一段
+        });
         var count = foot.querySelector('.deck__count');
         var prev = foot.querySelector('.deck__prev'), next = foot.querySelector('.deck__next');
         prev.addEventListener('click', function () { backward(); });
@@ -1295,7 +1300,49 @@
           }
         }
 
+        // 手機（≤960px）：不分頁，整個專案一直往下滑；目錄變成跳到該段的捷徑
+        function flow() { return !wide.matches; }
+        slides.forEach(function (slide, n) {
+          var h = slide.querySelector('.case__h'), before = n && slides[n - 1].querySelector('.case__h');
+          slide.classList.toggle('slide--cont', !!(h && before && h.dataset.zh === before.dataset.zh));   // 同一段的下一個步驟，標題不重複
+        });
+        var seen = new IntersectionObserver(function (entries) {
+          if (!m.classList.contains('is-flow')) return;
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var slide = en.target.closest('.slide');
+            if (slide.classList.contains('is-seen')) return;
+            slide.classList.add('is-seen');   // 滑到才開始跑這段的動畫
+            var bubble = slide.querySelector('.say__bubble');
+            if (bubble) { if (typing) typing(); typeBubble(bubble); }
+          });
+        }, { root: scroll, rootMargin: '0px 0px -25% 0px' });
+        slides.forEach(function (slide) { seen.observe(slide.querySelector('.how, .chat__sign') || slide); });
+        function markChapter() {
+          var line = scroll.getBoundingClientRect().top + scroll.clientHeight * 0.35, at = 0;
+          slides.forEach(function (slide, n) { if (slide.getBoundingClientRect().top <= line) at = n; });
+          if (scroll.scrollTop > 0 && scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 4) at = slides.length - 1;
+          current = at;
+          markTab();
+        }
+        scroll.addEventListener('scroll', function () { if (m.classList.contains('is-flow') && flow()) markChapter(); }, { passive: true });
+        function markTab() {
+          chapters.forEach(function (c, n) {
+            var end = n + 1 < chapters.length ? chapters[n + 1].start : slides.length - (hasEnd ? 1 : 0);
+            if (current >= c.start && current < end) c.btn.setAttribute('aria-current', 'true');
+            else c.btn.removeAttribute('aria-current');
+          });
+        }
+        function flowTo(i, smooth) {
+          slides.forEach(function (slide) { slide.hidden = false; });
+          foot.hidden = true;
+          var top = i === 0 ? 0 : slides[i].getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop;
+          scroll.scrollTo({ top: top, behavior: smooth && !reduceMotion.matches ? 'smooth' : 'instant' });
+          markChapter();
+        }
         function go(i) {
+          m.classList.toggle('is-flow', flow());
+          if (flow()) { flowTo(i, true); return; }
           var focused = document.activeElement;
           current = Math.max(0, Math.min(slides.length - 1, i));
           slides.forEach(function (slide, n) { slide.hidden = n !== current; });
@@ -1321,6 +1368,9 @@
         m.deck = {
           // back = 從下一個專案退回來，停在最後一頁
           open: function (back) {
+            slides.forEach(function (slide) { slide.classList.remove('is-seen'); });
+            m.classList.toggle('is-flow', flow());
+            if (flow()) { flowTo(0); m.querySelector('.modal__close').focus({ preventScroll: true }); return; }
             foot.hidden = slides.length === 1 && !m.prevDeck;   // 只有一頁、也不是翻過來的，就不需要翻頁列
             next.hidden = slides.length === 1;
             go(back ? slides.length - 1 : 0);
@@ -1328,6 +1378,7 @@
           },
           // 簡報筆送出的是 PageUp / PageDown
           key: function (key, held) {
+            if (m.classList.contains('is-flow')) return false;   // 讓瀏覽器自己捲
             if (key === 'ArrowRight' || key === 'PageDown') { if (!held || current < slides.length - 1) forward(); }   // 按住不放不會衝進下一個專案
             else if (key === 'ArrowLeft' || key === 'PageUp') { if (!held || current > 0) backward(); }
             else if (key === 'Home') go(0);
