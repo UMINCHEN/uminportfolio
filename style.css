@@ -443,7 +443,7 @@ body::before {
 }
 .slide--cover .modal__title:has(.modal__title-year) { font-family: var(--font-cjk); }   /* project covers in sans (U, 2026-12-26) */
 .modal__sub { font-family: var(--font-cjk); display: block; margin-top: 0.4em; font-size: 0.5em; font-weight: 400; color: var(--ink-dim); }
-.modal__title-year { flex: none; white-space: nowrap; font-size: 0.42em; font-weight: 400; color: var(--ink-mid); }
+.modal__title-year { margin-left: 0.7em; white-space: nowrap; }   /* same sans and grey as the subtitle, on its line (U, 2026-12-26) */
 .case__h { font-family: var(--font-cjk); font-size: clamp(1.35rem, 2.1vw, 1.9rem); font-weight: 700; line-height: 1.45; color: var(--ink); padding-left: 14px; border-left: 4px solid var(--accent); }
 .case__p { color: var(--ink); font-size: 1em; line-height: 1.85; margin-bottom: 12px; }
 .case__p strong { color: var(--accent); font-weight: 900; }
@@ -581,7 +581,7 @@ body::before {
   .slide:not(.slide--cover):not(.slide--text) > .case__h { grid-column: 1; grid-row: 2; margin: 0 0 28px; }
   .slide:not(.slide--cover):not(.slide--text) > .slide__text { grid-column: 1; grid-row: 3; }
   .slide:not(.slide--cover):not(.slide--text) > .ph--wide { grid-column: 2; grid-row: 1 / -1; max-height: max(200px, calc(100vh - 230px)); }
-  .slide .case__h { display: flex; align-items: flex-start; gap: 12px; padding-left: 0; font-size: clamp(1.2rem, 1.6vw, 1.78rem); text-wrap: balance; }   /* sized so the longest Chinese title (15 characters) stays on one line */
+  .slide .case__h { display: flex; align-items: flex-start; gap: 12px; padding-left: 0; font-size: clamp(1.15rem, 1.5vw, 1.6rem); text-wrap: balance; }   /* sized so the longest Chinese title (15 characters) stays on one line */
   .slide .case__h::before { position: static; }
 }
 /* project pages start at the top: title and picture share one top edge (About keeps its own centring) */
@@ -590,14 +590,19 @@ body::before {
   .modal--deck:not(#m-bio) .slide:not(.slide--cover):not(.slide--text) { grid-template-rows: auto 1fr; }
   .modal--deck:not(#m-bio) .slide:not(.slide--cover):not(.slide--text) > .case__h { grid-row: 1; }
   .modal--deck:not(#m-bio) .slide:not(.slide--cover):not(.slide--text) > .slide__text { grid-row: 2; }
+  /* narrower text, and the picture area runs down to the toolbar; pictures inside keep their own ratio (U, 2026-12-26) */
+  .modal--deck:not(#m-bio) .slide:not(.slide--cover):not(.slide--text) { grid-template-columns: minmax(0, 3.5fr) minmax(0, 8.5fr); }
+  .modal--deck:not(#m-bio) .slide--cover { grid-template-columns: minmax(0, 4.3fr) minmax(0, 7.7fr); }
+  :root[lang="en"] .modal--deck:not(#m-bio) .slide--cover { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }   /* longer names */
+  .modal--deck:not(#m-bio) .slide > .ph--wide { align-self: stretch; aspect-ratio: auto; max-height: none; min-height: 200px; }
 }
 @media (min-width: 961px) and (max-width: 1199px) {   /* 窄桌機：左欄給寬一點，長內文才放得下 */
-  .slide:not(.slide--cover):not(.slide--text) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 32px; }
+  .modal--deck:not(#m-bio) .slide:not(.slide--cover):not(.slide--text) { grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr); column-gap: 32px; }
 }
 
 /* ---- AIoT case, laid out like U's Figma deck (2026-12-26): full-width pages, two-column cards, role table, before / after ---- */
 @media (min-width: 961px) {
-  .modal--deck .slide.slide--full:not(.slide--cover):not(.slide--text) { grid-template-columns: minmax(0, 1fr); }
+  .modal--deck:not(#m-bio) .slide.slide--full:not(.slide--cover):not(.slide--text) { grid-template-columns: minmax(0, 1fr); }
   .modal--deck .slide.slide--full:not(.slide--cover):not(.slide--text) > .slide__text { grid-column: 1; }
 }
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; font-size: 0.92em; }
@@ -631,7 +636,11 @@ body::before {
 .flow li.flow__note::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; width: 2px; height: 16px; background: var(--line); }
 .flow--new li { border-color: var(--accent-deep); }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; min-width: 0; margin-top: 28px; }
-@media (min-width: 961px) { .slide .pair .ph--wide { max-height: max(200px, calc(100vh - 420px)); } }
+@media (min-width: 961px) {   /* the pictures take all the height that is left */
+  .slide__text:has(.pair) { display: flex; flex-direction: column; align-self: stretch; }
+  .pair { flex: 1; grid-template-rows: auto minmax(200px, 1fr); }
+  .slide .pair .ph--wide { height: 100%; aspect-ratio: auto; max-height: none; }
+}
 .pair > div { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 12px; }
 .pair__h { display: flex; flex-direction: column; font-size: clamp(0.95rem, 1.1vw, 1.2rem); font-weight: 700; line-height: 1.6; }
 .pair__h .flow__h { margin-bottom: 2px; }

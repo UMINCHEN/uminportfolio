@@ -174,8 +174,8 @@ window.UMIN_EN = {
   "核心決策": "Key decisions",
   "沒有PM、規格書或文件不足、需求模糊，啟動成本極高。": "No PM, few specs or documents and vague requirements made it very costly to get started.",
   "既有產品操作間不一致，且有許多違反易用性原則的地方。": "Existing products worked inconsistently and broke many usability principles.",
-  "需要同時啟動多個產品，包含網頁、APP與桌面應用程式": "Several products had to start at once, across web, app and desktop.",
-  "老闆馬上就要": "The boss wants it right now",
+  "需要同時啟動多個產品，包含網頁、APP與桌面應用程式，": "Several products had to start at once, across web, app and desktop, ",
+  "老闆馬上就要": "and the boss wanted them right now",
   "主動補位收集數據、制定設計目標": "Stepped in to gather data and set design goals",
   "在需求模糊的情境下，透過功能盤點、競品分析與跨部門協作，將問題收斂成可執行的設計方案。": "With vague requirements, I used feature audits, competitor analysis and cross-team work to narrow the problems into design solutions we could build.",
   "設計系統導入提升開發效率": "Introduced a design system to speed up development",
@@ -322,7 +322,8 @@ window.UMIN_EN = {
   "您已進入開發者模式": "You're now in developer mode",
   "您已退出開發者模式": "You've left developer mode",
   "確定": "OK",
-  "系統訊息": "System message",
+  "接下來是": "Up next:",
+  "不過可以按「－」縮小。": "But you can minimize it with the - button.",
   "帥哥的照片不能關掉!": "You can't close a handsome guy's photo!",
   "確認": "OK"
 };
