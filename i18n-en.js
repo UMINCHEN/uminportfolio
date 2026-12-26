@@ -108,7 +108,7 @@ window.UMIN_EN = {
   "UXTW 實戰營": "UXTW Workshop",
   "台灣使用者經驗設計協會": "Taiwan User Experience Design Association",
   "成功大學": "National Cheng Kung University",
-  "碩士｜創意產業研究所 - 互動設計組": "M.A. in Creative Industries Design, Interaction Design group",
+  "碩士｜創意產業設計研究所 - 互動設計組": "M.A. in Creative Industries Design, Interaction Design group",
   "高雄科技大學": "National Kaohsiung University of Science and Technology",
   "學士｜工業設計系": "B.A. in Industrial Design",
   "2026.08 - 2026.12": "Aug 2026 - Dec 2026",
