@@ -29,6 +29,7 @@
   --detect: #39FF14;   /* detection box on the About photo */
   --accent:      #FFB62E;
   --accent-hi:   #FFD07A;   /* hover */
+  --accent-shade: #B87000;  /* text shadow on the smaller pixel titles: brighter, so it reads at 1.5px */
   --accent-deep: #8F5600;   /* pressed / hard shadow / emboss */
   --on-accent:   #1A1400;   /* dark text on gold */
   --pixel-lit:   #A9C7A0;   /* light green cells in the page transition */
@@ -309,7 +310,7 @@ body::before {
 .win__foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 20px 12px; container-type: inline-size; }
 .win__foot .btn { flex: none; }
 .win__id { display: grid; gap: 6px; min-width: 0; }
-.win__hi { font-family: var(--font-pixel-cjk); font-size: 1.55rem; line-height: 1.3; text-shadow: 1px 1px 0 var(--accent-deep); }
+.win__hi { font-family: var(--font-pixel-cjk); font-size: 1.55rem; line-height: 1.3; text-shadow: 1.5px 1.5px 0 var(--accent-shade); }
 
 /* ---- clickable tiles (press like .btn) ---- */
 .tile {
@@ -325,7 +326,7 @@ body::before {
 @media (hover: hover) { :is(.tile, .stat--open):hover { transform: translate(-4px, -4px); filter: brightness(1.12); z-index: 5; box-shadow: 6px 6px 0 var(--line); } }
 :is(.tile, .stat.stat--open):active { transform: translate(3px, 3px); box-shadow: none; }
 .tile__cap { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 20px; border-top: 2px solid var(--line); font-family: var(--font-pixel-cjk); font-size: var(--cap-size); line-height: 1.4; word-break: keep-all; }
-.tile__title { text-shadow: 1px 1px 0 var(--accent-deep); }
+.tile__title { text-shadow: 1.5px 1.5px 0 var(--accent-shade); }
 .tile__name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .tile__sub { font-size: 0.95rem; color: var(--ink-dim); }
 .tile--sm .tile__cap { gap: 6px; min-height: calc(var(--cap-size) * 2.8 + 22px); padding-left: 8px; padding-right: 4px; letter-spacing: 0; }
@@ -441,7 +442,7 @@ body::before {
   font-size: clamp(1.7rem, 3.4vw, 3rem); font-weight: 700; line-height: 1.35; letter-spacing: 0.02em; color: var(--ink);
   word-break: keep-all; overflow-wrap: anywhere;   /* wrap at spaces and ｜, not inside a word */
 }
-.slide--cover .modal__title { font-weight: 400; text-shadow: 2px 2px 0 var(--accent-deep); }   /* pixel type, never bold; gold shadow is 2px on covers, 1px on smaller titles (U, 2026-12-26) */
+.slide--cover .modal__title { font-weight: 400; text-shadow: 2px 2px 0 var(--accent-deep); }   /* pixel type, never bold; gold shadow is 2px on covers, 1.5px on smaller titles (U, 2026-12-26) */
 .modal__sub { font-family: var(--font-pixel-cjk); text-shadow: none; display: block; margin-top: 0.4em; font-size: 0.5em; font-weight: 400; color: var(--ink-dim); }
 .modal__title-year { margin-left: 0.7em; white-space: nowrap; font-family: var(--font-pixel); font-size: 0.74em; }   /* on the subtitle line, same grey (U, 2026-12-26) */
 .case__h { font-family: var(--font-cjk); font-size: clamp(1.35rem, 2.1vw, 1.9rem); font-weight: 700; line-height: 1.45; color: var(--ink); padding-left: 14px; border-left: 4px solid var(--accent); }
@@ -940,7 +941,7 @@ body::before {
 /* signature row: name and title on the left, buttons on the right, level at the bottom; above the bubble on desktop, last on phones */
 @media (min-width: 961px) { .chat__sign { order: -1; } }
 .chat__sign { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
-.chat__name { font-family: var(--font-pixel-cjk); font-size: 1.55rem; line-height: 1.3; text-shadow: 1px 1px 0 var(--accent-deep); }
+.chat__name { font-family: var(--font-pixel-cjk); font-size: 1.55rem; line-height: 1.3; text-shadow: 1.5px 1.5px 0 var(--accent-shade); }
 .how .chat__role { margin-top: 6px; line-height: 1; }
 .chat__acts { flex: none; display: flex; gap: 16px; }
 .collage { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 16px; height: min(560px, calc(100vh - 300px)); min-height: 280px; }
