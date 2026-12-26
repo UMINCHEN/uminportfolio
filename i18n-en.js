@@ -245,6 +245,19 @@ window.UMIN_EN = {
   "無障礙標章認證": "accessibility certification",
   "兼顧前台閱讀與後台管理效率": "Balances public readability and admin efficiency",
 
+  /* questions page behind the logo on About */
+  "價值觀對焦": "Aligning on values",
+  "團隊規模與誰會是我身邊的同事?": "How big is the team, and who would I be working next to?",
+  "這個職位的職責範圍？": "What does this role cover?",
+  "設計師拿到需求時是什麼狀態?": "What state are requirements in when they reach a designer?",
+  "您覺得這份工作性質是多工切換還是偏深度研究? 一位設計師通常同時負責幾個專案？上一個人為甚麼離職?": "Is this job more about multitasking or deep research? How many projects does one designer usually handle at once? Why did the last person leave?",
+  "主管或跟我協作的pm通常如何跟我協調時程或追蹤進度？": "How do the manager or the PMs I work with usually agree on timelines and track progress with me?",
+  "如果團隊成員東西沒有準時交，您覺得是甚麼問題/會怎麼處理?": "If a teammate misses a deadline, what do you think the problem is, and how would you handle it?",
+  "團隊成員對加班的態度是什麼?": "How does the team feel about overtime?",
+  "團隊過去一個月通常幾點下班？": "What time has the team usually left work over the past month?",
+  "有沒有混合辦公或彈性上下班?": "Is there hybrid work or flexible hours?",
+  "有沒有公司用的通訊軟體？": "Is there a messaging app the company uses?",
+
   /* dialogs */
   "即將離開本站": "Leaving this site",
   "你即將前往外部站台：": "You're about to visit:",

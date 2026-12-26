@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=133" />
+  <link rel="stylesheet" href="style.css?v=134" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -60,6 +60,7 @@
     </symbol>
     <!-- 彈窗頂列標題的 icon，8x8 格 -->
     <symbol id="i-user" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 0h6v1h-6zM0 1h8v1h-8zM0 2h2v1h-2zM6 2h2v1h-2zM0 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM2 7h4v1h-4z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 0h6v1h1v4h-1v1h-3v1h-1v1h-1v-2h-1v-1h-1v-4h1zM2 2v1h1v-1zM5 2v1h1v-1z" fill-rule="evenodd"/></symbol>
     <symbol id="i-case" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M2 0h4v1h-4zM2 1h1v1h-1zM5 1h1v1h-1zM0 2h8v1h-8zM0 3h8v1h-8zM0 4h3v1h-3zM5 4h3v1h-3zM0 5h8v1h-8zM0 6h8v1h-8zM0 7h8v1h-8z"/></symbol>
     <symbol id="i-folder" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M0 0h3v1h-3zM0 1h4v1h-4zM0 2h8v1h-8zM0 3h1v1h-1zM7 3h1v1h-1zM0 4h8v1h-8zM0 5h8v1h-8zM0 6h8v1h-8zM0 7h8v1h-8z"/></symbol>
     <symbol id="i-chart" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M6 0h2v1h-2zM6 1h2v1h-2zM3 2h2v1h-2zM6 2h2v1h-2zM3 3h2v1h-2zM6 3h2v1h-2zM3 4h2v1h-2zM6 4h2v1h-2zM0 5h2v1h-2zM3 5h2v1h-2zM6 5h2v1h-2zM0 6h2v1h-2zM3 6h2v1h-2zM6 6h2v1h-2zM0 7h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2z"/></symbol>
@@ -277,7 +278,7 @@
           <div class="slide__text">
             <div class="how how--loop">
               <div class="say">
-                <img class="say__face" src="images/logo.png?v=3" alt="" width="94" height="94" />
+                <button type="button" class="say__face" data-modal="m-values" aria-label="價值觀對焦" data-tip="價值觀對焦"><img src="images/logo.png?v=3" alt="" width="108" height="108" /></button>
                 <div class="say__body"><p class="say__bubble">我認為AI 時代下，定義問題與驗證能力比產出更重要</p></div>
               </div>
               <p>執行設計前，我習慣從上下游確認資訊、開發可行性，最後收斂成設計成果，將模糊的情境與需求具體化並持續追蹤成效。</p>
@@ -299,7 +300,7 @@
           <div class="slide__text">
             <div class="how how--shots">
               <div class="say">
-                <img class="say__face" src="images/logo.png?v=3" alt="" width="94" height="94" />
+                <button type="button" class="say__face" data-modal="m-values" aria-label="價值觀對焦" data-tip="價值觀對焦"><img src="images/logo.png?v=3" alt="" width="108" height="108" /></button>
                 <div class="say__body"><p class="say__bubble">工作上我喜歡跟大家討論，吸收不同觀點、寫作分享想法並持續調整工作方式與交付內容。</p></div>
               </div>
               <ul class="shots">
@@ -326,7 +327,7 @@
             <div class="how how--chat">
               <div class="chat">
                 <div class="say">
-                  <img class="say__face" src="images/logo.png?v=3" alt="" width="94" height="94" />
+                  <button type="button" class="say__face" data-modal="m-values" aria-label="價值觀對焦" data-tip="價值觀對焦"><img src="images/logo.png?v=3" alt="" width="108" height="108" /></button>
                   <div class="say__body"><p class="say__bubble">謝謝你看到這裡，歡迎找我聊聊，開始我們的下一段合作!(・∀・)</p></div>
                 </div>
                 <!-- icon 跟首頁右上角同一組 -->
@@ -350,6 +351,36 @@
             </div>
           </div>
         </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- 價值觀對焦：關於我的 LOGO 打開；後加的彈窗要放在 m-bio 後面才會蓋在上面 -->
+  <div class="modal" id="m-values" hidden>
+    <div class="modal__scrim" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="m-values-t">
+      <div class="modal__bar">
+        <div class="modal__name"><svg class="modal__ico" aria-hidden="true"><use href="#i-chat"/></svg><span class="modal__kicker">價值觀對焦</span></div>
+        <button class="btn-icon modal__close" aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="modal__scroll" tabindex="0" role="region" aria-labelledby="m-values-t">
+        <div class="work">
+          <div class="work__head">
+            <h2 class="modal__title" id="m-values-t">價值觀對焦</h2>
+          </div>
+          <ol class="asks">
+            <li><span class="pixel-num asks__n" aria-hidden="true">01</span><p>團隊規模與誰會是我身邊的同事?</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">02</span><p>這個職位的職責範圍？</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">03</span><p>設計師拿到需求時是什麼狀態?</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">04</span><p>您覺得這份工作性質是多工切換還是偏深度研究? 一位設計師通常同時負責幾個專案？上一個人為甚麼離職?</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">05</span><p>主管或跟我協作的pm通常如何跟我協調時程或追蹤進度？</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">06</span><p>如果團隊成員東西沒有準時交，您覺得是甚麼問題/會怎麼處理?</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">07</span><p>團隊成員對加班的態度是什麼?</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">08</span><p>團隊過去一個月通常幾點下班？</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">09</span><p>有沒有混合辦公或彈性上下班?</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">10</span><p>有沒有公司用的通訊軟體？</p></li>
+          </ol>
+        </div>
       </div>
     </div>
   </div>
@@ -939,7 +970,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=58"></script>
+  <script src="i18n-en.js?v=59"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -977,8 +1008,8 @@
         return lang === 'en' ? zh.replace(key, function () { return EN[key]; }) : zh;
       }
       // 手機版內文只在詞和詞之間換行：在詞的交界放看不見的換行點（ZWSP），搭配 CSS 的 keep-all
-      var SOFT = '.modal :is(.case__p, .step__body p, .checklist li, .job__list li, .slide--text p, .proj__name):not(.how--chat *)';
-      var KEEP = /監控|優化|投顧|涵蓋|下單|用戶|色票|語意化|元件庫|儀表板|前後台|前後端|後台|權限|層級|架構|不同|步驟|整併|同意書|埋點|客服|點擊|產品設計者|韌體|工程端|操作者|接觸到|不屬於|不只是|頁面|聊天室|而非|新功能|無障礙|標章|分層|元件化|競品|門檻|開戶率|使用率|證券|具備|具體化|上下游|建置|即時|維運|新需求|動線|並與|並主導/g;
+      var SOFT = '.modal :is(.case__p, .step__body p, .checklist li, .job__list li, .slide--text p, .proj__name, .asks p):not(.how--chat *)';
+      var KEEP = /監控|優化|投顧|涵蓋|下單|用戶|色票|語意化|元件庫|儀表板|前後台|前後端|後台|權限|層級|架構|不同|步驟|整併|同意書|埋點|客服|點擊|產品設計者|韌體|工程端|操作者|接觸到|不屬於|不只是|頁面|聊天室|而非|新功能|無障礙|標章|分層|元件化|競品|門檻|開戶率|使用率|證券|具備|具體化|上下游|建置|即時|維運|新需求|動線|並與|並主導|您覺得|為甚麼|上下班/g;
       var segmenter = window.Intl && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
       function softBreaks(text) {
         if (!segmenter) return text;
