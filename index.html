@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=150" />
+  <link rel="stylesheet" href="style.css?v=151" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -289,6 +289,41 @@
                   <li>驗證成果</li>
                 </ul>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 工作流程：Claude 接 Figma 和 Notion，每一步分開寫我做什麼、Claude 做什麼 -->
+        <section class="slide slide--text slide--how" hidden>
+          <h3 class="case__h">工作流程</h3>
+          <div class="slide__text">
+            <div class="how how--flow">
+              <div class="say">
+                <button type="button" class="say__face" data-modal="m-values" aria-label="價值觀對焦" tabindex="-1"><img src="images/logo.png?v=3" alt="" width="108" height="108" /></button>
+                <div class="say__body"><p class="say__bubble">這個網站是我和 Claude 一起做的：它讀資料、做版本、檢查畫面，方向和取捨由我決定。</p></div>
+              </div>
+              <ol class="workflow">
+                <li>
+                  <p class="workflow__tool"><span class="pixel-num step__n">01</span>Notion</p>
+                  <h4 class="workflow__h">寫大綱</h4>
+                  <dl><div><dt>我</dt><dd>寫下網站的文案和大綱</dd></div><div><dt>Claude</dt><dd>對照大綱更新網站，兩邊保持一致</dd></div></dl><svg class="ico workflow__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+                </li>
+                <li>
+                  <p class="workflow__tool"><span class="pixel-num step__n">02</span>Figma</p>
+                  <h4 class="workflow__h">定架構</h4>
+                  <dl><div><dt>我</dt><dd>用 Figma 簡報和手稿說明版面</dd></div><div><dt>Claude</dt><dd>先說它怎麼解讀，不清楚的問我，再動手做</dd></div></dl><svg class="ico workflow__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+                </li>
+                <li>
+                  <p class="workflow__tool"><span class="pixel-num step__n">03</span>Claude</p>
+                  <h4 class="workflow__h">比較提案</h4>
+                  <dl><div><dt>我</dt><dd>挑選方向，決定取捨</dd></div><div><dt>Claude</dt><dd>同一個問題做出幾個版本，讓我實際比較</dd></div></dl><svg class="ico workflow__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+                </li>
+                <li>
+                  <p class="workflow__tool"><span class="pixel-num step__n">04</span>預覽頁</p>
+                  <h4 class="workflow__h">標註修改</h4>
+                  <dl><div><dt>我</dt><dd>直接在畫面上留言</dd></div><div><dt>Claude</dt><dd>修改並檢查電腦和手機畫面，再更新上線</dd></div></dl>
+                </li>
+              </ol>
             </div>
           </div>
         </section>
@@ -1163,7 +1198,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=63"></script>
+  <script src="i18n-en.js?v=64"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
