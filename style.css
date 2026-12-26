@@ -736,11 +736,8 @@ body::before {
 
 /* what I say: logo face + grayscale speech bubble that grows with its text; stepped pixel corners, tail pointing at the face */
 .say { --say: #454545; --px: 4px; --face: 94px; display: flex; align-items: flex-start; gap: 24px; }
-.say__face { flex: none; width: var(--face); height: var(--face); padding: 0; background: none; border: 0; cursor: pointer; transition: transform 0.12s var(--ease); }   /* opens m-values */
+.say__face { flex: none; width: var(--face); height: var(--face); padding: 0; background: none; border: 0; outline: 0; cursor: default; }   /* opens m-values; U's own page, so nothing hints that it can be clicked */
 .say__face img { display: block; width: 100%; height: 100%; }
-.say__face::after { top: auto; right: auto; bottom: calc(100% + 2px); left: 0; }   /* above the logo, so it never covers the text below */
-@media (hover: hover) { .say__face:hover { transform: translateY(-3px); } }
-.say__face:active { transform: none; }
 /* desktop: the logo and the bubble are the same height (U, 2026-12-26) */
 @media (min-width: 961px) {
   .say { --face: 112px; }
