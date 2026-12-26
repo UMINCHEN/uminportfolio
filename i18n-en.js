@@ -28,7 +28,8 @@ window.UMIN_EN = {
   "智慧工地安防": "Smart construction site security",
   "品牌前台設計": "Brand website design",
   "研究流程 / 決策架構圖": "Research process / decision map",
-  "交易平台": " Marketplace",
+  "提升NFT交易": "Building trust",
+  "信任感": " in NFT trading",
   "UX研究": "UX research",
   "前台 RWD / 管理後台畫面": "Responsive site / admin screens",
   "社區林業": "Community Forestry",
@@ -91,6 +92,7 @@ window.UMIN_EN = {
   "縮小照片": "Minimize photo",
   "放大，打開關於我": "Maximize, open About me",
   "前往 VIP 特區": "Go to VIP zone",
+  "VIP特區": "VIP zone",
   "謝謝你看到這裡，歡迎找我聊聊，開始我們的下一段合作!(・∀・)": "Thanks for reading this far. Come and chat with me, and let's start our next collaboration! (・∀・)",
   "寫信給我": "Email me",
   "看履歷": "View resume",
@@ -211,8 +213,8 @@ window.UMIN_EN = {
   "前往站台": "Visit site",
 
   /* NFT */
-  "NFT交易平台｜UX研究": "NFT Marketplace | UX research",
-  "NFT交易平台": "NFT Marketplace",
+  "提升NFT交易信任感｜UX研究": "Building trust in NFT trading | UX research",
+  "提升NFT交易信任感": "Building trust in NFT trading",
   "背景｜交易前的信任問題": "Background｜Trust before the transaction",
   "NFT 資訊分散且專業門檻高，使用者真正的困難不只是「如何購買」，而是如何判斷項目的可信度與價值。": "NFT information is scattered and technical. The hard part is not how to buy, but how to judge whether a project is credible and worth it.",
   "交易信任情境示意": "Trust in transactions",
@@ -242,6 +244,19 @@ window.UMIN_EN = {
   "設計重點延伸到平台信任與資訊透明度": "Focus widened to platform trust and transparency",
   "無障礙標章認證": "accessibility certification",
   "兼顧前台閱讀與後台管理效率": "Balances public readability and admin efficiency",
+
+  /* questions page behind the logo on About */
+  "價值觀對焦": "Aligning on values",
+  "團隊規模與誰會是我身邊的同事?": "How big is the team, and who would I be working next to?",
+  "這個職位的職責範圍？": "What does this role cover?",
+  "設計師拿到需求時是什麼狀態?": "What state are requirements in when they reach a designer?",
+  "您覺得這份工作性質是多工切換還是偏深度研究? 一位設計師通常同時負責幾個專案？上一個人為甚麼離職?": "Is this job more about multitasking or deep research? How many projects does one designer usually handle at once? Why did the last person leave?",
+  "主管或跟我協作的pm通常如何跟我協調時程或追蹤進度？": "How do the manager or the PMs I work with usually agree on timelines and track progress with me?",
+  "如果團隊成員東西沒有準時交，您覺得是甚麼問題/會怎麼處理?": "If a teammate misses a deadline, what do you think the problem is, and how would you handle it?",
+  "團隊成員對加班的態度是什麼?": "How does the team feel about overtime?",
+  "團隊過去一個月通常幾點下班？": "What time has the team usually left work over the past month?",
+  "有沒有混合辦公或彈性上下班?": "Is there hybrid work or flexible hours?",
+  "有沒有公司用的通訊軟體？": "Is there a messaging app the company uses?",
 
   /* dialogs */
   "即將離開本站": "Leaving this site",

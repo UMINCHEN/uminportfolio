@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=131" />
+  <link rel="stylesheet" href="style.css?v=137" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -60,6 +60,7 @@
     </symbol>
     <!-- 彈窗頂列標題的 icon，8x8 格 -->
     <symbol id="i-user" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 0h6v1h-6zM0 1h8v1h-8zM0 2h2v1h-2zM6 2h2v1h-2zM0 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM2 7h4v1h-4z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 0h6v1h1v4h-1v1h-3v1h-1v1h-1v-2h-1v-1h-1v-4h1zM2 2v1h1v-1zM5 2v1h1v-1z" fill-rule="evenodd"/></symbol>
     <symbol id="i-case" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M2 0h4v1h-4zM2 1h1v1h-1zM5 1h1v1h-1zM0 2h8v1h-8zM0 3h8v1h-8zM0 4h3v1h-3zM5 4h3v1h-3zM0 5h8v1h-8zM0 6h8v1h-8zM0 7h8v1h-8z"/></symbol>
     <symbol id="i-folder" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M0 0h3v1h-3zM0 1h4v1h-4zM0 2h8v1h-8zM0 3h1v1h-1zM7 3h1v1h-1zM0 4h8v1h-8zM0 5h8v1h-8zM0 6h8v1h-8zM0 7h8v1h-8z"/></symbol>
     <symbol id="i-chart" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M6 0h2v1h-2zM6 1h2v1h-2zM3 2h2v1h-2zM6 2h2v1h-2zM3 3h2v1h-2zM6 3h2v1h-2zM3 4h2v1h-2zM6 4h2v1h-2zM0 5h2v1h-2zM3 5h2v1h-2zM6 5h2v1h-2zM0 6h2v1h-2zM3 6h2v1h-2zM6 6h2v1h-2zM0 7h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2z"/></symbol>
@@ -117,7 +118,7 @@
         </div>
         <!-- 照片視窗縮小或被拖開後才露出 -->
         <div class="vip" id="vip" hidden>
-          <button type="button" class="btn" data-confirm-external="https://www.youtube.com/watch?v=dQw4w9WgXcQ&amp;list=RDdQw4w9WgXcQ&amp;start_radio=1">前往 VIP 特區 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="button" class="btn" data-confirm-external="https://www.youtube.com/watch?v=dQw4w9WgXcQ&amp;list=RDdQw4w9WgXcQ&amp;start_radio=1" data-confirm-name="VIP特區">前往 VIP 特區 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
       </div>
       <div class="dash__row dash__row--stats">
@@ -154,7 +155,7 @@
             <span class="ph__name">work-nft-cover.jpg</span>
             <span class="ph__desc">研究流程 / 決策架構圖</span>
           </span>
-          <span class="tile__cap"><span class="tile__name"><span class="tile__title">NFT<wbr>交易平台</span><span class="tile__sub">UX研究</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <span class="tile__cap"><span class="tile__name"><span class="tile__title">提升NFT交易<wbr>信任感</span><span class="tile__sub">UX研究</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
         <button type="button" class="tile tile--sm" data-modal="m-forestry">
           <span class="ph" data-name="work-forestry-cover.jpg">
@@ -277,7 +278,7 @@
           <div class="slide__text">
             <div class="how how--loop">
               <div class="say">
-                <img class="say__face" src="images/logo.png?v=3" alt="" width="94" height="94" />
+                <button type="button" class="say__face" data-modal="m-values" aria-label="價值觀對焦" tabindex="-1"><img src="images/logo.png?v=3" alt="" width="108" height="108" /></button>
                 <div class="say__body"><p class="say__bubble">我認為AI 時代下，定義問題與驗證能力比產出更重要</p></div>
               </div>
               <p>執行設計前，我習慣從上下游確認資訊、開發可行性，最後收斂成設計成果，將模糊的情境與需求具體化並持續追蹤成效。</p>
@@ -299,7 +300,7 @@
           <div class="slide__text">
             <div class="how how--shots">
               <div class="say">
-                <img class="say__face" src="images/logo.png?v=3" alt="" width="94" height="94" />
+                <button type="button" class="say__face" data-modal="m-values" aria-label="價值觀對焦" tabindex="-1"><img src="images/logo.png?v=3" alt="" width="108" height="108" /></button>
                 <div class="say__body"><p class="say__bubble">工作上我喜歡跟大家討論，吸收不同觀點、寫作分享想法並持續調整工作方式與交付內容。</p></div>
               </div>
               <ul class="shots">
@@ -326,7 +327,7 @@
             <div class="how how--chat">
               <div class="chat">
                 <div class="say">
-                  <img class="say__face" src="images/logo.png?v=3" alt="" width="94" height="94" />
+                  <button type="button" class="say__face" data-modal="m-values" aria-label="價值觀對焦" tabindex="-1"><img src="images/logo.png?v=3" alt="" width="108" height="108" /></button>
                   <div class="say__body"><p class="say__bubble">謝謝你看到這裡，歡迎找我聊聊，開始我們的下一段合作!(・∀・)</p></div>
                 </div>
                 <!-- icon 跟首頁右上角同一組 -->
@@ -350,6 +351,36 @@
             </div>
           </div>
         </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- 價值觀對焦：關於我的 LOGO 打開；後加的彈窗要放在 m-bio 後面才會蓋在上面 -->
+  <div class="modal" id="m-values" hidden>
+    <div class="modal__scrim" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="m-values-t">
+      <div class="modal__bar">
+        <div class="modal__name"><svg class="modal__ico" aria-hidden="true"><use href="#i-chat"/></svg><span class="modal__kicker">價值觀對焦</span></div>
+        <button class="btn-icon modal__close" aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="modal__scroll" tabindex="0" role="region" aria-labelledby="m-values-t">
+        <div class="work">
+          <div class="work__head">
+            <h2 class="modal__title" id="m-values-t">價值觀對焦</h2>
+          </div>
+          <ol class="asks">
+            <li><span class="pixel-num asks__n" aria-hidden="true">01</span><p>團隊規模與誰會是我身邊的同事?</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">02</span><p>這個職位的職責範圍？</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">03</span><p>設計師拿到需求時是什麼狀態?</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">04</span><p>您覺得這份工作性質是多工切換還是偏深度研究? 一位設計師通常同時負責幾個專案？上一個人為甚麼離職?</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">05</span><p>主管或跟我協作的pm通常如何跟我協調時程或追蹤進度？</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">06</span><p>如果團隊成員東西沒有準時交，您覺得是甚麼問題/會怎麼處理?</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">07</span><p>團隊成員對加班的態度是什麼?</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">08</span><p>團隊過去一個月通常幾點下班？</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">09</span><p>有沒有混合辦公或彈性上下班?</p></li>
+            <li><span class="pixel-num asks__n" aria-hidden="true">10</span><p>有沒有公司用的通訊軟體？</p></li>
+          </ol>
+        </div>
       </div>
     </div>
   </div>
@@ -444,7 +475,7 @@
               <div class="proj"><span class="pixel-num proj__year">2023</span><span class="proj__name"><span>野生動物救傷</span><span class="job__role">B2B RWD 系統設計</span></span></div>
             </li>
             <li class="job job--proj">
-              <button type="button" class="proj proj--open" data-modal="m-nft"><span class="pixel-num proj__year">2022</span><span class="proj__name"><span>NFT交易平台</span><span class="job__role">UX研究</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <button type="button" class="proj proj--open" data-modal="m-nft"><span class="pixel-num proj__year">2022</span><span class="proj__name"><span>提升NFT交易信任感</span><span class="job__role">UX研究</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </li>
             <li class="job job--proj">
               <button type="button" class="proj proj--open" data-modal="m-gian"><span class="pixel-num proj__year">2020</span><span class="proj__name"><span>匠家具</span><span class="job__role">品牌前台設計</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -780,13 +811,13 @@
     <div class="modal__scrim" data-close></div>
     <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="m-nft-t">
       <div class="modal__bar">
-        <div class="modal__name"><svg class="modal__ico" aria-hidden="true"><use href="#i-gem"/></svg><span class="modal__kicker">NFT交易平台｜UX研究</span></div>
+        <div class="modal__name"><svg class="modal__ico" aria-hidden="true"><use href="#i-gem"/></svg><span class="modal__kicker">提升NFT交易信任感｜UX研究</span></div>
         <button class="btn-icon modal__close" aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
       <div class="modal__scroll">
         <section class="slide slide--cover">
           <div class="slide__text">
-            <h2 class="modal__title" id="m-nft-t"><span>NFT交易平台<span class="modal__sub">UX研究</span></span><span class="pixel-num modal__title-year">2022</span></h2>
+            <h2 class="modal__title" id="m-nft-t"><span>提升NFT交易信任感<span class="modal__sub">UX研究</span></span><span class="pixel-num modal__title-year">2022</span></h2>
           </div>
           <figure class="ph ph--wide" data-name="work-nft-cover.jpg">
             <figcaption class="ph__name">work-nft-cover.jpg</figcaption>
@@ -939,7 +970,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=57"></script>
+  <script src="i18n-en.js?v=59"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -976,6 +1007,20 @@
         var key = zh.trim();
         return lang === 'en' ? zh.replace(key, function () { return EN[key]; }) : zh;
       }
+      // 手機版內文只在詞和詞之間換行：在詞的交界放看不見的換行點（ZWSP），搭配 CSS 的 keep-all
+      var SOFT = '.modal :is(.case__p, .step__body p, .checklist li, .job__list li, .slide--text p, .proj__name, .asks p):not(.how--chat *)';
+      var KEEP = /監控|優化|投顧|涵蓋|下單|用戶|色票|語意化|元件庫|儀表板|前後台|前後端|後台|權限|層級|架構|不同|步驟|整併|同意書|埋點|客服|點擊|產品設計者|韌體|工程端|操作者|接觸到|不屬於|不只是|頁面|聊天室|而非|新功能|無障礙|標章|分層|元件化|競品|門檻|開戶率|使用率|證券|具備|具體化|上下游|建置|即時|維運|新需求|動線|並與|並主導|您覺得|為甚麼|上下班/g;
+      var segmenter = window.Intl && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
+      function softBreaks(text) {
+        if (!segmenter) return text;
+        var cuts = {}, han = /[\u4e00-\u9fff]/;
+        Array.from(segmenter.segment(text)).forEach(function (s) {
+          // 只有中文字開頭的詞前面可以換；「的、了、者…」不放在行首
+          if (s.index && han.test(s.segment[0]) && !/^[的了者化率端間中時後]$/.test(s.segment) && !/[「（(\s]/.test(text[s.index - 1])) cuts[s.index] = true;
+        });
+        text.replace(KEEP, function (word, at) { for (var i = 1; i < word.length; i++) delete cuts[at + i]; return word; });
+        return Array.from({ length: text.length }, function (_, i) { return (cuts[i] ? '\u200B' : '') + text[i]; }).join('');
+      }
       function translate(scope) {
         var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT), node;
         while ((node = walker.nextNode())) {
@@ -983,7 +1028,7 @@
           var zh = originalText(node);
           if (!Object.prototype.hasOwnProperty.call(EN, zh.trim())) continue;
           zhText.set(node, zh);
-          node.nodeValue = toLang(zh);
+          node.nodeValue = lang === 'zh' && node.parentNode.closest(SOFT) ? softBreaks(zh) : toLang(zh);
         }
         [scope].concat(Array.prototype.slice.call(scope.querySelectorAll('[data-tip], [aria-label], [alt]'))).forEach(function (el) {
           ['data-tip', 'aria-label', 'alt'].forEach(function (name) {
@@ -1049,7 +1094,7 @@
       var wanted = (/[?&]lang=(en|zh)\b/.exec(location.search) || [])[1];
       try { wanted = wanted || localStorage.getItem('umin-lang'); } catch (e) {}
       if (wanted === 'en' && window.UMIN_EN) setLang('en');
-      else renderHeads();
+      else { translate(document.body); renderHeads(); }
 
       // 數字亂碼跳：進站、以及每次回到這個頁面（切回分頁 / 上一頁返回）都跑一次
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1259,7 +1304,12 @@
           else m.querySelector('.modal__name').insertAdjacentElement('afterend', toc);
         }
         placeToc();
-        wide.addEventListener('change', placeToc);
+        wide.addEventListener('change', function () {
+          placeToc();
+          if (!m.classList.contains('is-open')) return;
+          foot.hidden = slides.length === 1 && !m.prevDeck;
+          go(current);   // 手機轉橫、視窗拉寬時停在同一段
+        });
         var count = foot.querySelector('.deck__count');
         var prev = foot.querySelector('.deck__prev'), next = foot.querySelector('.deck__next');
         prev.addEventListener('click', function () { backward(); });
@@ -1281,7 +1331,49 @@
           }
         }
 
+        // 手機（≤960px）：不分頁，整個專案一直往下滑；目錄變成跳到該段的捷徑
+        function flow() { return !wide.matches; }
+        slides.forEach(function (slide, n) {
+          var h = slide.querySelector('.case__h'), before = n && slides[n - 1].querySelector('.case__h');
+          slide.classList.toggle('slide--cont', !!(h && before && h.dataset.zh === before.dataset.zh));   // 同一段的下一個步驟，標題不重複
+        });
+        var seen = new IntersectionObserver(function (entries) {
+          if (!m.classList.contains('is-flow')) return;
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var slide = en.target.closest('.slide');
+            if (slide.classList.contains('is-seen')) return;
+            slide.classList.add('is-seen');   // 滑到才開始跑這段的動畫
+            var bubble = slide.querySelector('.say__bubble');
+            if (bubble) { if (typing) typing(); typeBubble(bubble); }
+          });
+        }, { root: scroll, rootMargin: '0px 0px -25% 0px' });
+        slides.forEach(function (slide) { seen.observe(slide.querySelector('.how, .chat__sign') || slide); });
+        function markChapter() {
+          var line = scroll.getBoundingClientRect().top + scroll.clientHeight * 0.35, at = 0;
+          slides.forEach(function (slide, n) { if (slide.getBoundingClientRect().top <= line) at = n; });
+          if (scroll.scrollTop > 0 && scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 4) at = slides.length - 1;
+          current = at;
+          markTab();
+        }
+        scroll.addEventListener('scroll', function () { if (m.classList.contains('is-flow') && flow()) markChapter(); }, { passive: true });
+        function markTab() {
+          chapters.forEach(function (c, n) {
+            var end = n + 1 < chapters.length ? chapters[n + 1].start : slides.length - (hasEnd ? 1 : 0);
+            if (current >= c.start && current < end) c.btn.setAttribute('aria-current', 'true');
+            else c.btn.removeAttribute('aria-current');
+          });
+        }
+        function flowTo(i, smooth) {
+          slides.forEach(function (slide) { slide.hidden = false; });
+          foot.hidden = true;
+          var top = i === 0 ? 0 : slides[i].getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop;
+          scroll.scrollTo({ top: top, behavior: smooth && !reduceMotion.matches ? 'smooth' : 'instant' });
+          markChapter();
+        }
         function go(i) {
+          m.classList.toggle('is-flow', flow());
+          if (flow()) { flowTo(i, true); return; }
           var focused = document.activeElement;
           current = Math.max(0, Math.min(slides.length - 1, i));
           slides.forEach(function (slide, n) { slide.hidden = n !== current; });
@@ -1307,6 +1399,9 @@
         m.deck = {
           // back = 從下一個專案退回來，停在最後一頁
           open: function (back) {
+            slides.forEach(function (slide) { slide.classList.remove('is-seen'); });
+            m.classList.toggle('is-flow', flow());
+            if (flow()) { flowTo(0); m.querySelector('.modal__close').focus({ preventScroll: true }); return; }
             foot.hidden = slides.length === 1 && !m.prevDeck;   // 只有一頁、也不是翻過來的，就不需要翻頁列
             next.hidden = slides.length === 1;
             go(back ? slides.length - 1 : 0);
@@ -1314,6 +1409,7 @@
           },
           // 簡報筆送出的是 PageUp / PageDown
           key: function (key, held) {
+            if (m.classList.contains('is-flow')) return false;   // 讓瀏覽器自己捲
             if (key === 'ArrowRight' || key === 'PageDown') { if (!held || current < slides.length - 1) forward(); }   // 按住不放不會衝進下一個專案
             else if (key === 'ArrowLeft' || key === 'PageUp') { if (!held || current > 0) backward(); }
             else if (key === 'Home') go(0);
@@ -1517,7 +1613,8 @@
       Array.prototype.forEach.call(document.querySelectorAll('[data-confirm-external]'), function (el) {
         el.addEventListener('click', function () {
           var url = el.getAttribute('data-confirm-external');
-          confirmUrlEl.textContent = url;
+          var name = el.getAttribute('data-confirm-name');   // 有名稱就顯示名稱，不露出網址
+          confirmUrlEl.textContent = name && lang === 'en' ? EN[name] : name || url;
           confirmGo.href = url;
           openModal('m-confirm');
         });
