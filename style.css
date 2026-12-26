@@ -766,7 +766,7 @@ body::before {
 .how--chat .say__bubble { word-break: keep-all; overflow-wrap: anywhere; }   /* wraps after punctuation, never inside a word */
 @media (min-width: 961px) { .how--shots .say .say__bubble { font-size: 1.05em; } .how--chat .say .say__bubble { font-size: 1.1em; } :root[lang="en"] .how--chat .say .say__bubble { padding-inline: 18px; font-size: 1.03em; } }   /* keeps the longest bubble on one line */
 .say__rest { visibility: hidden; }
-.say__caret { display: inline-block; width: 0; height: 1em; vertical-align: -0.12em; }
+.say__caret { position: absolute; width: 0; height: 1em; margin-top: 0.25em; }   /* out of the flow: it must never push the words */
 .say__caret::after { content: ""; display: block; width: 0.5em; height: 1em; margin-left: 2px; background: var(--accent); }
 [data-theme="win95"] .say { --say: #D4D4D4; }
 [data-theme="win95"] .say .say__bubble { color: #000000; }

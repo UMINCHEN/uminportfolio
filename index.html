@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=141" />
+  <link rel="stylesheet" href="style.css?v=142" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -1224,17 +1224,20 @@
       }
       fillImages(document.querySelector('.dash'));
 
-      // 對話泡泡打字機：每個泡泡只在第一次看到時打一次。還沒打出來的字先佔位，泡泡大小不會跳動
+      // 對話泡泡打字機：每個泡泡只在第一次看到時打一次。整句一開始就排好，沒打到的字只是看不見；
+      // 全部包在同一個 span、游標不佔位置，所以泡泡大小和換行從頭到尾都不會動
       var typing = null;
       function typeBubble(p) {
         if (p.dataset.typed || reduceMotion.matches) return;
         p.dataset.typed = '1';
-        var node = p.firstChild, chars = Array.from(node.nodeValue), at = 0;
-        var caret = document.createElement('i'), rest = document.createElement('span'), shown = document.createTextNode('');
+        var node = p.firstChild, chars = node.nodeValue.match(/!?\([^)]*\)|[^]/gu), at = 0;   // 顏文字當成一個字一起出現，拆開打字距會跳
+        var line = document.createElement('span'), caret = document.createElement('i'), rest = document.createElement('span'), shown = document.createTextNode('');
         caret.className = 'say__caret';
         rest.className = 'say__rest';
         rest.textContent = node.nodeValue;
-        p.replaceChildren(shown, caret, rest);
+        line.append(shown, rest);
+        rest.before(caret);
+        p.replaceChildren(line);
         var step = Math.min(37, 1730 / chars.length);   // 長句（英文）也在 1.7 秒內打完
         var timer = window.setTimeout(function () {
           timer = window.setInterval(function () {
