@@ -448,14 +448,13 @@ body::before {
 .step__n { font-size: 0.75rem; line-height: 1; color: var(--on-accent); background: var(--accent); padding: 5px 5px 4px 6px; height: max-content; margin-top: 4px; border-radius: var(--radius); }
 .step__body { display: contents; }
 .step__body p { grid-column: 1 / -1; min-width: 0; }
-.step__h { font-size: 1.12em; line-height: 1.5; font-weight: 900; color: var(--ink); margin-bottom: 8px; }
+.step__h { font-size: 1em; line-height: 1.5; font-weight: 900; color: var(--ink); margin-bottom: 8px; }
 .step__body p { color: var(--ink); font-size: 1em; line-height: 1.82; margin-bottom: 8px; }
 
 /* Chinese titles only wrap between phrases (the <wbr> marks in the HTML) */
 .phrases { word-break: keep-all; overflow-wrap: anywhere; }
 .step__h { text-wrap: balance; }
 .step__h .phrases > span { display: inline-block; }
-.step__h .phrases > span:first-child { display: block; }   /* every step label reads the same: name on line one, what it does on line two */
 .case__p, .step__body p, .checklist li { text-wrap: pretty; }   /* no single character left on the last line */
 
 .checklist { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
@@ -504,8 +503,9 @@ body::before {
 .modal--deck .modal__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 20px; }
 .modal--deck .modal__close { grid-column: 3; justify-self: end; }
 /* 頂列文字同一個字級：專案名 = 目錄 = S/T/A/R；太長就換行，不截字 */
-.modal--deck .modal__kicker { font-size: 0.95rem; line-height: 1.4; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
-.modal__kicker-sub { margin-left: 0.6em; color: var(--ink-mid); }
+/* 專案名靠左、副標靠右貼近關閉鈕，桌機手機都是 */
+.modal--deck .modal__kicker { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-right: 0; font-size: 0.95rem; line-height: 1.4; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+.modal__kicker-sub { text-align: right; text-wrap: balance; color: var(--ink-mid); }
 [data-theme="win95"] .modal__kicker-sub { color: #C0C0C0; }
 .deck__toc { display: flex; align-self: stretch; margin-bottom: -2px; }
 .deck__tab {
@@ -870,9 +870,6 @@ body::before {
   .slide { grid-template-rows: none; align-content: start; min-height: 0; gap: 22px; }
   .slide .case__h { font-size: clamp(1rem, 4.85vw, 1.35rem); text-wrap: balance; }   /* one line on phones too */
   .slide--text .checklist { gap: 16px; }
-  /* project name on the left, subtitle on the right next to the close button (U, 2026-12-26) */
-  .modal--deck .modal__kicker { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-right: 0; }
-  .modal--deck .modal__kicker-sub { margin-left: 0; text-align: right; text-wrap: balance; }
   .modal--deck .modal__bar { height: auto; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 12px 20px 0; }
   .modal--deck .modal__close { grid-column: 2; }
   .deck__toc { grid-column: 1 / -1; grid-row: 2; margin: 8px -20px -2px; }
