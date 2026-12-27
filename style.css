@@ -699,7 +699,15 @@ body::before {
 .seg button:hover { color: var(--ink); }
 .seg button[aria-pressed="true"] { color: var(--on-accent, #1A1400); background: var(--accent); }
 .seg button:focus-visible { outline-offset: -4px; }
-.views__flow { margin-top: 18px; padding: 8px 14px; font-weight: 700; line-height: 1.6; border: 2px solid var(--accent-deep); border-radius: var(--radius-card); }
+/* steps on a line: hollow squares, the last one filled (U picked, 2026-12-27) */
+.track { margin-top: 18px; }
+.track__h { margin: 0 0 12px; font-size: 0.9em; font-weight: 700; line-height: 1.5; color: var(--ink-mid); }
+.track ol { display: flex; margin: 0; padding: 0; list-style: none; font-weight: 700; line-height: 1.5; text-align: center; }
+.track li { position: relative; flex: 1; min-width: 0; padding-top: 26px; }
+.track li::before { content: ""; position: absolute; top: 0; left: calc(50% - 8px); box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--accent); }
+.track li + li::after { content: ""; position: absolute; top: 7px; right: calc(50% + 8px); width: calc(100% - 16px); height: 2px; background: var(--accent); }
+.track li:last-child { color: var(--accent); }
+.track li:last-child::before { background: var(--accent); }
 .view { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .view[hidden] { display: none; }
 .view__note { margin-top: 18px; }
