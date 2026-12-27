@@ -226,7 +226,6 @@ window.UMIN_EN = {
   "設計｜既有產品優化": "Design｜Improving existing products",
   "設計｜建置設計系統降低開發成本": "Design｜Building a design system to lower development cost",
   "設計｜導入 LLM": "Design｜Bringing in an LLM",
-  "設計｜工地儀表板": "Design｜Construction site dashboard",
   "設計｜設計亮點": "Design｜Design highlights",
   "使用者情境": "User scenarios",
   "設計亮點": "Highlights",

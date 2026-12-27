@@ -748,6 +748,10 @@ body::before {
 .feat .sidemenu { border: 0; border-radius: 0; }
 .feat .sidemenu button { padding: 10px 18px 10px 34px; }
 .feat .sidemenu button[aria-pressed="true"] { color: var(--accent); background: var(--surface-2); }
+@media (min-width: 961px) and (max-height: 760px) {   /* short laptops: the whole list fits without scrolling */
+  .feat__h { padding-block: 10px; }
+  .feat .sidemenu button { padding-block: 6px; }
+}
 .sidemenu { display: flex; flex-direction: column; border: 2px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
 .sidemenu button { padding: 14px 18px; font: inherit; line-height: 1.5; text-align: left; color: var(--ink); background: none; border: 0; cursor: pointer; }
 .sidemenu button + button { border-top: 2px solid var(--line-soft); }
