@@ -28,7 +28,6 @@
   /* --- accent = honey gold (主色, single accent) --- */
   --detect: #39FF14;   /* detection box drawn on U's photos */
   --accent:      #FFB62E;
-  --accent-2:    var(--detect);   /* second accent: gold bold headings with no star beside them (U, 2026-12-27) */
   --accent-hi:   #FFD07A;   /* hover */
   --accent-shade: #B87000;  /* text shadow on the smaller pixel titles: brighter, so it reads at 1.5px */
   --accent-deep: #8F5600;   /* pressed / hard shadow / emboss */
@@ -615,11 +614,11 @@ body::before {
 
 /* ---- AIoT case: numbered cards, role table, before / after. Every page is words left, picture (or cards / table) right ---- */
 /* challenge and decision: one row each, joined by an arrow (U, 2026-12-27) */
-.flow__h { font-weight: 700; color: var(--accent-2); }
+.flow__h { font-weight: 700; color: var(--accent); }
 .flow ol { margin: 0; padding: 0; list-style: none; }
 .match { min-width: 0; font-size: clamp(0.95rem, 1.2vw, 1.3rem); --link: clamp(44px, 4.4vw, 72px); }
 .match__head, .match__list li { display: grid; grid-template-columns: minmax(0, 4.5fr) var(--link) minmax(0, 7.5fr); }
-.match__head { margin-bottom: 12px; font-size: 1.05em; font-weight: 700; line-height: 1.5; color: var(--accent-2); }
+.match__head { margin-bottom: 12px; font-size: 1.05em; font-weight: 700; line-height: 1.5; color: var(--accent); }
 .match__head span + span { grid-column: 3; }
 .match__list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
 .match__card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 14px; min-width: 0; padding: 14px 20px; border: 2px solid var(--line); border-radius: var(--radius-card); }
@@ -643,18 +642,18 @@ body::before {
   .match__list { gap: 28px; }
   .match__list li { grid-template-columns: minmax(0, 1fr); }
   .match__card { padding: 14px 16px; }
-  .match__tag { display: block; grid-column: 1 / -1; margin-bottom: 4px; font-size: 0.9em; font-weight: 700; line-height: 1.5; color: var(--accent-2); }
+  .match__tag { display: block; grid-column: 1 / -1; margin-bottom: 4px; font-size: 0.9em; font-weight: 700; line-height: 1.5; color: var(--accent); }
   .match__link { justify-self: center; width: 18px; height: 30px; }
   .match__link::before { left: 8px; right: auto; top: 0; bottom: 8px; width: 2px; height: auto; }
   .match__link::after { right: auto; left: 3px; top: auto; bottom: -3px; transform: rotate(90deg); }
 }
 .team > div { padding: 12px 0; border-bottom: 2px solid var(--line-soft); }
 .team > div:first-child { padding-top: 0; }
-.team dt { font-weight: 700; color: var(--accent-2); line-height: 1.6; }
+.team dt { font-weight: 700; color: var(--accent); line-height: 1.6; }
 .team dd { margin: 0; line-height: 1.7; }
 .roles { width: 100%; border-collapse: collapse; text-align: left; }
 .roles :is(th, td) { padding: 18px 24px 18px 0; border-bottom: 2px solid var(--line-soft); line-height: 1.6; vertical-align: top; }
-.roles thead :is(th, td) { padding-block: 0 10px; border-color: var(--line); color: var(--accent-2); font-weight: 700; }
+.roles thead :is(th, td) { padding-block: 0 10px; border-color: var(--line); color: var(--accent); font-weight: 700; }
 .roles tbody th { font-weight: 700; }
 .roles tbody :is(th, td) { word-break: keep-all; }
 .roles__who { display: flex; align-items: center; gap: 14px; }
@@ -662,7 +661,7 @@ body::before {
 :is(.duo__t, .duo__p) { text-wrap: pretty; }
 .flows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
 .flow__h { margin-bottom: 10px; font-size: 0.85em; line-height: 1.4; color: var(--ink-mid); }
-:is(.flow--new, .pair > :last-child) .flow__h { color: var(--accent-2); }
+:is(.flow--new, .pair > :last-child) .flow__h { color: var(--accent); }
 .flow ol { display: flex; flex-direction: column; font-size: 0.88em; }
 .flow li { position: relative; padding: 7px 10px; border: 2px solid var(--line); border-radius: var(--radius-card); line-height: 1.5; text-align: center; }
 .flow li + li:not(.flow__note) { margin-top: 18px; }
@@ -1176,7 +1175,7 @@ body::before {
   --line: #808080; --line-soft: #D4D4D4;
   --ink: #000000; --ink-mid: #1F1F1F; --ink-dim: #4A4A4A;
   --accent: #000080; --accent-hi: #1084D0; --accent-deep: #000000; --on-accent: #FFFFFF;
-  --shadow: none; --lift: #004646; --accent-2: var(--accent);
+  --shadow: none; --lift: #004646;
   --radius: 0px; --radius-card: 0px;
   --raised-bd: #FFFFFF #000000 #000000 #FFFFFF;
   --sunken-bd: #808080 #FFFFFF #FFFFFF #808080;

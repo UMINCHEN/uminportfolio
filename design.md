@@ -26,7 +26,6 @@
 | `--ink-dim` | `#8B9A82` | 輔助 / meta |
 | `--accent` | `#FFB62E` | **主色，蜜金**（連結、大數字、studs、chip 的 #、primary 填色） |
 | `--accent-hi` | `#FFD07A` | primary hover |
-| `--accent-2` | `#39FF14` | 輔色：沒有星星、單獨出現的粗體小標（同辨識框；win95 用主色，2026-12-27） |
 | `--accent-deep` | `#8F5600` | 按下 / 硬陰影 / 像素浮凸 |
 | `--on-accent` | `#1A1400` | 金色上的深色文字（primary 按鈕、年份框、步驟號） |
 
