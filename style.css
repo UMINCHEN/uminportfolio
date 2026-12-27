@@ -458,7 +458,6 @@ body::before {
 .phrases { word-break: keep-all; overflow-wrap: anywhere; }
 .step__h { text-wrap: balance; }
 .step__h .phrases > span { display: inline-block; }
-.case__p, .step__body p, .checklist li { text-wrap: pretty; }   /* no single character left on the last line */
 
 .checklist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
 .checklist li { position: relative; padding-left: 26px; color: var(--ink); font-size: 1em; line-height: var(--lh-text); }
@@ -659,7 +658,7 @@ body::before {
 .roles tbody :is(th, td) { word-break: keep-all; }
 .roles__who { display: flex; align-items: center; gap: 14px; }
 .roles__who .ico { flex: none; width: 36px; height: 36px; color: var(--accent); }
-:is(.duo__t, .duo__p) { text-wrap: pretty; }
+.duo__t { text-wrap: pretty; }
 :root:not([lang="en"]) .duo__t { word-break: keep-all; overflow-wrap: anywhere; }   /* bold lines break between words, never inside one */
 :root:not([lang="en"]) .duo__t s { white-space: nowrap; }
 :is(.confirm-box__title, .view__h, .steps__note) { text-wrap: balance; }
@@ -721,6 +720,7 @@ body::before {
 .slide__text > .view__note:first-child, .view__note[hidden]:first-child + .view__note { margin-top: 0; }
 .view__h { font-weight: 700; line-height: var(--lh-text); }
 /* side menu: the list on the left picks which screen of the current tab is shown (U, 2026-12-27) */
+.pick { display: none; }
 .sidemenu { display: flex; flex-direction: column; border: 2px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
 .sidemenu button { padding: 14px 18px; font: inherit; line-height: 1.5; text-align: left; color: var(--ink); background: none; border: 0; cursor: pointer; }
 .sidemenu button + button { border-top: 2px solid var(--line-soft); }
@@ -728,14 +728,16 @@ body::before {
 .sidemenu button[aria-pressed="true"] { font-weight: 700; color: var(--on-accent, #1A1400); background: var(--accent); }
 .sidemenu button:focus-visible { outline-offset: -4px; }
 .view > .ph[hidden] { display: none; }
-@media (max-width: 960px) {   /* phones: tab first, then its menu, then the picture */
-  .slide--menu .views { display: contents; }
-  .slide--menu .views__bar { order: 1; margin: 0; }
-  .slide--menu .seg { border-radius: var(--radius-card); }
-  .slide--menu .slide__text { order: 2; }
-  .slide--menu .view { order: 3; }
+@media (max-width: 960px) {
+  .slide--menu .slide__text { display: none; }   /* the side menu becomes a dropdown beside the device tabs (U, 2026-12-27) */
+  .slide--menu .views__bar { gap: 10px; margin: 0 0 12px; }
+  .slide--menu .seg { flex: none; border-radius: var(--radius-card); }
+  .slide--menu .seg button { padding: 6px 14px; }
   .slide--menu .view .ph--wide { border-top-left-radius: var(--radius-card); }
-  .sidemenu button { padding: 11px 16px; }
+  .pick { display: block; position: relative; flex: 1; min-width: 0; }
+  .pick[hidden] { display: none; }
+  .pick::after { content: ""; position: absolute; right: 12px; top: 50%; width: 10px; height: 6px; margin-top: -3px; background: currentColor; clip-path: polygon(0 0, 20% 0, 20% 33%, 40% 33%, 40% 66%, 60% 66%, 60% 33%, 80% 33%, 80% 0, 100% 0, 100% 33%, 80% 33%, 80% 66%, 60% 66%, 60% 100%, 40% 100%, 40% 66%, 20% 66%, 20% 33%, 0 33%); pointer-events: none; }
+  .pick select { width: 100%; height: 40px; padding: 0 30px 0 12px; font-family: var(--font-cjk); font-size: 1rem; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-card); appearance: none; text-overflow: ellipsis; cursor: pointer; }
   .slide--noted .slide__text { display: contents; }   /* before / after caption goes under its picture (U, 2026-12-27) */
   .slide--noted .views { order: 1; }
   .slide--noted .view__note { order: 2; margin: -8px 0 0; }
@@ -1133,9 +1135,9 @@ body::before {
   .modal--deck .modal__close { grid-column: 2; }
   .deck__toc { grid-column: 1 / -1; grid-row: 2; margin: 8px -20px -2px; }
   .deck__tab { flex: 1 1 auto; min-height: 40px; padding: 2px 6px 0; }
-  /* copy fills the whole line on phones; both edges line up in Chinese (U, 2026-12-26) */
+  /* copy simply runs to the end of the line and wraps (U, 2026-12-27) */
   .modal :is(.case__p, .step__body p, .checklist li, .job__list li, .asks p, .say .say__bubble) { text-wrap: wrap; }
-  :root:not([lang="en"]) .modal :is(.case__p, .step__body p, .checklist li, .job__list li, .asks p, .duo__p) { word-break: normal; text-wrap: pretty; }   /* no justify: it stretched the letter spacing line by line */   /* pretty: no single character alone on the last line */
+  :root:not([lang="en"]) .modal :is(.case__p, .step__body p, .checklist li, .job__list li, .asks p, .duo__p) { word-break: normal; }
 }
 
 /* phones: one page at a time, turned with two icon buttons floating bottom right, same size as the close button (U, 2026-12-26) */

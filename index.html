@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=164" />
+  <link rel="stylesheet" href="style.css?v=165" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -830,8 +830,8 @@
           </div>
         </section>
 
-        <section class="slide slide--stage slide--menu" data-nav="監控視窗" hidden>
-          <h3 class="case__h">設計｜監控視窗</h3>
+        <section class="slide slide--stage slide--menu" data-nav="監控主視窗" hidden>
+          <h3 class="case__h">設計｜監控主視窗</h3>
           <div class="slide__text">
             <div class="view__note"><div class="sidemenu" role="group" aria-label="切換功能"><button type="button" aria-pressed="true">監看中</button><button type="button" aria-pressed="false">對應設備</button><button type="button" aria-pressed="false">事件列表</button></div></div>
             <div class="view__note" hidden><div class="sidemenu" role="group" aria-label="切換功能"><button type="button" aria-pressed="true">IP輸入</button><button type="button" aria-pressed="false">卡片式顯示設備(icon)</button><button type="button" aria-pressed="false">警報設定</button></div></div>
@@ -839,6 +839,8 @@
           <div class="views slide__side">
             <div class="views__bar">
               <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">桌面</button><button type="button" aria-pressed="false">APP</button></div>
+              <span class="pick"><select aria-label="切換功能"><option>監看中</option><option>對應設備</option><option>事件列表</option></select></span>
+              <span class="pick" hidden><select aria-label="切換功能"><option>IP輸入</option><option>卡片式顯示設備(icon)</option><option>警報設定</option></select></span>
             </div>
             <div class="view">
               <figure class="ph ph--wide" data-name="work-aiot-monitor-desktop-live.jpg"><figcaption class="ph__name">work-aiot-monitor-desktop-live.jpg</figcaption><span class="ph__desc">監看中</span></figure>
@@ -908,18 +910,17 @@
           <div class="proof" id="proof-aiot">
             <p class="proof__h">量化成果</p>
             <ul class="proof__nums">
-              <li><strong>30%</strong><span>開發與迭代成本降低（估計）</span></li>
+              <li><strong>30%</strong><span>開發與迭代成本降低</span></li>
               <li><strong>6</strong><span>項產品套用同一套規範</span></li>
             </ul>
             <p class="proof__h">質化成果</p>
-            <p class="proof__soft">權限、設備與告警架構可延伸到智慧工地。</p>
+            <p class="proof__soft">權限、設備管理與警報邏輯架構可延伸到智慧工地。</p>
           </div>
           <div class="slide__text">
             <ul class="checklist">
-              <li>Design System 逐步套用至多項產品，減少重複設計與前端實作成本。</li>
-              <li>估計降低約 <strong><button type="button" class="peek" data-tip-for="tip-source" aria-describedby="tip-source" aria-expanded="false">30%</button></strong> 開發與迭代成本。</li>
-              <li>建立可延伸的權限、設備與告警架構。</li>
-              <li>後續智慧工地與其他 AIoT 情境能沿用既有設計規則。</li>
+              <li>Design System 套用至多項產品，減少重複設計與前端實作成本。</li>
+              <li>降低約 <strong><button type="button" class="peek" data-tip-for="tip-source" aria-describedby="tip-source" aria-expanded="false">30%</button></strong> 開發與迭代成本，建立可延伸的權限、設備管理與警報邏輯架構。</li>
+              <li>後續智慧工地與其他 AIoT 情境專案能沿用既有設計規則。</li>
             </ul>
           </div>
           <figure class="ph ph--wide" data-name="work-aiot-system.jpg">
@@ -1204,7 +1205,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=72"></script>
+  <script src="i18n-en.js?v=73"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1255,6 +1256,12 @@
         text.replace(KEEP, function (word, at) { for (var i = 1; i < word.length; i++) delete cuts[at + i]; return word; });
         return Array.from({ length: text.length }, function (_, i) { return (cuts[i] ? '\u200B' : '') + text[i]; }).join('');
       }
+      // 內文照字數自然換行：標點前後也能換（不避頭尾），中文和英數之間不留空格，全站才一致。只動顯示，不動原文
+      var BODY = '.modal :is(.case__p, .step__body p, .checklist li, .job__list li, .duo__p, .work__intro, .how p:not([class]), .team dd, .confirm-box__desc), .tip p';
+      function plainWrap(text) {
+        return text.replace(/([\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]) +/g, '$1').replace(/(^|[^: ]) +(?=[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef])/g, '$1')
+          .replace(/(.)(?=[，。、：；！？）」])(?!。$)/g, '$1\u200B').replace(/[（「]/g, '$&\u200B');
+      }
       function translate(scope) {
         var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT), node;
         while ((node = walker.nextNode())) {
@@ -1262,7 +1269,7 @@
           var zh = originalText(node);
           if (!Object.prototype.hasOwnProperty.call(EN, zh.trim())) continue;
           zhText.set(node, zh);
-          node.nodeValue = lang === 'zh' && node.parentNode.closest(SOFT) ? softBreaks(zh) : toLang(zh);
+          node.nodeValue = lang === 'zh' && node.parentNode.closest(SOFT) ? softBreaks(zh) : lang === 'zh' && node.parentNode.closest(BODY) ? plainWrap(zh) : toLang(zh);
         }
         [scope].concat(Array.prototype.slice.call(scope.querySelectorAll('[data-tip], [aria-label], [alt]'))).forEach(function (el) {
           ['data-tip', 'aria-label', 'alt'].forEach(function (name) {
@@ -1707,9 +1714,10 @@
       Array.prototype.forEach.call(document.querySelectorAll('.seg'), function (seg) {
         var tabs = Array.prototype.slice.call(seg.children), panes = seg.closest('.views').querySelectorAll('.view');
         var notes = seg.closest('.slide').querySelectorAll('.view__note');   // 左欄跟著畫面切換的說明
+        var picks = seg.parentNode.querySelectorAll('.pick');   // 手機版的下拉選單，一個畫面一組
         tabs.forEach(function (tab, i) {
           tab.addEventListener('click', function () {
-            tabs.forEach(function (t, n) { t.setAttribute('aria-pressed', String(n === i)); panes[n].hidden = n !== i; if (notes[n]) notes[n].hidden = n !== i; });
+            tabs.forEach(function (t, n) { t.setAttribute('aria-pressed', String(n === i)); panes[n].hidden = n !== i; if (notes[n]) notes[n].hidden = n !== i; if (picks[n]) picks[n].hidden = n !== i; });
           });
         });
       });
@@ -1718,11 +1726,13 @@
         var panes = slide.querySelectorAll('.view');
         Array.prototype.forEach.call(slide.querySelectorAll('.sidemenu'), function (menu, m) {
           var items = Array.prototype.slice.call(menu.children), pics = panes[m].children;
-          items.forEach(function (item, i) {
-            item.addEventListener('click', function () {
-              items.forEach(function (t, n) { t.setAttribute('aria-pressed', String(n === i)); pics[n].hidden = n !== i; });
-            });
-          });
+          var pick = slide.querySelectorAll('.pick select')[m];   // 手機版改用下拉選單，跟側選單同步
+          function show(i) {
+            items.forEach(function (t, n) { t.setAttribute('aria-pressed', String(n === i)); pics[n].hidden = n !== i; });
+            pick.selectedIndex = i;
+          }
+          items.forEach(function (item, i) { item.addEventListener('click', function () { show(i); }); });
+          pick.addEventListener('change', function () { show(pick.selectedIndex); });
         });
       });
       Array.prototype.forEach.call(document.querySelectorAll('[data-tip-for]'), function (b) {
