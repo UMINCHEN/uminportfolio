@@ -35,6 +35,7 @@
   --pixel-lit:   #A9C7A0;   /* light green cells in the page transition */
   --stud:        var(--surface-2);   /* corner studs - match chips fill */
 
+  --lift:      var(--line);   /* side of a lifted home card */
   --shadow:    4px 4px 0 rgba(6,10,7,0.65);
   --shadow-sm: 3px 3px 0 rgba(6,10,7,0.65);
   --radius:    4px;       /* buttons + chips only */
@@ -316,9 +317,10 @@ body::before {
   cursor: pointer; transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease), filter 0.15s var(--ease);
 }
 .tile::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: var(--corner-studs); }
-/* home cards lift off the page under a pointer and drop back down when pressed; without hover (phones, tablets) they stay lifted */
-@media (hover: none), (max-width: 960px) { .tile, .stat.stat--open { box-shadow: 4px 4px 0 var(--line); } }
-@media (hover: hover) { :is(.tile, .stat--open):hover { transform: translate(-4px, -4px); filter: brightness(1.12); z-index: 5; box-shadow: 6px 6px 0 var(--line); } }
+/* home cards lift off the page under a pointer and drop back down when pressed; without hover (phones, tablets) they stay lifted.
+   The shadow is stacked 1px at a time so it stays joined to the card: a single offset shadow leaves a notch at two corners (U, 2026-12-27) */
+@media (hover: none), (max-width: 960px) { .tile, .stat.stat--open { box-shadow: 1px 1px 0 var(--lift), 2px 2px 0 var(--lift), 3px 3px 0 var(--lift), 4px 4px 0 var(--lift); } }
+@media (hover: hover) { :is(.tile, .stat--open):hover { transform: translate(-4px, -4px); filter: brightness(1.12); z-index: 5; box-shadow: 1px 1px 0 var(--lift), 2px 2px 0 var(--lift), 3px 3px 0 var(--lift), 4px 4px 0 var(--lift), 5px 5px 0 var(--lift), 6px 6px 0 var(--lift); } }
 :is(.tile, .stat.stat--open):active { transform: translate(3px, 3px); box-shadow: none; }
 .tile__cap { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 20px; border-top: 2px solid var(--line); font-family: var(--font-pixel-cjk); font-size: var(--cap-size); line-height: 1.4; word-break: keep-all; }
 .tile__title { text-shadow: 1.5px 1.5px 0 var(--accent-shade); }
@@ -1173,7 +1175,7 @@ body::before {
   --line: #808080; --line-soft: #D4D4D4;
   --ink: #000000; --ink-mid: #1F1F1F; --ink-dim: #4A4A4A;
   --accent: #000080; --accent-hi: #1084D0; --accent-deep: #000000; --on-accent: #FFFFFF;
-  --shadow: none;
+  --shadow: none; --lift: #004646;
   --radius: 0px; --radius-card: 0px;
   --raised-bd: #FFFFFF #000000 #000000 #FFFFFF;
   --sunken-bd: #808080 #FFFFFF #FFFFFF #808080;
@@ -1199,7 +1201,7 @@ body::before {
 [data-theme="win95"] :is(.btn, .btn-icon):hover { transform: none; filter: none; box-shadow: var(--raised); }
 [data-theme="win95"] :is(.btn, .btn-icon):active { transform: none; border-color: #000000 #FFFFFF #FFFFFF #000000; box-shadow: inset 1px 1px 0 #808080; }
 [data-theme="win95"] .btn--primary { --btn-fill: #000080; color: #FFFFFF; background: #000080; }
-@media (hover: hover) { [data-theme="win95"] :is(.tile, .stat--open):hover { box-shadow: var(--raised), 5px 5px 0 rgba(0,0,0,0.45); } }
+@media (hover: hover) { [data-theme="win95"] :is(.tile, .stat--open):hover { box-shadow: var(--raised), 1px 1px 0 var(--lift), 2px 2px 0 var(--lift), 3px 3px 0 var(--lift), 4px 4px 0 var(--lift), 5px 5px 0 var(--lift); } }
 [data-theme="win95"] :is(.tile, .stat.stat--open):active { border-color: #000000 #FFFFFF #FFFFFF #000000; box-shadow: inset 1px 1px 0 #808080; }
 @media (hover: none), (max-width: 960px) { [data-theme="win95"] .stat.stat--open:not(:active) { box-shadow: var(--raised); } }
 [data-theme="win95"] .btn--primary:hover { background: var(--accent-hi); }
