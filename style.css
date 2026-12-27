@@ -884,8 +884,8 @@ body::before {
 .how { display: grid; gap: clamp(12px, 2.4vh, 20px); }
 .slide--text.slide--how .slide__text:has(.how--loop, .how--shots, .how--chat) { align-self: stretch; }   /* text right under the title, the drawing centred in the rest */
 .how--loop { grid-template-rows: auto 1fr; }
-.how--loop .views__bar { margin: 0 0 clamp(12px, 2.4vh, 20px); border-bottom: 2px solid var(--line); }   /* two tabs on one line: the process, and working with Claude */
-.how--loop .seg { margin-bottom: -2px; }
+.how--loop .views__bar { margin: 0 0 clamp(12px, 2.4vh, 20px); }   /* two tabs on their own, no line across the page (U, 2026-12-27) */
+.how--loop .seg { border-radius: var(--radius-card); }
 .how--loop .view { gap: clamp(12px, 2.4vh, 20px); }
 .how--loop .view > :is(.loop, .workflow) { margin-block: auto; }
 .how p { margin: 0; color: var(--ink); line-height: 1.7; }
