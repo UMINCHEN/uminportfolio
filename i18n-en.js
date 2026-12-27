@@ -46,6 +46,8 @@ window.UMIN_EN = {
   "感謝閱讀!": "Thanks for reading!",
   "看看更多專案吧": "Take a look at more projects",
   "下一個專案": "Next project",
+  "看 AIoT 專案": "See AIoT project",
+  "要前往 AIoT 專案嗎？": "Go to the AIoT project?",
   "背景": "Background",
   "挑戰": "Challenge",
   "設計": "Design",

@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=152" />
+  <link rel="stylesheet" href="style.css?v=153" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -178,7 +178,7 @@
   <!-- ============================================================ MODALS (滿版彈窗) ============================================================ -->
 
   <!-- 關於我 -->
-  <div class="modal modal--deck" id="m-bio" hidden>
+  <div class="modal modal--deck" id="m-bio" data-next="m-aiot" data-next-label="看 AIoT 專案" data-next-ask="要前往 AIoT 專案嗎？" hidden>
     <div class="modal__scrim" data-close></div>
     <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="m-bio-t">
       <div class="modal__bar">
@@ -751,7 +751,7 @@
           <div class="slide__text">
             <p class="case__p">制定團隊準設計系統，並複用於多個產品，希望降低開發成本和教學文件製作成本</p>
             <ul class="checklist checklist--row">
-              <li><button type="button" class="peek" data-peek="m-tokens" aria-haspopup="dialog">色票語意化</button></li>
+              <li><button type="button" class="peek" data-tip-for="tip-tokens" aria-describedby="tip-tokens" aria-expanded="false">色票語意化</button></li>
               <li>元件庫建置與交付</li>
               <li>深淺色票對應轉換</li>
             </ul>
@@ -785,7 +785,7 @@
         <section class="slide slide--stage" data-nav="優化流程" hidden>
           <h3 class="case__h">設計｜優化流程</h3>
           <div class="slide__text">
-            <p class="case__p">減少<button type="button" class="peek" data-peek="m-flow" aria-haspopup="dialog">2次點擊</button>，且依平台特性轉化為適用操作</p>
+            <p class="case__p">減少<button type="button" class="peek" data-tip-for="tip-flow" aria-describedby="tip-flow" aria-expanded="false">2次點擊</button>，且依平台特性轉化為適用操作</p>
           </div>
           <div class="views slide__side">
             <div class="views__bar">
@@ -848,7 +848,7 @@
         <section class="slide slide--stage" data-nav="排程設計" hidden>
           <h3 class="case__h">設計｜排程設計</h3>
           <div class="slide__text">
-            <p class="case__p">找<button type="button" class="peek" data-peek="m-rival" aria-haspopup="dialog">競品UI</button>，並發展出適合小廠的版本</p>
+            <p class="case__p">找<button type="button" class="peek" data-tip-for="tip-rival" aria-describedby="tip-rival" aria-expanded="false">競品UI</button>，並發展出適合小廠的版本</p>
           </div>
           <div class="views slide__side">
             <div class="views__bar">
@@ -870,7 +870,7 @@
         <section class="slide slide--stage" data-nav="權限設計" hidden>
           <h3 class="case__h">設計｜權限、降低溝通成本</h3>
           <div class="slide__text">
-            <p class="case__p">以<button type="button" class="peek" data-peek="m-permit" aria-haspopup="dialog">文件</button>降低複雜功能溝通成本</p>
+            <p class="case__p">以<button type="button" class="peek" data-tip-for="tip-permit" aria-describedby="tip-permit" aria-expanded="false">文件</button>降低複雜功能溝通成本</p>
           </div>
           <div class="views slide__side">
             <div class="views__bar">
@@ -900,7 +900,7 @@
             <p class="proof__soft">權限、設備與告警架構可延伸到智慧工地</p>
           </div>
           <div class="slide__text">
-            <p class="case__p">Design System 逐步套用至多項產品，減少重複設計與前端實作成本，估計降低約 <strong class="note" tabindex="0" data-tip="數據來源：兩方法間重複開發的頁面數約略估算">30%</strong> 開發與迭代成本。同時建立可延伸的權限、設備與告警架構，使後續智慧工地與其他 AIoT 情境能沿用既有設計規則。</p>
+            <p class="case__p">Design System 逐步套用至多項產品，減少重複設計與前端實作成本，估計降低約 <strong><button type="button" class="peek" data-tip-for="tip-source" aria-describedby="tip-source" aria-expanded="false">30%</button></strong> 開發與迭代成本。同時建立可延伸的權限、設備與告警架構，使後續智慧工地與其他 AIoT 情境能沿用既有設計規則。</p>
           </div>
           <figure class="ph ph--wide" data-name="work-aiot-system.jpg">
             <figcaption class="ph__name">work-aiot-system.jpg</figcaption>
@@ -1116,52 +1116,29 @@
   </div>
 
   <!-- AIoT 內文底線字點開的補充彈窗 -->
-  <div class="modal modal--confirm" id="m-tokens" hidden>
-    <div class="modal__scrim" data-close></div>
-    <div class="confirm-box confirm-box--peek" role="dialog" aria-modal="true" aria-labelledby="m-tokens-t">
-      <div class="confirm-box__bar">
-        <h3 id="m-tokens-t" class="confirm-box__title">色票語意化</h3>
-        <button type="button" class="btn-icon" data-close data-focus aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
-      </div>
-      <figure class="ph ph--wide" data-name="work-aiot-tokens.jpg"><figcaption class="ph__name">work-aiot-tokens.jpg</figcaption><span class="ph__desc">語意化色票</span></figure>
+  <!-- 底線字的提示框：電腦滑到就顯示，手機點一下打開、點旁邊關掉 -->
+  <div class="tip tip--pic" id="tip-tokens" role="tooltip" hidden>
+    <p class="tip__h">色票語意化</p>
+    <figure class="ph ph--wide" data-name="work-aiot-tokens.jpg"><figcaption class="ph__name">work-aiot-tokens.jpg</figcaption><span class="ph__desc">語意化色票</span></figure>
+  </div>
+  <div class="tip" id="tip-flow" role="tooltip" hidden>
+    <p class="tip__h">新增設備流程</p>
+    <div class="flows">
+      <div class="flow"><p class="flow__h">BEFORE</p><ol><li>新增設備</li><li>掃描</li><li>選取設備</li><li>測試</li><li>成功連線設備</li></ol></div>
+      <div class="flow flow--new"><p class="flow__h">AFTER</p><ol><li>新增設備</li><li class="flow__note">自動掃描</li><li>選取設備</li><li class="flow__note">自動測試</li><li>成功連線設備</li></ol></div>
     </div>
   </div>
-
-  <div class="modal modal--confirm" id="m-flow" hidden>
-    <div class="modal__scrim" data-close></div>
-    <div class="confirm-box confirm-box--peek" role="dialog" aria-modal="true" aria-labelledby="m-flow-t">
-      <div class="confirm-box__bar">
-        <h3 id="m-flow-t" class="confirm-box__title">新增設備流程</h3>
-        <button type="button" class="btn-icon" data-close data-focus aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
-      </div>
-      <div class="flows">
-        <div class="flow"><p class="flow__h">BEFORE</p><ol><li>新增設備</li><li>掃描</li><li>選取設備</li><li>測試</li><li>成功連線設備</li></ol></div>
-        <div class="flow flow--new"><p class="flow__h">AFTER</p><ol><li>新增設備</li><li class="flow__note">自動掃描</li><li>選取設備</li><li class="flow__note">自動測試</li><li>成功連線設備</li></ol></div>
-      </div>
-    </div>
+  <div class="tip tip--pic" id="tip-rival" role="tooltip" hidden>
+    <p class="tip__h">競品UI</p>
+    <figure class="ph ph--wide ph--phone" data-name="work-aiot-tapo.jpg"><figcaption class="ph__name">work-aiot-tapo.jpg</figcaption><span class="ph__desc">TAPO</span></figure>
   </div>
-
-  <div class="modal modal--confirm" id="m-rival" hidden>
-    <div class="modal__scrim" data-close></div>
-    <div class="confirm-box confirm-box--peek confirm-box--slim" role="dialog" aria-modal="true" aria-labelledby="m-rival-t">
-      <div class="confirm-box__bar">
-        <h3 id="m-rival-t" class="confirm-box__title">競品UI</h3>
-        <button type="button" class="btn-icon" data-close data-focus aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
-      </div>
-      <figure class="ph ph--wide ph--phone" data-name="work-aiot-tapo.jpg"><figcaption class="ph__name">work-aiot-tapo.jpg</figcaption><span class="ph__desc">TAPO</span></figure>
-    </div>
+  <div class="tip tip--pic" id="tip-permit" role="tooltip" hidden>
+    <p class="tip__h">權限規劃文件</p>
+    <p>規劃權限與極限案例</p>
+    <figure class="ph ph--wide" data-name="work-aiot-permission-doc.jpg"><figcaption class="ph__name">work-aiot-permission-doc.jpg</figcaption><span class="ph__desc">權限規劃文件</span></figure>
   </div>
-
-  <div class="modal modal--confirm" id="m-permit" hidden>
-    <div class="modal__scrim" data-close></div>
-    <div class="confirm-box confirm-box--peek" role="dialog" aria-modal="true" aria-labelledby="m-permit-t">
-      <div class="confirm-box__bar">
-        <h3 id="m-permit-t" class="confirm-box__title">權限規劃文件</h3>
-        <button type="button" class="btn-icon" data-close data-focus aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
-      </div>
-      <p class="confirm-box__desc">規劃權限與極限案例</p>
-      <figure class="ph ph--wide" data-name="work-aiot-permission-doc.jpg"><figcaption class="ph__name">work-aiot-permission-doc.jpg</figcaption><span class="ph__desc">權限規劃文件</span></figure>
-    </div>
+  <div class="tip" id="tip-source" role="tooltip" hidden>
+    <p>數據來源：兩方法間重複開發的頁面數約略估算</p>
   </div>
 
   <!-- Email 彈窗：電腦沒有設定郵件程式時，mailto 會沒反應，所以提供三種寄法 -->
@@ -1201,7 +1178,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=65"></script>
+  <script src="i18n-en.js?v=66"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1487,6 +1464,47 @@
         typing = finish;
       }
 
+      // 提示框：一次只開一個，不跟著滑鼠；預設在文字上方，上方放不下（例如大張圖片）才改到下方
+      var tip = null;
+      function hideTip() {
+        if (!tip) return;
+        if (tip.box.id) tip.box.hidden = true;
+        else tip.box.remove();   // 首頁卡片用的是複製品
+        if (tip.anchor.hasAttribute('aria-expanded')) tip.anchor.setAttribute('aria-expanded', 'false');
+        tip = null;
+      }
+      function showTip(anchor, box, side) {
+        if (tip && tip.anchor === anchor) return;
+        hideTip();
+        tip = { anchor: anchor, box: box };
+        box.hidden = false;
+        fillImages(box);
+        if (anchor.hasAttribute('aria-expanded')) anchor.setAttribute('aria-expanded', 'true');
+        var gap = side ? 20 : 10, edge = 12, W = document.documentElement.clientWidth, H = window.innerHeight;
+        var a = anchor.getBoundingClientRect(), x, y;
+        box.style.maxWidth = side === 'left' ? a.left - gap - edge + 'px' : '';
+        var pic = box.querySelector('.ph');
+        if (pic) {   // 上方空間不太夠時，圖片等比縮小到剛好放得下；連縮小都看不清楚才會改到下方
+          pic.style.width = '';
+          var fit = pic.offsetHeight + a.top - gap - edge - box.offsetHeight - 4;
+          if (fit >= 150 && fit < pic.offsetHeight) pic.style.width = Math.floor(fit * pic.offsetWidth / pic.offsetHeight) + 'px';
+        }
+        var w = box.offsetWidth, h = box.offsetHeight;
+        function clamp(v, max) { return Math.max(edge, Math.min(v, max - edge)); }
+        if (side === 'left') {
+          x = a.left - gap - w;
+          y = clamp(a.top + (a.height - h) / 2, H - h);
+          box.style.setProperty('--tail', a.top + a.height / 2 - y + 'px');
+        } else {
+          x = clamp(a.left + (a.width - w) / 2, W - w);
+          y = a.top - gap - h;
+          if (y < edge && !side) y = Math.max(edge, Math.min(a.bottom + gap, H - edge - h));
+          box.style.setProperty('--tail', a.left + a.width / 2 - x + 'px');
+        }
+        box.style.left = Math.round(x) + 'px';
+        box.style.top = Math.round(y) + 'px';
+      }
+
       // 簡報式內頁：一個 .slide 一頁；目錄取自各頁 h3「｜」前的段落名，data-star 會加上 S / T / A / R
       function setupDeck(m) {
         var slides = Array.prototype.slice.call(m.querySelectorAll('.slide'));
@@ -1494,6 +1512,7 @@
         var toc = document.createElement('nav'), foot = document.createElement('div');
         var chapters = [], current = 0, menu = null;
         var hasEnd = !!m.querySelector('.slide--end');
+        var onward = m.getAttribute('data-next');   // 沒有結尾頁、但最後一頁接到專案的（關於我）
         toc.className = 'deck__toc';
         toc.setAttribute('aria-label', '目錄');
         slides.forEach(function (slide, i) {
@@ -1590,9 +1609,12 @@
         function forward() {
           if (current < slides.length - 1) go(current + 1);
           else {
-            var more = slides[current].querySelector('.slide__next');
+            var more = onward ? document.querySelector('.dash [data-modal="' + onward + '"]') : slides[current].querySelector('.slide__next');
             if (!more) return;
             nextCard = more;
+            var ask = document.getElementById('m-next-t');
+            ask.textContent = m.getAttribute('data-next-ask') || '要前往下一個專案嗎？';
+            translate(ask);
             document.getElementById('nextName').textContent = document.querySelector('#' + more.getAttribute('data-modal') + ' .modal__title > span').firstChild.nodeValue;
             openModal('m-next');
           }
@@ -1600,6 +1622,7 @@
 
         function go(i) {
           var focused = document.activeElement;
+          hideTip();
           current = Math.max(0, Math.min(slides.length - 1, i));
           slides.forEach(function (slide, n) { slide.hidden = n !== current; });
           scroll.scrollTop = 0;
@@ -1613,8 +1636,8 @@
           if (bubble) typeBubble(bubble);
           count.textContent = (current + 1) + ' / ' + slides.length;
           prev.disabled = current === 0 && !m.prevDeck;
-          next.disabled = current === slides.length - 1 && !hasEnd;
-          nextLabel.textContent = current === slides.length - 1 && hasEnd ? '下一個專案' : '下一頁';
+          next.disabled = current === slides.length - 1 && !hasEnd && !onward;
+          nextLabel.textContent = current < slides.length - 1 ? '下一頁' : onward ? m.getAttribute('data-next-label') : hasEnd ? '下一個專案' : '下一頁';
           translate(nextLabel);
           // 焦點所在的按鈕被停用、或跟著上一頁被藏起來時，移到可用的翻頁鈕，才能繼續用鍵盤操作
           if (focused === document.body || focused.disabled || focused.closest('[hidden]')) (next.hidden || next.disabled ? prev : next).focus();
@@ -1664,8 +1687,43 @@
           });
         });
       });
-      Array.prototype.forEach.call(document.querySelectorAll('[data-peek]'), function (b) {
-        b.addEventListener('click', function () { openModal(b.getAttribute('data-peek')); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-tip-for]'), function (b) {
+        var box = document.getElementById(b.getAttribute('data-tip-for')), touch = false;
+        b.addEventListener('pointerdown', function (e) { touch = e.pointerType !== 'mouse'; });
+        b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') showTip(b, box); });
+        b.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hideTip(); });
+        b.addEventListener('focus', function () { if (b.matches(':focus-visible')) showTip(b, box); });
+        b.addEventListener('blur', hideTip);
+        b.addEventListener('click', function () {   // 手機：點一下打開，再點一下或點旁邊關掉
+          if (touch && tip && tip.anchor === b) hideTip();
+          else showTip(b, box);
+        });
+      });
+      document.addEventListener('pointerdown', function (e) { if (tip && !tip.anchor.contains(e.target) && !tip.box.contains(e.target)) hideTip(); }, true);
+      document.addEventListener('scroll', function (e) { if (tip && !tip.box.contains(e.target)) hideTip(); }, true);
+      window.addEventListener('resize', hideTip);
+
+      // 首頁卡片：滑到時在卡片外面顯示成果（內容取自內頁成果頁的 .proof）。大卡放左邊、小卡放上方，不會蓋到卡片
+      var canHover = window.matchMedia('(hover: hover) and (min-width: 961px)');
+      Array.prototype.forEach.call(document.querySelectorAll('.dash .tile'), function (card) {
+        var proof = document.querySelector('#' + card.getAttribute('data-modal') + ' .proof');
+        if (!proof) return;
+        var side = card.classList.contains('tile--wide') ? 'left' : 'top';
+        card.setAttribute('aria-describedby', proof.id);
+        function show() {
+          if (!canHover.matches || anyModalOpen()) return;
+          var box = proof.cloneNode(true);   // 每次重新複製，語言才會跟著切換
+          box.removeAttribute('id');
+          box.className = 'proof proof--card proof--' + side;
+          box.setAttribute('aria-hidden', 'true');
+          document.body.appendChild(box);
+          showTip(card, box, side);
+        }
+        card.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(); });
+        card.addEventListener('pointerleave', hideTip);
+        card.addEventListener('focus', function () { if (card.matches(':focus-visible')) show(); });
+        card.addEventListener('blur', hideTip);
+        card.addEventListener('click', hideTip);
       });
 
       function anyModalOpen() { return !!document.querySelector('.modal.is-open'); }
@@ -1732,6 +1790,7 @@
       function openModal(id, back, opener) {
         var m = document.getElementById(id);
         if (!m) return;
+        hideTip();
         var from = m.deck && document.querySelector('.modal--deck.is-open');
         window.clearTimeout(m.hideTimer);
         if (m.endDissolve) m.endDissolve();
@@ -1758,6 +1817,7 @@
       function closeModal(m) {
         if (!m.classList.contains('is-open')) return;
         var full = !m.classList.contains('modal--confirm');
+        hideTip();
         if (m.endDissolve) m.endDissolve();
         m.classList.remove('is-open');
         Array.prototype.forEach.call(m.querySelectorAll('.detect'), function (box) { box.remove(); });
@@ -1921,7 +1981,8 @@
         var open = document.querySelectorAll('.modal.is-open');
         var top = open[open.length - 1];
         if (!top) return;
-        if (e.key === 'Escape') { if (!top.deck || !top.deck.closeMenu()) closeModal(top); }
+        if (e.key === 'Escape' && tip) hideTip();
+        else if (e.key === 'Escape') { if (!top.deck || !top.deck.closeMenu()) closeModal(top); }
         else if (top.deck && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && top.deck.key(e.key, e.repeat)) e.preventDefault();
       });
     })();
