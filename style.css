@@ -732,7 +732,22 @@ body::before {
 .slide__text > .view__note:first-child, .view__note[hidden]:first-child + .view__note { margin-top: 0; }
 .view__h { font-weight: 700; line-height: var(--lh-text); }
 /* side menu: the list on the left picks which screen of the current tab is shown (U, 2026-12-27) */
-.pick { display: none; }
+.pick, .view__cap { display: none; }
+.views[hidden] { display: none; }
+/* feature list: one open at a time, its words and side menu unfold under it (U merged these pages, 2026-12-27) */
+.feats { border: 2px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
+.feat + .feat { border-top: 2px solid var(--line); }
+.feat__h { display: block; width: 100%; padding: 14px 18px; font: inherit; line-height: 1.5; text-align: left; color: var(--ink); background: none; border: 0; cursor: pointer; }
+.feat__h:hover { background: var(--surface-2); }
+.feat.is-on .feat__h { font-weight: 700; color: var(--on-accent, #1A1400); background: var(--accent); }
+.feat__h:focus-visible { outline-offset: -4px; }
+.feat__body { padding: 14px 18px; }
+.feat:not(.is-on) .feat__body { display: none; }
+.feat__body:has(> .view__note > .sidemenu) { padding: 0; }
+.feat__body > .view__note:has(> .sidemenu) { margin-top: 0; }
+.feat .sidemenu { border: 0; border-radius: 0; }
+.feat .sidemenu button { padding: 10px 18px 10px 34px; }
+.feat .sidemenu button[aria-pressed="true"] { color: var(--accent); background: var(--surface-2); }
 .sidemenu { display: flex; flex-direction: column; border: 2px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
 .sidemenu button { padding: 14px 18px; font: inherit; line-height: 1.5; text-align: left; color: var(--ink); background: none; border: 0; cursor: pointer; }
 .sidemenu button + button { border-top: 2px solid var(--line-soft); }
@@ -741,18 +756,21 @@ body::before {
 .sidemenu button:focus-visible { outline-offset: -4px; }
 .view > .ph[hidden] { display: none; }
 @media (max-width: 960px) {
-  .slide--menu .slide__text { display: none; }   /* the side menu becomes a dropdown beside the device tabs (U, 2026-12-27) */
+  /* phones: the feature list and the side menu become dropdowns (U, 2026-12-27) */
+  .feat:not(.is-on), .feat__h, .slide--menu .sidemenu, .feat .view__note { display: none; }
+  .feat { border: 0; }
+  .feats { border: 0; }
+  .feat__body { padding: 12px 0 0; }
+  .feat__body:not(:has(> .case__p)) { display: none; }
   .slide--menu .views__bar { gap: 10px; margin: 0 0 12px; }
   .slide--menu .seg { flex: none; border-radius: var(--radius-card); }
   .slide--menu .seg button { padding: 6px 14px; }
   .slide--menu .view .ph--wide { border-top-left-radius: var(--radius-card); }
   .pick { display: block; position: relative; flex: 1; min-width: 0; }
   .pick[hidden] { display: none; }
+  .view__cap { display: block; margin-top: 12px; }   /* before / after caption goes under its picture */
   .pick::after { content: ""; position: absolute; right: 12px; top: 50%; width: 10px; height: 6px; margin-top: -3px; background: currentColor; clip-path: polygon(0 0, 20% 0, 20% 33%, 40% 33%, 40% 66%, 60% 66%, 60% 33%, 80% 33%, 80% 0, 100% 0, 100% 33%, 80% 33%, 80% 66%, 60% 66%, 60% 100%, 40% 100%, 40% 66%, 20% 66%, 20% 33%, 0 33%); pointer-events: none; }
   .pick select { width: 100%; height: 40px; padding: 0 30px 0 12px; font-family: var(--font-cjk); font-size: 1rem; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-card); appearance: none; text-overflow: ellipsis; cursor: pointer; }
-  .slide--noted .slide__text { display: contents; }   /* before / after caption goes under its picture (U, 2026-12-27) */
-  .slide--noted .views { order: 1; }
-  .slide--noted .view__note { order: 2; margin: -8px 0 0; }
 }
 .phones { display: flex; justify-content: center; gap: 24px; padding: 24px; border: 2px solid var(--line); border-radius: var(--radius-card); }
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 44px; margin: 0; padding: 0; list-style: none; }
@@ -841,7 +859,8 @@ body::before {
 [data-theme="win95"] .deck__menu { background: #C0C0C0; }
 [data-theme="win95"] .deck__menu button { color: #000000; }
 [data-theme="win95"] .deck__menu button:is(:hover, [aria-current]) { color: #FFFFFF; background: #000080; border-left-color: #000080; }
-[data-theme="win95"] :is(.seg, .sidemenu) button[aria-pressed="true"] { color: #FFFFFF; background: #000080; }
+[data-theme="win95"] :is(.seg button[aria-pressed="true"], .feat.is-on .feat__h) { color: #FFFFFF; background: #000080; }
+[data-theme="win95"] .feat .sidemenu button[aria-pressed="true"] { color: #000080; }
 
 /* ---- work history: title on the left, timeline on the right ---- */
 .work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 32px 48px; align-items: start; width: 100%; max-width: 1360px; margin: 0 auto; }

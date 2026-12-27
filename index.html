@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=167" />
+  <link rel="stylesheet" href="style.css?v=168" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -671,6 +671,22 @@
         </section>
 
         <section class="slide" hidden>
+          <h3 class="case__h">挑戰｜建立協作機制</h3>
+          <div class="slide__text">
+            <dl class="team">
+              <div><dt>PO</dt><dd>以競品確認各產品定位、功能。</dd></div>
+              <div><dt>Firmware / Back-end</dt><dd>確認欄位/可行性。</dd></div>
+              <div><dt>Front-end / iOS / Android</dt><dd>資料與互動邏輯。</dd></div>
+              <div><dt>UI/UX</dt><dd>提供設計系統與欄位，同步進度。</dd></div>
+            </dl>
+          </div>
+          <figure class="ph ph--wide" data-name="work-aiot-team.jpg">
+            <figcaption class="ph__name">work-aiot-team.jpg</figcaption>
+            <span class="ph__desc">跨部門協作關係圖</span>
+          </figure>
+        </section>
+
+        <section class="slide" hidden>
           <h3 class="case__h">挑戰｜挑戰與核心決策</h3>
           <div class="match">
             <div class="match__head" aria-hidden="true"><span>挑戰</span><span>核心決策</span></div>
@@ -694,22 +710,6 @@
           </div>
         </section>
 
-        <section class="slide" data-nav="協作機制" hidden>
-          <h3 class="case__h">設計｜建立協作機制</h3>
-          <div class="slide__text">
-            <dl class="team">
-              <div><dt>PO</dt><dd>以競品確認各產品定位、功能。</dd></div>
-              <div><dt>Firmware / Back-end</dt><dd>確認欄位/可行性。</dd></div>
-              <div><dt>Front-end / iOS / Android</dt><dd>資料與互動邏輯。</dd></div>
-              <div><dt>UI/UX</dt><dd>提供設計系統與欄位，同步進度。</dd></div>
-            </dl>
-          </div>
-          <figure class="ph ph--wide" data-name="work-aiot-team.jpg">
-            <figcaption class="ph__name">work-aiot-team.jpg</figcaption>
-            <span class="ph__desc">跨部門協作關係圖</span>
-          </figure>
-        </section>
-
         <section class="slide" data-nav="競品分析" hidden>
           <h3 class="case__h">設計｜競品分析</h3>
           <div class="slide__text">
@@ -721,8 +721,8 @@
           </figure>
         </section>
 
-        <section class="slide" data-nav="產品策略" hidden>
-          <h3 class="case__h">設計｜釐清產品策略<wbr>與設計方向</h3>
+        <section class="slide" data-nav="使用者情境" hidden>
+          <h3 class="case__h">設計｜使用者情境</h3>
           <div class="slide__text">
             <p class="case__p">釐清商業模式，梳理不同產品定位與設計目標。</p>
           </div>
@@ -736,26 +736,6 @@
                 <tr><th scope="row"><span class="roles__who"><svg class="ico" aria-hidden="true"><use href="#i-guest"/></svg><span>訪客 (Guest)</span></span></th><td>純瀏覽</td><td>WEB/本地裝置</td></tr>
               </tbody>
             </table>
-          </div>
-        </section>
-
-        <section class="slide slide--stage slide--noted" data-nav="優化既有產品" hidden>
-          <h3 class="case__h">設計｜優化既有產品再設計</h3>
-          <div class="slide__text">
-            <p class="case__p">針對<button type="button" class="peek" data-tip-for="tip-core" aria-describedby="tip-core" aria-expanded="false">核心流程</button>，以最低的開發成本再設計，希望減少30%的操作時間、提升滿意度。</p>
-            <div class="view__note"><p class="view__h">不易閱讀與操作的排版</p></div>
-            <div class="view__note" hidden><p class="view__h">依照任務順序重組資訊與操作區</p></div>
-          </div>
-          <div class="views slide__side">
-            <div class="views__bar">
-              <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">BEFORE</button><button type="button" aria-pressed="false">AFTER</button></div>
-            </div>
-            <div class="view">
-              <figure class="ph ph--wide" data-name="work-aiot-ipfinder-before.jpg"><figcaption class="ph__name">work-aiot-ipfinder-before.jpg</figcaption><span class="ph__desc">IPfinder 改版前</span></figure>
-            </div>
-            <div class="view" hidden>
-              <figure class="ph ph--wide" data-name="work-aiot-ipfinder-after.jpg"><figcaption class="ph__name">work-aiot-ipfinder-after.jpg</figcaption><span class="ph__desc">IPfinder 改版後</span></figure>
-            </div>
           </div>
         </section>
 
@@ -782,41 +762,6 @@
           </div>
         </section>
 
-        <section class="slide slide--stage" data-nav="導入 LLM" hidden>
-          <h3 class="case__h">設計｜導入 LLM</h3>
-          <div class="slide__text">
-            <p class="case__p">相比手動操作，預期提升30%的查詢效率。</p>
-          </div>
-          <ol class="steps slide__side">
-            <li><figure class="ph ph--wide" data-name="work-aiot-llm-1.jpg"><figcaption class="ph__name">work-aiot-llm-1.jpg</figcaption><span class="ph__desc">LLM 語音指令流程畫面</span></figure><svg class="ico steps__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></li>
-            <li><figure class="ph ph--wide" data-name="work-aiot-llm-2.jpg"><figcaption class="ph__name">work-aiot-llm-2.jpg</figcaption><span class="ph__desc">LLM 語音指令流程畫面</span></figure><p class="steps__note">預先列出使用者需求</p><svg class="ico steps__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></li>
-            <li><figure class="ph ph--wide" data-name="work-aiot-llm-3.jpg"><figcaption class="ph__name">work-aiot-llm-3.jpg</figcaption><span class="ph__desc">LLM 語音指令流程畫面</span></figure><p class="steps__note">運作狀態透明化</p><svg class="ico steps__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></li>
-            <li><figure class="ph ph--wide" data-name="work-aiot-llm-4.jpg"><figcaption class="ph__name">work-aiot-llm-4.jpg</figcaption><span class="ph__desc">LLM 語音指令流程畫面</span></figure><p class="steps__note">錯誤引導</p></li>
-          </ol>
-        </section>
-
-        <section class="slide slide--stage" data-nav="優化流程" hidden>
-          <h3 class="case__h">設計｜優化流程</h3>
-          <div class="slide__text">
-            <p class="case__p">減少<button type="button" class="peek" data-tip-for="tip-flow" aria-describedby="tip-flow" aria-expanded="false">2次點擊</button>，且依平台特性轉化為適用操作。</p>
-          </div>
-          <div class="views slide__side">
-            <div class="views__bar">
-              <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">桌面</button><button type="button" aria-pressed="false">手機</button></div>
-            </div>
-            <div class="view">
-              <figure class="ph ph--wide" data-name="work-aiot-add-device-desktop.jpg"><figcaption class="ph__name">work-aiot-add-device-desktop.jpg</figcaption><span class="ph__desc">新增設備：桌面版</span></figure>
-            </div>
-            <div class="view" hidden>
-              <div class="phones">
-                <figure class="ph ph--wide" data-name="work-aiot-add-device-app-1.jpg"><figcaption class="ph__name">work-aiot-add-device-app-1.jpg</figcaption><span class="ph__desc">新增設備：手機版</span></figure>
-                <figure class="ph ph--wide" data-name="work-aiot-add-device-app-2.jpg"><figcaption class="ph__name">work-aiot-add-device-app-2.jpg</figcaption><span class="ph__desc">新增設備：手機版</span></figure>
-                <figure class="ph ph--wide" data-name="work-aiot-add-device-app-3.jpg"><figcaption class="ph__name">work-aiot-add-device-app-3.jpg</figcaption><span class="ph__desc">新增設備：手機版</span></figure>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section class="slide slide--stage" data-nav="工地儀表板" hidden>
           <h3 class="case__h">設計｜工地儀表板</h3>
           <div class="views slide__side">
@@ -832,11 +777,30 @@
           </div>
         </section>
 
-        <section class="slide slide--stage slide--menu" data-nav="監控主視窗" hidden>
-          <h3 class="case__h">設計｜監控主視窗</h3>
+        <section class="slide slide--stage slide--menu" data-nav="設計亮點" hidden>
+          <h3 class="case__h">設計｜設計亮點</h3>
           <div class="slide__text">
-            <div class="view__note"><div class="sidemenu" role="group" aria-label="切換功能"><button type="button" aria-pressed="true">監看中</button><button type="button" aria-pressed="false">對應設備</button><button type="button" aria-pressed="false">事件列表</button></div></div>
-            <div class="view__note" hidden><div class="sidemenu" role="group" aria-label="切換功能"><button type="button" aria-pressed="true">IP輸入</button><button type="button" aria-pressed="false">卡片式顯示設備(icon)</button><button type="button" aria-pressed="false">警報設定</button></div></div>
+            <span class="pick pick--feat"><select aria-label="切換功能"><option>監控主視窗</option><option>排程</option><option>設備管理與設定</option><option>權限規劃</option></select></span>
+            <div class="feats">
+              <div class="feat is-on">
+                <button type="button" class="feat__h" aria-expanded="true">監控主視窗</button>
+                <div class="feat__body">
+                  <div class="view__note"><div class="sidemenu" role="group" aria-label="切換功能"><button type="button" aria-pressed="true">監看中</button><button type="button" aria-pressed="false">對應設備</button><button type="button" aria-pressed="false">事件列表</button></div></div>
+                  <div class="view__note" hidden><div class="sidemenu" role="group" aria-label="切換功能"><button type="button" aria-pressed="true">IP輸入</button><button type="button" aria-pressed="false">卡片式顯示設備(icon)</button><button type="button" aria-pressed="false">警報設定</button></div></div>
+                </div>
+              </div>
+              <div class="feat">
+                <button type="button" class="feat__h" aria-expanded="false">排程</button>
+                <div class="feat__body"><p class="case__p">找<button type="button" class="peek" data-tip-for="tip-rival" aria-describedby="tip-rival" aria-expanded="false">競品UI</button>，並發展出適合小廠的版本。</p></div>
+              </div>
+              <div class="feat">
+                <button type="button" class="feat__h" aria-expanded="false">設備管理與設定</button>
+              </div>
+              <div class="feat">
+                <button type="button" class="feat__h" aria-expanded="false">權限規劃</button>
+                <div class="feat__body"><p class="case__p">以<button type="button" class="peek" data-tip-for="tip-permit" aria-describedby="tip-permit" aria-expanded="false">文件</button>降低複雜功能溝通成本。</p></div>
+              </div>
+            </div>
           </div>
           <div class="views slide__side">
             <div class="views__bar">
@@ -855,14 +819,7 @@
               <figure class="ph ph--wide" data-name="work-aiot-monitor-app-alarm.jpg" hidden><figcaption class="ph__name">work-aiot-monitor-app-alarm.jpg</figcaption><span class="ph__desc">警報設定</span></figure>
             </div>
           </div>
-        </section>
-
-        <section class="slide slide--stage" data-nav="排程" hidden>
-          <h3 class="case__h">設計｜排程</h3>
-          <div class="slide__text">
-            <p class="case__p">找<button type="button" class="peek" data-tip-for="tip-rival" aria-describedby="tip-rival" aria-expanded="false">競品UI</button>，並發展出適合小廠的版本。</p>
-          </div>
-          <div class="views slide__side">
+          <div class="views slide__side" hidden>
             <div class="views__bar">
               <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">Web</button><button type="button" aria-pressed="false">APP</button></div>
             </div>
@@ -877,21 +834,10 @@
               </div>
             </div>
           </div>
-        </section>
-
-        <section class="slide slide--stage" data-nav="設備管理與設定" hidden>
-          <h3 class="case__h">設計｜設備管理與設定</h3>
-          <div class="views slide__side"><div class="view">
+          <div class="views slide__side" hidden><div class="view">
             <figure class="ph ph--wide" data-name="work-aiot-device.jpg"><figcaption class="ph__name">work-aiot-device.jpg</figcaption><span class="ph__desc">設備管理與設定畫面</span></figure>
           </div></div>
-        </section>
-
-        <section class="slide slide--stage" data-nav="權限規劃" hidden>
-          <h3 class="case__h">設計｜權限規劃、降低溝通成本</h3>
-          <div class="slide__text">
-            <p class="case__p">以<button type="button" class="peek" data-tip-for="tip-permit" aria-describedby="tip-permit" aria-expanded="false">文件</button>降低複雜功能溝通成本。</p>
-          </div>
-          <div class="views slide__side">
+          <div class="views slide__side" hidden>
             <div class="views__bar">
               <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">列表</button><button type="button" aria-pressed="false">新增</button><button type="button" aria-pressed="false">權限設定</button></div>
             </div>
@@ -903,6 +849,67 @@
             </div>
             <div class="view" hidden>
               <figure class="ph ph--wide" data-name="work-aiot-permission-set.jpg"><figcaption class="ph__name">work-aiot-permission-set.jpg</figcaption><span class="ph__desc">權限設定畫面</span></figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide slide--stage" data-nav="導入 LLM" hidden>
+          <h3 class="case__h">設計｜導入 LLM</h3>
+          <div class="slide__text">
+            <p class="case__p">相比手動操作，預期提升30%的查詢效率。</p>
+          </div>
+          <ol class="steps slide__side">
+            <li><figure class="ph ph--wide" data-name="work-aiot-llm-1.jpg"><figcaption class="ph__name">work-aiot-llm-1.jpg</figcaption><span class="ph__desc">LLM 語音指令流程畫面</span></figure><svg class="ico steps__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></li>
+            <li><figure class="ph ph--wide" data-name="work-aiot-llm-2.jpg"><figcaption class="ph__name">work-aiot-llm-2.jpg</figcaption><span class="ph__desc">LLM 語音指令流程畫面</span></figure><p class="steps__note">預先列出使用者需求</p><svg class="ico steps__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></li>
+            <li><figure class="ph ph--wide" data-name="work-aiot-llm-3.jpg"><figcaption class="ph__name">work-aiot-llm-3.jpg</figcaption><span class="ph__desc">LLM 語音指令流程畫面</span></figure><p class="steps__note">運作狀態透明化</p><svg class="ico steps__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></li>
+            <li><figure class="ph ph--wide" data-name="work-aiot-llm-4.jpg"><figcaption class="ph__name">work-aiot-llm-4.jpg</figcaption><span class="ph__desc">LLM 語音指令流程畫面</span></figure><p class="steps__note">錯誤引導</p></li>
+          </ol>
+        </section>
+
+        <section class="slide slide--stage slide--menu" data-nav="既有產品優化" hidden>
+          <h3 class="case__h">設計｜既有產品優化</h3>
+          <div class="slide__text">
+            <span class="pick pick--feat"><select aria-label="切換功能"><option>再設計</option><option>優化流程</option></select></span>
+            <div class="feats">
+              <div class="feat is-on">
+                <button type="button" class="feat__h" aria-expanded="true">再設計</button>
+                <div class="feat__body"><p class="case__p">針對<button type="button" class="peek" data-tip-for="tip-core" aria-describedby="tip-core" aria-expanded="false">核心流程</button>，以最低的開發成本再設計，希望減少30%的操作時間、提升滿意度。</p>
+                  <div class="view__note"><p class="view__h">不易閱讀與操作的排版</p></div>
+                  <div class="view__note" hidden><p class="view__h">依照任務順序重組資訊與操作區</p></div>
+                </div>
+              </div>
+              <div class="feat">
+                <button type="button" class="feat__h" aria-expanded="false">優化流程</button>
+                <div class="feat__body"><p class="case__p">減少<button type="button" class="peek" data-tip-for="tip-flow" aria-describedby="tip-flow" aria-expanded="false">2次點擊</button>，且依平台特性轉化為適用操作。</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="views slide__side">
+            <div class="views__bar">
+              <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">BEFORE</button><button type="button" aria-pressed="false">AFTER</button></div>
+            </div>
+            <div class="view">
+              <figure class="ph ph--wide" data-name="work-aiot-ipfinder-before.jpg"><figcaption class="ph__name">work-aiot-ipfinder-before.jpg</figcaption><span class="ph__desc">IPfinder 改版前</span></figure>
+              <p class="view__h view__cap">不易閱讀與操作的排版</p>
+            </div>
+            <div class="view" hidden>
+              <figure class="ph ph--wide" data-name="work-aiot-ipfinder-after.jpg"><figcaption class="ph__name">work-aiot-ipfinder-after.jpg</figcaption><span class="ph__desc">IPfinder 改版後</span></figure>
+              <p class="view__h view__cap">依照任務順序重組資訊與操作區</p>
+            </div>
+          </div>
+          <div class="views slide__side" hidden>
+            <div class="views__bar">
+              <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">桌面</button><button type="button" aria-pressed="false">手機</button></div>
+            </div>
+            <div class="view">
+              <figure class="ph ph--wide" data-name="work-aiot-add-device-desktop.jpg"><figcaption class="ph__name">work-aiot-add-device-desktop.jpg</figcaption><span class="ph__desc">新增設備：桌面版</span></figure>
+            </div>
+            <div class="view" hidden>
+              <div class="phones">
+                <figure class="ph ph--wide" data-name="work-aiot-add-device-app-1.jpg"><figcaption class="ph__name">work-aiot-add-device-app-1.jpg</figcaption><span class="ph__desc">新增設備：手機版</span></figure>
+                <figure class="ph ph--wide" data-name="work-aiot-add-device-app-2.jpg"><figcaption class="ph__name">work-aiot-add-device-app-2.jpg</figcaption><span class="ph__desc">新增設備：手機版</span></figure>
+                <figure class="ph ph--wide" data-name="work-aiot-add-device-app-3.jpg"><figcaption class="ph__name">work-aiot-add-device-app-3.jpg</figcaption><span class="ph__desc">新增設備：手機版</span></figure>
+              </div>
             </div>
           </div>
         </section>
@@ -1207,7 +1214,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=75"></script>
+  <script src="i18n-en.js?v=76"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1644,7 +1651,7 @@
         if (pic) {   // 上方空間不太夠時，圖片等比縮小到剛好放得下；連縮小都看不清楚才會改到下方
           pic.style.width = '';
           var fit = pic.offsetHeight + a.top - gap - edge - box.offsetHeight - 4;
-          if (fit >= 150 && fit < pic.offsetHeight) pic.style.width = Math.floor(fit * pic.offsetWidth / pic.offsetHeight) + 'px';
+          if (fit >= (pic.offsetHeight > pic.offsetWidth ? 240 : 150) && fit < pic.offsetHeight) pic.style.width = Math.floor(fit * pic.offsetWidth / pic.offsetHeight) + 'px';
         }
         var w = box.offsetWidth, h = box.offsetHeight;
         function clamp(v, max) { return Math.max(edge, Math.min(v, max - edge)); }
@@ -1865,23 +1872,25 @@
       }
       Array.prototype.forEach.call(document.querySelectorAll('.modal--deck'), setupDeck);
 
-      // 同一頁裡切換畫面（Dark / Light、桌面 / 手機…）
+      // 同一頁裡切換畫面（Dark / Light、桌面 / 手機…）。一頁有好幾個功能（.feat）時，各組 .views 只管自己的那一項
+      function scopeOf(box) {
+        var slide = box.closest('.slide'), feats = slide.querySelectorAll('.feat');
+        return feats[Array.prototype.indexOf.call(slide.querySelectorAll('.views'), box)] || slide;
+      }
       Array.prototype.forEach.call(document.querySelectorAll('.seg'), function (seg) {
-        var tabs = Array.prototype.slice.call(seg.children), panes = seg.closest('.views').querySelectorAll('.view');
-        var notes = seg.closest('.slide').querySelectorAll('.view__note');   // 左欄跟著畫面切換的說明
+        var box = seg.closest('.views');
+        var tabs = Array.prototype.slice.call(seg.children), panes = box.querySelectorAll('.view');
+        var notes = scopeOf(box).querySelectorAll('.view__note');   // 左欄跟著畫面切換的說明
         var picks = seg.parentNode.querySelectorAll('.pick');   // 手機版的下拉選單，一個畫面一組
         tabs.forEach(function (tab, i) {
           tab.addEventListener('click', function () {
             tabs.forEach(function (t, n) { t.setAttribute('aria-pressed', String(n === i)); panes[n].hidden = n !== i; if (notes[n]) notes[n].hidden = n !== i; if (picks[n]) picks[n].hidden = n !== i; });
           });
         });
-      });
-      // 監控視窗的側選單：每一項對應右邊同一組裡的一張圖
-      Array.prototype.forEach.call(document.querySelectorAll('.slide--menu'), function (slide) {
-        var panes = slide.querySelectorAll('.view');
-        Array.prototype.forEach.call(slide.querySelectorAll('.sidemenu'), function (menu, m) {
+        // 側選單：每一項對應右邊同一組裡的一張圖
+        Array.prototype.forEach.call(scopeOf(box).querySelectorAll('.sidemenu'), function (menu, m) {
           var items = Array.prototype.slice.call(menu.children), pics = panes[m].children;
-          var pick = slide.querySelectorAll('.pick select')[m];   // 手機版改用下拉選單，跟側選單同步
+          var pick = picks[m].querySelector('select');   // 手機版改用下拉選單，跟側選單同步
           function show(i) {
             items.forEach(function (t, n) { t.setAttribute('aria-pressed', String(n === i)); pics[n].hidden = n !== i; });
             pick.selectedIndex = i;
@@ -1889,6 +1898,20 @@
           items.forEach(function (item, i) { item.addEventListener('click', function () { show(i); }); });
           pick.addEventListener('change', function () { show(pick.selectedIndex); });
         });
+      });
+      // 設計亮點、既有產品優化：左邊選功能，展開它的說明，右邊換成它的畫面；手機用下拉選單選
+      Array.prototype.forEach.call(document.querySelectorAll('.slide--menu'), function (slide) {
+        var feats = slide.querySelectorAll('.feat'), boxes = slide.querySelectorAll('.views'), pick = slide.querySelector('.pick--feat select');
+        function show(i) {
+          Array.prototype.forEach.call(feats, function (f, n) {
+            f.classList.toggle('is-on', n === i);
+            f.firstElementChild.setAttribute('aria-expanded', String(n === i));
+            boxes[n].hidden = n !== i;
+          });
+          pick.selectedIndex = i;
+        }
+        Array.prototype.forEach.call(feats, function (f, i) { f.firstElementChild.addEventListener('click', function () { show(i); }); });
+        pick.addEventListener('change', function () { show(pick.selectedIndex); });
       });
       Array.prototype.forEach.call(document.querySelectorAll('[data-tip-for]'), function (b) {
         var box = document.getElementById(b.getAttribute('data-tip-for')), touch = false;
