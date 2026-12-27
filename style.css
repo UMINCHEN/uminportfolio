@@ -96,6 +96,8 @@ body::before {
   background-size: 44px 44px;
 }
 
+* { touch-action: manipulation; }   /* no double-tap zoom in Safari; pinch still works (U, 2026-12-27) */
+
 /* ============================================================ ICONS ============================================================ */
 .ico { width: 1em; height: 1em; fill: currentColor; flex: none; }
 
@@ -659,7 +661,7 @@ body::before {
 .roles__who { display: flex; align-items: center; gap: 14px; }
 .roles__who .ico { flex: none; width: 36px; height: 36px; color: var(--accent); }
 .duo__t { text-wrap: pretty; }
-:root:not([lang="en"]) .duo__t { word-break: keep-all; overflow-wrap: anywhere; }   /* bold lines break between words, never inside one */
+:root:not([lang="en"]) :is(.duo__t, .steps__note) { word-break: keep-all; overflow-wrap: anywhere; }   /* bold lines break between words, never inside one */
 :root:not([lang="en"]) .duo__t s { white-space: nowrap; }
 :is(.confirm-box__title, .view__h, .steps__note) { text-wrap: balance; }
 .flows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
@@ -775,6 +777,15 @@ body::before {
   .phones { flex-wrap: nowrap; }
   .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .steps li:nth-child(2) .steps__arrow { display: block; }
+}
+
+@media (max-width: 640px) {   /* phones: one screen a row with its words beside it, read downwards (U, 2026-12-27) */
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 46px; }
+  .steps li { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); align-items: center; column-gap: 34px; }
+  .steps__note { justify-self: start; margin: 0; padding: 8px 12px; font-size: 0.95em; text-align: left; }
+  .steps__note::before { left: auto; right: calc(100% + 2px); bottom: calc(50% - 1px); width: 44px; height: 2px; }
+  .steps__note::after { left: auto; right: calc(100% + 44px); bottom: calc(50% - 5px); }
+  .steps .steps__arrow, .steps li:nth-child(2) .steps__arrow { display: block; top: calc(100% + 13px); left: calc((100% - 34px) * 0.275 - 10px); width: 20px; height: 20px; transform: rotate(90deg); }
 }
 
 /* the A tab opens a small menu of its pages */
@@ -1146,6 +1157,8 @@ body::before {
   .deck__foot { position: absolute; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 1; gap: 12px; padding: 0; border: 0; pointer-events: none; }
   .deck__foot .btn { width: 40px; height: 40px; padding: 0; justify-content: center; font-size: 1.35rem; pointer-events: auto; }
   .deck__foot .btn:disabled { background: var(--surface-2); border-color: var(--line); }   /* filled, so the page text never shows through */
+  .deck__hint { position: relative; margin: 0 4px 0 0; padding: 9px 12px; font-family: var(--font-pixel-cjk); font-size: 0.9rem; line-height: 1.2; white-space: nowrap; color: var(--on-accent); background: var(--accent); border-radius: var(--radius-card); }
+  .deck__hint::after { content: ""; position: absolute; left: 100%; top: calc(50% - 6px); border: 6px solid transparent; border-left-color: var(--accent); border-right: 0; }   /* points at the buttons */
   .deck__foot .btn > span, .deck__count { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 /* Gian and forestry first pages: title on the left, button on the right */

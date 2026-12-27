@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=165" />
+  <link rel="stylesheet" href="style.css?v=166" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -855,8 +855,8 @@
           </div>
         </section>
 
-        <section class="slide slide--stage" data-nav="排程設計" hidden>
-          <h3 class="case__h">設計｜排程設計</h3>
+        <section class="slide slide--stage" data-nav="排程" hidden>
+          <h3 class="case__h">設計｜排程</h3>
           <div class="slide__text">
             <p class="case__p">找<button type="button" class="peek" data-tip-for="tip-rival" aria-describedby="tip-rival" aria-expanded="false">競品UI</button>，並發展出適合小廠的版本。</p>
           </div>
@@ -865,13 +865,13 @@
               <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">Web</button><button type="button" aria-pressed="false">APP</button></div>
             </div>
             <div class="view">
-              <figure class="ph ph--wide" data-name="work-aiot-schedule-web.jpg"><figcaption class="ph__name">work-aiot-schedule-web.jpg</figcaption><span class="ph__desc">排程設計：Web</span></figure>
+              <figure class="ph ph--wide" data-name="work-aiot-schedule-web.jpg"><figcaption class="ph__name">work-aiot-schedule-web.jpg</figcaption><span class="ph__desc">排程：Web</span></figure>
             </div>
             <div class="view" hidden>
               <div class="phones">
-                <figure class="ph ph--wide" data-name="work-aiot-schedule-app-1.jpg"><figcaption class="ph__name">work-aiot-schedule-app-1.jpg</figcaption><span class="ph__desc">排程設計：APP</span></figure>
-                <figure class="ph ph--wide" data-name="work-aiot-schedule-app-2.jpg"><figcaption class="ph__name">work-aiot-schedule-app-2.jpg</figcaption><span class="ph__desc">排程設計：APP</span></figure>
-                <figure class="ph ph--wide" data-name="work-aiot-schedule-app-3.jpg"><figcaption class="ph__name">work-aiot-schedule-app-3.jpg</figcaption><span class="ph__desc">排程設計：APP</span></figure>
+                <figure class="ph ph--wide" data-name="work-aiot-schedule-app-1.jpg"><figcaption class="ph__name">work-aiot-schedule-app-1.jpg</figcaption><span class="ph__desc">排程：APP</span></figure>
+                <figure class="ph ph--wide" data-name="work-aiot-schedule-app-2.jpg"><figcaption class="ph__name">work-aiot-schedule-app-2.jpg</figcaption><span class="ph__desc">排程：APP</span></figure>
+                <figure class="ph ph--wide" data-name="work-aiot-schedule-app-3.jpg"><figcaption class="ph__name">work-aiot-schedule-app-3.jpg</figcaption><span class="ph__desc">排程：APP</span></figure>
               </div>
             </div>
           </div>
@@ -884,8 +884,8 @@
           </div></div>
         </section>
 
-        <section class="slide slide--stage" data-nav="權限設計" hidden>
-          <h3 class="case__h">設計｜權限、降低溝通成本</h3>
+        <section class="slide slide--stage" data-nav="權限規劃" hidden>
+          <h3 class="case__h">設計｜權限規劃、降低溝通成本</h3>
           <div class="slide__text">
             <p class="case__p">以<button type="button" class="peek" data-tip-for="tip-permit" aria-describedby="tip-permit" aria-expanded="false">文件</button>降低複雜功能溝通成本。</p>
           </div>
@@ -1205,7 +1205,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=73"></script>
+  <script src="i18n-en.js?v=74"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1243,7 +1243,7 @@
         return lang === 'en' ? zh.replace(key, function () { return EN[key]; }) : zh;
       }
       // 專案列表與價值觀對焦只在詞和詞之間換行：在詞的交界放看不見的換行點（ZWSP），搭配 CSS 的 keep-all；內頁內文填滿寬度，不用這個
-      var SOFT = '.modal :is(.proj__name, .asks p, .duo__t)';
+      var SOFT = '.modal :is(.proj__name, .asks p, .duo__t, .steps__note)';
       var KEEP = /跨平台|需求模糊|啟動成本|規格書|易用性|啟動|應用程式|監控|優化|投顧|涵蓋|下單|用戶|色票|語意化|元件庫|儀表板|前後台|前後端|後台|權限|層級|架構|不同|步驟|整併|同意書|埋點|客服|點擊|產品設計者|韌體|工程端|操作者|接觸到|不屬於|不只是|頁面|聊天室|而非|新功能|無障礙|標章|分層|元件化|競品|門檻|開戶率|使用率|證券|具備|具體化|上下游|建置|即時|維運|新需求|動線|並與|並主導|您覺得|為甚麼|上下班/g;
       var segmenter = window.Intl && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
       function softBreaks(text) {
@@ -1539,6 +1539,19 @@
       }
 
       // 簡報式內頁：一個 .slide 一頁；目錄取自各頁 h3「｜」前的段落名，data-star 會加上 S / T / A / R
+      // 第一次打開內頁時，在手機的上一頁 / 下一頁旁邊提示可以左右滑；看過就不再出現
+      var swipeHint = null;
+      function hideSwipeHint() { if (swipeHint) { swipeHint.remove(); swipeHint = null; } }
+      function showSwipeHint(foot) {
+        try { if (localStorage.getItem('umin-swipe-hint')) return; localStorage.setItem('umin-swipe-hint', '1'); } catch (e) { return; }
+        swipeHint = document.createElement('p');
+        swipeHint.className = 'deck__hint';
+        swipeHint.setAttribute('role', 'status');
+        swipeHint.textContent = '左右滑可以換頁';
+        translate(swipeHint);
+        foot.insertBefore(swipeHint, foot.querySelector('.deck__prev'));
+        setTimeout(hideSwipeHint, 6000);
+      }
       function setupDeck(m) {
         var slides = Array.prototype.slice.call(m.querySelectorAll('.slide'));
         var scroll = m.querySelector('.modal__scroll');
@@ -1680,6 +1693,22 @@
             else c.btn.removeAttribute('aria-current');
           });
         }
+        // 手機左右滑換頁，跟按上一頁 / 下一頁一樣。照片上的橫拖是畫辨識框；螢幕最邊緣留給瀏覽器的返回手勢
+        var from = null;
+        scroll.addEventListener('touchstart', function (e) {
+          var t = e.touches[0];
+          from = e.touches.length === 1 && !wide.matches && !e.target.closest('.ph--draw.has-img') && t.clientX > 24 && t.clientX < window.innerWidth - 24 ? { x: t.clientX, y: t.clientY, at: Date.now() } : null;
+        }, { passive: true });
+        scroll.addEventListener('touchcancel', function () { from = null; });
+        scroll.addEventListener('touchend', function (e) {
+          if (!from) return;
+          var t = e.changedTouches[0], dx = t.clientX - from.x, dy = t.clientY - from.y, quick = Date.now() - from.at < 800;
+          from = null;
+          if (!quick || Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+          hideSwipeHint();
+          if (dx < 0) forward(); else backward();
+        });
+        foot.addEventListener('click', hideSwipeHint);
         translate(toc);
         translate(foot);
         m.deck = {
@@ -1689,6 +1718,7 @@
             next.hidden = slides.length === 1;
             go(back ? slides.length - 1 : 0);
             (foot.hidden ? m.querySelector('.modal__close') : next.hidden ? prev : next).focus();
+            if (!wide.matches && slides.length > 1) showSwipeHint(foot);
           },
           // Esc 先收起小目錄，再按一次才關頁面
           closeMenu: function () {
