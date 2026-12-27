@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=166" />
+  <link rel="stylesheet" href="style.css?v=167" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -22,6 +22,8 @@
   <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
     <symbol id="i-min" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="7" width="12" height="2"/></symbol>
     <symbol id="i-max" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill-rule="evenodd" d="M2 2h12v12H2z M4 4v8h8V4z"/></symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M4 1h5v2H4zM4 10h5v2H4zM1 4h2v5H1zM10 4h2v5h-2zM2 2h2v2H2zM9 2h2v2H9zM2 9h2v2H2zM9 9h2v2H9zM11 11h2v2h-2zM13 13h2v2h-2zM6 4h1v5H6zM4 6h5v1H4z"/></symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M4 1h5v2H4zM4 10h5v2H4zM1 4h2v5H1zM10 4h2v5h-2zM2 2h2v2H2zM9 2h2v2H9zM2 9h2v2H2zM9 9h2v2H9zM11 11h2v2h-2zM13 13h2v2h-2zM4 6h5v1H4z"/></symbol>
     <symbol id="i-close" viewBox="0 0 16 16" shape-rendering="crispEdges">
       <rect x="2" y="2" width="2" height="2"/><rect x="4" y="4" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="8" y="8" width="2" height="2"/><rect x="10" y="10" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/>
       <rect x="12" y="2" width="2" height="2"/><rect x="10" y="4" width="2" height="2"/><rect x="6" y="8" width="2" height="2"/><rect x="4" y="10" width="2" height="2"/><rect x="2" y="12" width="2" height="2"/>
@@ -1205,7 +1207,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=74"></script>
+  <script src="i18n-en.js?v=75"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1457,6 +1459,8 @@
               ph.appendChild(img);
               translate(ph);
               ph.classList.add('has-img');
+              // 內頁的 UI 圖可以放大；使用者的照片、結尾頁的卡片和提示框裡的圖不行
+              if (/^work-/.test(ph.dataset.name) && ph.closest('.modal--deck') && !ph.closest('.slide--end, button')) addZoom(ph, img);
             };
             img.onerror = function () { next(i + 1); };
             img.src = urls[i];
@@ -1464,6 +1468,126 @@
         });
       }
       fillImages(document.querySelector('.dash'));
+
+      // UI 圖放大：電腦在框內放大，拖曳移動、再點一次還原；手機的框太小，改成全螢幕，雙指縮放或點兩下
+      var zoomed = null, viewer = null;
+      var narrow = window.matchMedia('(max-width: 960px)');
+      function zoomer(box, img) {
+        var z = {
+          s: 1, x: 0, y: 0,
+          draw: function () {
+            var fit = Math.min(box.clientWidth / img.naturalWidth, box.clientHeight / img.naturalHeight) * z.s;
+            var mx = Math.max(0, (img.naturalWidth * fit - box.clientWidth) / 2), my = Math.max(0, (img.naturalHeight * fit - box.clientHeight) / 2);
+            z.x = Math.max(-mx, Math.min(mx, z.x));   // 圖不會被拖到框外
+            z.y = Math.max(-my, Math.min(my, z.y));
+            img.style.transform = z.s === 1 ? '' : 'translate(' + z.x + 'px, ' + z.y + 'px) scale(' + z.s + ')';
+          },
+          // 放大時手指或滑鼠指著的那一點不動
+          to: function (s, clientX, clientY) {
+            var b = box.getBoundingClientRect(), px = clientX - b.left - b.width / 2, py = clientY - b.top - b.height / 2;
+            z.x = px - (px - z.x) * s / z.s;
+            z.y = py - (py - z.y) * s / z.s;
+            z.s = s;
+            z.draw();
+          },
+          move: function (dx, dy) { z.x += dx; z.y += dy; z.draw(); },
+          reset: function () { z.s = 1; z.x = z.y = 0; z.draw(); }
+        };
+        return z;
+      }
+      function addZoom(ph, img) {
+        var z = zoomer(ph, img), btn = document.createElement('button'), drag = null, moved = false;
+        btn.type = 'button';
+        btn.className = 'ph__zoom';
+        function label(on) {
+          btn.setAttribute('aria-label', on ? '還原圖片' : '放大圖片');
+          btn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-zoom-' + (on ? 'out' : 'in') + '"/></svg>';
+          zhAttr.delete(btn);
+          translate(btn);
+        }
+        label(false);
+        img.draggable = false;
+        ph.classList.add('can-zoom');
+        ph.appendChild(btn);
+        ph.addEventListener('click', function (e) {
+          if (moved) { moved = false; return; }
+          if (narrow.matches) { openViewer(img, btn); return; }
+          if (zoomed && zoomed.ph === ph) { resetZoom(); return; }
+          resetZoom();
+          var b = ph.getBoundingClientRect(), mid = btn.contains(e.target);
+          var full = 1 / Math.min(b.width / img.naturalWidth, b.height / img.naturalHeight);   // 圖的原始大小
+          z.to(Math.max(2, Math.min(4, full)), mid ? b.left + b.width / 2 : e.clientX, mid ? b.top + b.height / 2 : e.clientY);
+          ph.classList.add('is-zoomed');
+          label(true);
+          zoomed = { ph: ph, off: function () { z.reset(); ph.classList.remove('is-zoomed'); label(false); } };
+        });
+        ph.addEventListener('pointerdown', function (e) {
+          moved = false;
+          if (e.button || !zoomed || zoomed.ph !== ph || btn.contains(e.target)) return;
+          drag = { x: e.clientX, y: e.clientY };
+          ph.setPointerCapture(e.pointerId);
+        });
+        ph.addEventListener('pointermove', function (e) {
+          if (!drag) return;
+          var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+          if (!moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+          moved = true;
+          drag = { x: e.clientX, y: e.clientY };
+          z.move(dx, dy);
+        });
+        ['pointerup', 'pointercancel'].forEach(function (name) { ph.addEventListener(name, function () { drag = null; }); });
+      }
+      function resetZoom() { if (zoomed) { var z = zoomed; zoomed = null; z.off(); } }
+      document.addEventListener('click', function (e) { if (zoomed && !zoomed.ph.contains(e.target) && e.target.closest('button, select')) resetZoom(); });
+      window.addEventListener('resize', resetZoom);
+
+      function openViewer(src, back) {
+        var box = document.createElement('div'), img = src.cloneNode(), x = document.createElement('button');
+        var z = zoomer(box, img), fingers = new Map(), tap = null, start = null;
+        box.className = 'viewer';
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.setAttribute('aria-label', src.alt);
+        img.removeAttribute('style');
+        x.type = 'button';
+        x.className = 'btn-icon viewer__close';
+        x.setAttribute('aria-label', '關閉');
+        x.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>';
+        translate(x);
+        x.addEventListener('click', function () { viewer.close(); });
+        function pair() {
+          var p = Array.from(fingers.values());
+          return { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2, d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1 };
+        }
+        box.addEventListener('pointerdown', function (e) {
+          if (x.contains(e.target)) return;
+          fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          start = fingers.size === 1 ? { x: e.clientX, y: e.clientY, at: Date.now() } : null;
+        });
+        box.addEventListener('pointermove', function (e) {
+          var was = fingers.get(e.pointerId);
+          if (!was) return;
+          var two = fingers.size === 2 ? pair() : null;
+          fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (two) {
+            var now = pair();
+            z.move(now.x - two.x, now.y - two.y);
+            z.to(Math.max(1, Math.min(6, z.s * now.d / two.d)), now.x, now.y);
+          } else if (fingers.size === 1) z.move(e.clientX - was.x, e.clientY - was.y);
+        });
+        box.addEventListener('pointerup', function (e) {
+          fingers.delete(e.pointerId);
+          if (!start || Date.now() - start.at > 300 || Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10) { tap = null; return; }
+          if (tap && Date.now() - tap < 350) { tap = null; if (z.s > 1) z.reset(); else z.to(2.5, e.clientX, e.clientY); }
+          else tap = Date.now();
+        });
+        box.addEventListener('pointercancel', function (e) { fingers.delete(e.pointerId); });
+        window.addEventListener('resize', z.reset);
+        box.append(img, x);
+        document.body.appendChild(box);
+        x.focus();
+        viewer = { close: function () { window.removeEventListener('resize', z.reset); box.remove(); viewer = null; back.focus(); } };
+      }
 
       // 對話泡泡打字機：每個泡泡只在第一次看到時打一次。整句一開始就排好，沒打到的字只是看不見；
       // 全部包在同一個 span、游標不佔位置，所以泡泡大小和換行從頭到尾都不會動
@@ -1669,6 +1793,7 @@
         function go(i) {
           var focused = document.activeElement;
           hideTip();
+          resetZoom();
           current = Math.max(0, Math.min(slides.length - 1, i));
           slides.forEach(function (slide, n) { slide.hidden = n !== current; });
           scroll.scrollTop = 0;
@@ -1896,6 +2021,7 @@
         if (!m.classList.contains('is-open')) return;
         var full = !m.classList.contains('modal--confirm');
         hideTip();
+        resetZoom();
         if (m.endDissolve) m.endDissolve();
         m.classList.remove('is-open');
         Array.prototype.forEach.call(m.querySelectorAll('.detect'), function (box) { box.remove(); });
@@ -2057,9 +2183,15 @@
       document.addEventListener('touchstart', function () {}, { passive: true });   // iPhone 要有這行，手指按住時卡片才會沉下去
       document.addEventListener('keydown', function (e) {
         var open = document.querySelectorAll('.modal.is-open');
+        if (viewer) {   // 全螢幕看圖時，鍵盤只管這一層
+          if (e.key === 'Escape') viewer.close();
+          else if (e.key === 'Tab') e.preventDefault();
+          return;
+        }
         var top = open[open.length - 1];
         if (!top) return;
         if (e.key === 'Escape' && tip) hideTip();
+        else if (e.key === 'Escape' && zoomed) resetZoom();
         else if (e.key === 'Escape') { if (!top.deck || !top.deck.closeMenu()) closeModal(top); }
         else if (top.deck && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && top.deck.key(e.key, e.repeat)) e.preventDefault();
       });

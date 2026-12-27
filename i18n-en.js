@@ -243,6 +243,8 @@ window.UMIN_EN = {
   "設備管理與設定": "Device management",
   "排程": "Schedules",
   "權限規劃": "Permission planning",
+  "放大圖片": "Zoom in",
+  "還原圖片": "Zoom out",
   "左右滑可以換頁": "Swipe to turn pages",
   "競品分析": "Competitor analysis",
   "切換畫面": "Switch view",
