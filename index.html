@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=163" />
+  <link rel="stylesheet" href="style.css?v=164" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -737,14 +737,10 @@
           </div>
         </section>
 
-        <section class="slide slide--stage" data-nav="優化既有產品" hidden>
+        <section class="slide slide--stage slide--noted" data-nav="優化既有產品" hidden>
           <h3 class="case__h">設計｜優化既有產品再設計</h3>
           <div class="slide__text">
-            <p class="case__p">針對核心操作，以最低的開發成本再設計，希望減少30%的操作時間、提升滿意度。</p>
-            <div class="track">
-              <p class="track__h" id="track-ipfinder">流程</p>
-              <ol aria-labelledby="track-ipfinder"><li>掃描</li><li>選取</li><li>設定</li><li>套用</li></ol>
-            </div>
+            <p class="case__p">針對<button type="button" class="peek" data-tip-for="tip-core" aria-describedby="tip-core" aria-expanded="false">核心流程</button>，以最低的開發成本再設計，希望減少30%的操作時間、提升滿意度。</p>
             <div class="view__note"><p class="view__h">不易閱讀與操作的排版</p></div>
             <div class="view__note" hidden><p class="view__h">依照任務順序重組資訊與操作區</p></div>
           </div>
@@ -1146,6 +1142,10 @@
     <p class="tip__h">元件庫</p>
     <figure class="ph ph--wide" data-name="work-aiot-components.jpg"><figcaption class="ph__name">work-aiot-components.jpg</figcaption><span class="ph__desc">元件庫</span></figure>
   </div>
+  <div class="tip" id="tip-core" role="tooltip" hidden>
+    <p class="tip__h">核心流程</p>
+    <div class="track"><ol><li>掃描</li><li>選取</li><li>設定</li><li>套用</li></ol></div>
+  </div>
   <div class="tip" id="tip-flow" role="tooltip" hidden>
     <p class="tip__h">新增設備流程</p>
     <div class="flows">
@@ -1164,7 +1164,7 @@
   </div>
   <div class="tip" id="tip-source" role="tooltip" hidden>
     <p class="tip__h">計算邏輯</p>
-    <p>數據來源：兩方法間重複開發的頁面數約略估算。</p>
+    <p>根據6項產品全部頁面共186頁，共用版位與元件庫省下約50+個頁面的工作量計算而成。</p>
   </div>
 
   <!-- Email 彈窗：電腦沒有設定郵件程式時，mailto 會沒反應，所以提供三種寄法 -->
@@ -1204,7 +1204,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=71"></script>
+  <script src="i18n-en.js?v=72"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
