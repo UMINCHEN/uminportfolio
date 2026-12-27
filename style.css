@@ -925,9 +925,9 @@ body::before {
 }
 .say__body { min-height: calc(var(--px) * 17); display: grid; align-items: center; }
 .say__body::after { content: ""; position: absolute; right: calc(100% - 1px); top: calc(var(--px) * 7); width: calc(var(--px) * 3); height: calc(var(--px) * 3); background: var(--say); clip-path: polygon(0 0, 100% 0, 100% 100%, 66.66% 100%, 66.66% 66.66%, 33.33% 66.66%, 33.33% 33.33%, 0 33.33%); }
-.say .say__bubble { text-wrap: pretty; font-weight: 600; }   /* semibold (U, 2026-12-26) */
+.say .say__bubble { text-wrap: pretty; font-family: var(--font-pixel-cjk); font-weight: 400; }   /* pixel lettering, never bold (U, 2026-12-27) */
 .how--chat .say__bubble { word-break: keep-all; overflow-wrap: anywhere; }   /* wraps after punctuation, never inside a word */
-@media (min-width: 961px) { .how--shots .say .say__bubble { font-size: 1.05em; } .how--chat .say .say__bubble { font-size: 1.1em; } :root[lang="en"] .how--chat .say .say__bubble { padding-inline: 18px; font-size: 1.03em; } }   /* keeps the longest bubble on one line */
+@media (min-width: 961px) { .how--shots .say .say__bubble { font-size: 1.05em; } .how--chat .say .say__bubble { font-size: 1.03em; } :root[lang="en"] .how--chat .say .say__bubble { padding-inline: 18px; } }   /* keeps the longest bubble on one line */
 .say__rest { visibility: hidden; }
 .say__caret { position: absolute; width: 0; height: 1em; margin-top: 0.25em; }   /* out of the flow: it must never push the words */
 .say__caret::after { content: ""; display: block; width: 0.5em; height: 1em; margin-left: 2px; background: var(--accent); }
