@@ -95,7 +95,6 @@ window.UMIN_EN = {
   "訂出框架": "Set the structure",
   "拍照上傳，生成初版": "Upload photos, build a first version",
   "推上初版": "Push the first version",
-  "專案架構與素材": "Project structure and material",
   "細修敘事": "Refine the story",
   "網站最終通過 AA 無障礙標章認證。": "The site passed Taiwan's AA web accessibility certification.",
   "切換功能": "Switch feature",
