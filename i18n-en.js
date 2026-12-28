@@ -195,7 +195,7 @@ window.UMIN_EN = {
   "規格": "Platforms",
   "語系": "Languages",
   "我的角色": "My role",
-  "我負責規劃與設計整個安防監控生態系，使用者需要在多平台即時監控、事件處理與權限/設備管理，包含以B2B的桌面系統與B2C的APP給工地控制為主。": "I planned and designed the whole security ecosystem: live monitoring, events and permission / device management across platforms, mainly a B2B desktop system and a B2C app for site control.",
+  "我負責規劃整個安防監控生態系，須滿足在多平台即時監控、事件處理與權限/設備管理的功能，包含B2B的桌面系統與B2C的APP，情境以工地控制為主。": "I planned the whole security ecosystem: live monitoring, events and permission / device management across platforms, with a B2B desktop system and a B2C app, mainly for site control.",
   "中 / 英 / 日": "Chinese / English / Japanese",
   "產品設計師 : 競品分析 → 功能規劃 → UI/UX設計": "Product Designer: competitor analysis → feature planning → UI/UX design",
   "挑戰｜挑戰與核心決策": "Challenge｜Challenges and key decisions",
