@@ -474,7 +474,7 @@ body::before {
 .checklist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
 .checklist li { position: relative; padding-left: 24px; color: var(--ink); font-size: 1em; line-height: var(--lh-text); }
 .checklist li::before, .job__list li::before {   /* the one bullet of the site: a pixel diamond on a 2px grid (picked by U, 2026-12-28) */
-  content: ""; position: absolute; left: 1px; top: calc(0.8em - 5px); width: 10px; height: 10px; background: var(--accent);
+  content: ""; position: absolute; left: 1px; top: calc(0.8em - 5px); width: 10px; height: 10px; background: var(--ink-dim);
   clip-path: polygon(4px 0, 6px 0, 6px 2px, 8px 2px, 8px 4px, 10px 4px, 10px 6px, 8px 6px, 8px 8px, 6px 8px, 6px 10px, 4px 10px, 4px 8px, 2px 8px, 2px 6px, 0 6px, 0 4px, 2px 4px, 2px 2px, 4px 2px);
 }
 .modal__foot { margin-top: 28px; }
