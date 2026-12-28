@@ -36,7 +36,7 @@ window.UMIN_EN = {
   "前後台設計": "Web & admin design",
   "品牌官網主視覺": "Brand website key visual",
   "匠家具": "Gian Furniture",
-  "要前往下一個專案嗎？": "Go to the next project?",
+  "要前往下個專案嗎？": "Go to the next project?",
   "匠家具｜品牌前台設計": "Gian Furniture | Brand website design",
 
   /* slide pages */
@@ -45,7 +45,7 @@ window.UMIN_EN = {
   "下一頁": "Next",
   "感謝閱讀!": "Thanks for reading!",
   "看看更多專案吧": "Take a look at more projects",
-  "下一個專案": "Next project",
+  "看下個專案": "See next project",
   "看 AIoT 專案": "See AIoT project",
   "要前往 AIoT 專案嗎？": "Go to the AIoT project?",
   "背景": "Background",

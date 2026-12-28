@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=177" />
+  <link rel="stylesheet" href="style.css?v=178" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -1141,7 +1141,7 @@
   <div class="modal modal--confirm" id="m-next" hidden>
     <div class="modal__scrim" data-close></div>
     <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="m-next-t" aria-describedby="m-next-d">
-      <h3 id="m-next-t" class="confirm-box__title">要前往下一個專案嗎？</h3>
+      <h3 id="m-next-t" class="confirm-box__title">要前往下個專案嗎？</h3>
       <p id="m-next-d" class="confirm-box__desc">接下來是<br /><span class="confirm-box__url" id="nextName"></span></p>
       <div class="confirm-box__actions">
         <button type="button" class="btn" data-close data-focus>取消</button>
@@ -1222,7 +1222,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=85"></script>
+  <script src="i18n-en.js?v=86"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1802,7 +1802,7 @@
             if (!more) return;
             nextCard = more;
             var ask = document.getElementById('m-next-t');
-            ask.textContent = m.getAttribute('data-next-ask') || '要前往下一個專案嗎？';
+            ask.textContent = m.getAttribute('data-next-ask') || '要前往下個專案嗎？';
             translate(ask);
             document.getElementById('nextName').textContent = document.querySelector('#' + more.getAttribute('data-modal') + ' .modal__title > span').firstChild.nodeValue;
             openModal('m-next');
@@ -1827,7 +1827,7 @@
           count.textContent = (current + 1) + ' / ' + slides.length;
           prev.disabled = current === 0 && !m.prevDeck;
           next.disabled = current === slides.length - 1 && !hasEnd && !onward;
-          nextLabel.textContent = current < slides.length - 1 ? '下一頁' : onward ? m.getAttribute('data-next-label') : hasEnd ? '下一個專案' : '下一頁';
+          nextLabel.textContent = current < slides.length - 1 ? '下一頁' : onward ? m.getAttribute('data-next-label') : hasEnd ? '看下個專案' : '下一頁';
           translate(nextLabel);
           // 焦點所在的按鈕被停用、或跟著上一頁被藏起來時，移到可用的翻頁鈕，才能繼續用鍵盤操作
           if (focused === document.body || focused.disabled || focused.closest('[hidden]')) (next.hidden || next.disabled ? prev : next).focus();

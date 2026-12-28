@@ -578,7 +578,7 @@ body::before {
 .proof__nums { display: flex; gap: 28px; margin: 12px 0 16px; padding: 0; list-style: none; }
 .proof__nums li { max-width: 160px; line-height: 1.45; text-wrap: balance; }
 .proof__nums strong { display: block; margin-bottom: 8px; font-family: var(--font-pixel); font-size: 1.15rem; font-weight: 400; line-height: 1; color: var(--accent-hi); }
-.proof__soft { margin: 6px 0 0; font-weight: 700; }
+.proof__soft { margin: 6px 0 0; }
 /* the same card beside a home page project card */
 .proof.proof--card { position: fixed; display: block; z-index: 90; bottom: auto; box-sizing: border-box; min-width: 0; }
 .proof--card .proof__nums { flex-wrap: wrap; row-gap: 14px; }
@@ -631,13 +631,13 @@ body::before {
 .match { min-width: 0; font-size: clamp(0.95rem, 1.2vw, 1.3rem); --link: 44px; }
 .match__head, .match__list li { display: grid; grid-template-columns: minmax(0, 5fr) var(--link) minmax(0, 7fr); }
 .match__head { margin-bottom: 12px; font-size: 1.05em; font-weight: 700; line-height: 1.5; color: var(--accent); }
+.match__head span:first-child { color: var(--ink); }   /* only the decisions are gold (U, 2026-12-28) */
 .match__head span + span { grid-column: 3; }
 .match__list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
 .match__card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 14px; min-width: 0; padding: 14px 20px; border: 2px solid var(--line); border-radius: var(--radius-card); }
 .match__card--to { grid-template-columns: minmax(0, 1fr); color: var(--on-accent); background: var(--accent); border-color: var(--accent); }   /* solid (U, 2026-12-28) */
 .match__card--to :is(.duo__t, .duo__p, .match__tag) { color: inherit; }
-.match__card .step__n { margin-top: 0.42em; padding: 0; font-size: 0.95em; color: var(--detect); background: none; }   /* green, no fill (U, 2026-12-28) */
-:root[data-theme="win95"] .match__card .step__n { color: #007A00; }   /* the neon is unreadable on white */
+.match__card .step__n { margin-top: 0.42em; padding: 0; font-size: 0.95em; color: var(--ink-dim); background: none; }   /* grey green, no fill (U, 2026-12-28) */
 .match__tag { display: none; }
 .match__link { position: relative; align-self: center; justify-self: center; width: 28px; height: 20px; }   /* short pixel arrow, 4px thick */
 .match__link::before { content: ""; position: absolute; left: 0; right: 8px; top: 8px; height: 4px; background: var(--accent); }
@@ -656,7 +656,7 @@ body::before {
   .match__list { gap: 28px; }
   .match__list li { grid-template-columns: minmax(0, 1fr); }
   .match__card { padding: 14px 16px; }
-  .match__tag { display: block; grid-column: 1 / -1; margin-bottom: 4px; font-size: 0.9em; font-weight: 700; line-height: 1.5; color: var(--accent); }
+  .match__tag { display: block; grid-column: 1 / -1; margin-bottom: 4px; font-size: 0.9em; font-weight: 700; line-height: 1.5; color: var(--ink); }
   .match__link { transform: rotate(90deg); margin: 9px 0; }
 }
 .team > div { padding: 12px 0; border-bottom: 2px solid var(--line-soft); }
