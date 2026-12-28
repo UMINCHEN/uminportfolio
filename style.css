@@ -743,9 +743,6 @@ body::before {
 .pick { position: relative; }
 .pick::after { content: ""; position: absolute; right: 12px; top: 50%; width: 10px; height: 6px; margin-top: -3px; background: currentColor; clip-path: polygon(0 0, 20% 0, 20% 33%, 40% 33%, 40% 66%, 60% 66%, 60% 33%, 80% 33%, 80% 0, 100% 0, 100% 33%, 80% 33%, 80% 66%, 60% 66%, 60% 100%, 40% 100%, 40% 66%, 20% 66%, 20% 33%, 0 33%); pointer-events: none; }
 .pick select { width: 100%; height: 40px; padding: 0 30px 0 12px; font-family: var(--font-cjk); font-size: 1rem; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-card); appearance: none; text-overflow: ellipsis; cursor: pointer; }
-/* design system: which product is shown, beside the dark / light switch (U, 2026-12-28) */
-.pick--sys { display: block; width: 160px; margin: 0 0 10px 12px; }
-@media (min-width: 961px) { .pick--sys select { height: 36px; } }
 .views[hidden] { display: none; }
 /* feature list: one open at a time, its words and side menu unfold under it (U merged these pages, 2026-12-27) */
 .feats { border: 2px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
@@ -790,17 +787,14 @@ body::before {
 .phones { display: flex; justify-content: center; gap: 24px; padding: 24px; border: 2px solid var(--line); border-radius: var(--radius-card); }
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 44px; margin: 0; padding: 0; list-style: none; }
 .steps li { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.steps__cap { margin: 12px 0 0; font-size: 0.95em; line-height: var(--lh-text); color: var(--ink); }   /* plain caption under each screen (U, 2026-12-28) */
 .steps__arrow { position: absolute; top: calc(50% - 40px); left: calc(100% + 12px); width: 20px; height: 20px; color: var(--ink-mid); }
-.steps__note { position: relative; align-self: center; margin-top: 26px; padding: 8px 14px; font-size: 0.92em; font-weight: 700; line-height: 1.5; text-align: center; border: 2px solid var(--accent); border-radius: var(--radius-card); }
-.steps__note::before { content: ""; position: absolute; left: calc(50% - 1px); bottom: calc(100% + 2px); width: 2px; height: 66px; background: var(--accent); }   /* the line runs up into the screen and ends in a square pin */
-.steps__note::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: calc(100% + 66px); width: 10px; height: 10px; background: var(--accent); }
 @media (min-width: 961px) {
   .slide--stage .ph--wide { flex: 1; aspect-ratio: auto; max-height: none; min-height: 180px; }
   .phones { flex: 1; }
   .phones .ph--wide { flex: 0 1 300px; }
   .steps { grid-template-rows: minmax(180px, 1fr) auto; }
   .steps li { display: grid; grid-row: span 2; grid-template-rows: subgrid; }   /* every screen the same height, however long the notes are */
-  .steps__note { align-self: start; justify-self: center; }
   .steps .ph--wide { max-width: 320px; margin-inline: auto; }
 }
 @media (max-width: 960px) {
@@ -812,9 +806,6 @@ body::before {
   .slide :is(.phones, .steps) .ph--wide { width: 100%; aspect-ratio: 9 / 16; max-height: none; }
   .steps__arrow { top: calc(50% - 30px); left: calc(100% + 9px); width: 18px; height: 18px; }
   .steps li:nth-child(2) .steps__arrow { display: none; }   /* the row ends here, the next screen is below */
-  .steps__note { margin-top: 18px; padding: 6px 8px; font-size: 0.85em; }
-  .steps__note::before { height: 48px; }
-  .steps__note::after { bottom: calc(100% + 48px); }
 }
 @media (min-width: 641px) and (max-width: 960px) {   /* tablets have room for one row */
   .phones { flex-wrap: nowrap; }
@@ -825,9 +816,7 @@ body::before {
 @media (max-width: 640px) {   /* phones: one screen a row with its words beside it, read downwards (U, 2026-12-27) */
   .steps { grid-template-columns: minmax(0, 1fr); gap: 46px; }
   .steps li { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); align-items: center; column-gap: 34px; }
-  .steps__note { justify-self: start; margin: 0; padding: 8px 12px; font-size: 0.95em; text-align: left; }
-  .steps__note::before { left: auto; right: calc(100% + 2px); bottom: calc(50% - 1px); width: 44px; height: 2px; }
-  .steps__note::after { left: auto; right: calc(100% + 44px); bottom: calc(50% - 5px); }
+  .steps__cap { margin: 0; }
   .steps .steps__arrow, .steps li:nth-child(2) .steps__arrow { display: block; top: calc(100% + 13px); left: calc((100% - 34px) * 0.275 - 10px); width: 20px; height: 20px; transform: rotate(90deg); }
 }
 
