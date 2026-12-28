@@ -711,8 +711,8 @@ body::before {
 /* ---- design pages from U's sketch (2026-12-26): a sentence, a view switch, then the picture takes the rest ---- */
 .slide--stage .checklist { margin: 18px 0 0; }
 /* words with a tip: bold white over a gold line, everywhere (U, 2026-12-28) */
-.peek { padding: 0; font: inherit; font-weight: 700; line-height: inherit; color: var(--ink); text-align: inherit; background: none; border: 0; border-bottom: 2px solid var(--accent); cursor: pointer; }
-.peek:hover { border-bottom-color: var(--accent-hi); }
+.peek { padding: 0; font: inherit; line-height: inherit; color: var(--accent); text-align: inherit; background: none; border: 0; border-bottom: 2px solid currentColor; cursor: pointer; }
+.peek:hover { color: var(--accent-hi); }
 .views { display: flex; flex-direction: column; min-width: 0; }
 /* the view switch is a tab sitting on the picture's top left corner (U, 2026-12-26) */
 .views__bar { display: flex; margin-bottom: -2px; }
