@@ -8,10 +8,10 @@
   <meta name="color-scheme" content="dark" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=138" />
+  <link rel="stylesheet" href="style.css?v=171" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -22,6 +22,8 @@
   <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
     <symbol id="i-min" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="7" width="12" height="2"/></symbol>
     <symbol id="i-max" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill-rule="evenodd" d="M2 2h12v12H2z M4 4v8h8V4z"/></symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M4 1h5v2H4zM4 10h5v2H4zM1 4h2v5H1zM10 4h2v5h-2zM2 2h2v2H2zM9 2h2v2H9zM2 9h2v2H2zM9 9h2v2H9zM11 11h2v2h-2zM13 13h2v2h-2zM6 4h1v5H6zM4 6h5v1H4z"/></symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M4 1h5v2H4zM4 10h5v2H4zM1 4h2v5H1zM10 4h2v5h-2zM2 2h2v2H2zM9 2h2v2H9zM2 9h2v2H2zM9 9h2v2H9zM11 11h2v2h-2zM13 13h2v2h-2zM4 6h5v1H4z"/></symbol>
     <symbol id="i-close" viewBox="0 0 16 16" shape-rendering="crispEdges">
       <rect x="2" y="2" width="2" height="2"/><rect x="4" y="4" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="8" y="8" width="2" height="2"/><rect x="10" y="10" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/>
       <rect x="12" y="2" width="2" height="2"/><rect x="10" y="4" width="2" height="2"/><rect x="6" y="8" width="2" height="2"/><rect x="4" y="10" width="2" height="2"/><rect x="2" y="12" width="2" height="2"/>
@@ -65,6 +67,11 @@
     <symbol id="i-folder" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M0 0h3v1h-3zM0 1h4v1h-4zM0 2h8v1h-8zM0 3h1v1h-1zM7 3h1v1h-1zM0 4h8v1h-8zM0 5h8v1h-8zM0 6h8v1h-8zM0 7h8v1h-8z"/></symbol>
     <symbol id="i-chart" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M6 0h2v1h-2zM6 1h2v1h-2zM3 2h2v1h-2zM6 2h2v1h-2zM3 3h2v1h-2zM6 3h2v1h-2zM3 4h2v1h-2zM6 4h2v1h-2zM0 5h2v1h-2zM3 5h2v1h-2zM6 5h2v1h-2zM0 6h2v1h-2zM3 6h2v1h-2zM6 6h2v1h-2zM0 7h2v1h-2zM3 7h2v1h-2zM6 7h2v1h-2z"/></symbol>
     <symbol id="i-cctv" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M0 1h13v1h-13zM0 2h15v1h-15zM1 4h10v1h-10zM12 4h3v1h-3zM1 5h10v1h-10zM12 5h4v1h-4zM1 6h10v1h-10zM12 6h4v1h-4zM1 7h10v1h-10zM12 7h4v1h-4zM1 8h10v1h-10zM12 8h3v1h-3zM0 10h2v1h-2zM5 10h3v1h-3zM0 11h2v1h-2zM5 11h3v1h-3zM0 12h8v1h-8zM0 13h7v1h-7zM0 14h2v1h-2zM0 15h2v1h-2z"/></symbol>
+    <symbol id="i-fae" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M4 0h4v1h-4zM3 1h6v1h-6zM2 2h2v1h-2zM5 2h2v1h-2zM8 2h2v1h-2zM2 3h8v1h-8zM1 4h10v1h-10zM3 6h6v1h-6zM3 7h6v1h-6zM4 8h4v1h-4zM1 10h10v1h-10zM0 11h12v1h-12z"/></symbol>
+    <symbol id="i-admin" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M2 0h1v1h-1zM5 0h2v1h-2zM9 0h1v1h-1zM2 1h2v1h-2zM5 1h2v1h-2zM8 1h2v1h-2zM2 2h8v1h-8zM2 3h8v1h-8zM3 5h6v1h-6zM3 6h6v1h-6zM4 7h4v1h-4zM1 9h4v1h-4zM7 9h4v1h-4zM0 10h5v1h-5zM7 10h5v1h-5zM0 11h5v1h-5zM7 11h5v1h-5z"/></symbol>
+    <symbol id="i-member" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M4 1h4v1h-4zM3 2h6v1h-6zM3 3h6v1h-6zM3 4h6v1h-6zM3 5h6v1h-6zM4 6h4v1h-4zM2 8h8v1h-8zM1 9h10v1h-10zM0 10h12v1h-12zM0 11h12v1h-12z"/></symbol>
+    <symbol id="i-guest" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M4 1h4v1h-4zM3 2h1v1h-1zM8 2h1v1h-1zM3 3h1v1h-1zM8 3h1v1h-1zM3 4h1v1h-1zM8 4h1v1h-1zM3 5h1v1h-1zM8 5h1v1h-1zM4 6h4v1h-4zM2 8h8v1h-8zM1 9h1v1h-1zM10 9h1v1h-1zM0 10h1v1h-1zM11 10h1v1h-1zM0 11h12v1h-12z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M8 0h2v1h-2zM7 1h4v1h-4zM6 2h6v1h-6zM5 3h2v1h-2zM8 3h4v1h-4zM4 4h2v1h-2zM8 4h3v1h-3zM3 5h2v1h-2zM7 5h3v1h-3zM2 6h2v1h-2zM6 6h3v1h-3zM1 7h2v1h-2zM5 7h3v1h-3zM1 8h1v1h-1zM4 8h3v1h-3zM1 9h1v1h-1zM3 9h3v1h-3zM1 10h4v1h-4z"/></symbol>
     <symbol id="i-gem" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 0h6v1h-6zM0 1h8v1h-8zM0 3h8v1h-8zM1 4h6v1h-6zM2 5h4v1h-4zM3 6h2v1h-2z"/></symbol>
     <symbol id="i-tree" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 0h2v1h-2zM2 1h4v1h-4zM1 2h6v1h-6zM2 3h4v1h-4zM1 4h6v1h-6zM0 5h8v1h-8zM3 6h2v1h-2zM3 7h2v1h-2z"/></symbol>
     <symbol id="i-chair" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M0 0h2v1h-2zM0 1h2v1h-2zM0 2h2v1h-2zM0 3h2v1h-2zM0 4h7v1h-7zM0 5h7v1h-7zM0 6h2v1h-2zM5 6h2v1h-2zM0 7h2v1h-2zM5 7h2v1h-2z"/></symbol>
@@ -178,7 +185,7 @@
   <!-- ============================================================ MODALS (滿版彈窗) ============================================================ -->
 
   <!-- 關於我 -->
-  <div class="modal modal--deck" id="m-bio" hidden>
+  <div class="modal modal--deck" id="m-bio" data-next="m-aiot" data-next-label="看 AIoT 專案" data-next-ask="要前往 AIoT 專案嗎？" hidden>
     <div class="modal__scrim" data-close></div>
     <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="m-bio-t">
       <div class="modal__bar">
@@ -195,8 +202,6 @@
           <figure class="ph ph--wide ph--photo" data-name="hero-portrait.jpg">
             <figcaption class="ph__name">hero-portrait.jpg</figcaption>
             <span class="ph__desc">形象照 / 工作照</span>
-            <!-- 影像辨識框：位置是照片上的百分比，換照片要重抓 -->
-            <div class="detect" aria-hidden="true"><span class="detect__box"><span class="detect__tag">Designer:umin</span></span></div>
           </figure>
         </section>
 
@@ -208,31 +213,31 @@
             <ol class="axis">
               <li class="axis__row">
                 <span class="pixel-num axis__year">2026</span>
-                <div class="axis__item axis__item--r"><h4 class="axis__name">玉山證券</h4><p class="axis__meta"><span class="job__role">產品經理</span><span class="pixel-num axis__date">2026.08 - 2026.12</span></p></div>
+                <div class="axis__item axis__item--r"><h4 class="axis__name"><button type="button" class="axis__link" data-confirm-external="https://www.esunsec.com.tw/">玉山證券</button></h4><p class="axis__meta"><span class="job__role">產品經理</span><span class="pixel-num axis__date">2026.08 - 2026.12</span></p></div>
               </li>
               <li class="axis__row">
                 <span class="pixel-num axis__year">2024</span>
-                <div class="axis__item axis__item--r"><h4 class="axis__name">昇銳智慧科技</h4><p class="axis__meta"><span class="job__role">產品設計師</span><span class="pixel-num axis__date">2024.02 - 2026.06</span></p></div>
+                <div class="axis__item axis__item--r"><h4 class="axis__name"><button type="button" class="axis__link" data-confirm-external="https://www.hisharp.com/zh-tw">昇銳智慧科技</button></h4><p class="axis__meta"><span class="job__role">產品設計師</span><span class="pixel-num axis__date">2024.02 - 2026.06</span></p></div>
               </li>
               <li class="axis__row">
                 <span class="pixel-num axis__year">2023</span>
-                <div class="axis__item axis__item--r"><h4 class="axis__name">崧旭資訊</h4><p class="axis__meta"><span class="job__role">UI/UX 設計師</span><span class="pixel-num axis__date">2023.02 - 2024.02</span></p></div>
+                <div class="axis__item axis__item--r"><h4 class="axis__name"><button type="button" class="axis__link" data-confirm-external="https://www.supergeotek.com/tw/">崧旭資訊</button></h4><p class="axis__meta"><span class="job__role">UI/UX 設計師</span><span class="pixel-num axis__date">2023.02 - 2024.02</span></p></div>
               </li>
               <li class="axis__row">
-                <div class="axis__item axis__item--l"><h4 class="axis__name">UXTW 實戰營</h4><p class="axis__meta"><span class="job__role">台灣使用者經驗設計協會</span><span class="pixel-num axis__date">2022</span></p></div>
+                <div class="axis__item axis__item--l"><h4 class="axis__name"><button type="button" class="axis__link" data-confirm-external="https://www.uxtw.org/">UXTW 實戰營</button></h4><p class="axis__meta"><span class="job__role">台灣使用者經驗設計協會</span><span class="pixel-num axis__date">2022</span></p></div>
                 <span class="pixel-num axis__year">2022</span>
-                <div class="axis__item axis__item--r"><h4 class="axis__name">台灣設計研究院 (TDRI)</h4><p class="axis__meta"><span class="job__role">設計研究助理</span><span class="pixel-num axis__date">2022.02 - 2022.11</span></p></div>
+                <div class="axis__item axis__item--r"><h4 class="axis__name"><button type="button" class="axis__link" data-confirm-external="https://www.tdri.org.tw/">台灣設計研究院 (TDRI)</button></h4><p class="axis__meta"><span class="job__role">設計研究助理</span><span class="pixel-num axis__date">2022.02 - 2022.11</span></p></div>
               </li>
               <li class="axis__row">
-                <div class="axis__item axis__item--l"><h4 class="axis__name">成功大學</h4><p class="axis__meta"><span class="job__role">碩士｜創意產業研究所 - 互動設計組</span><span class="pixel-num axis__date">2020 - 2022</span></p></div>
+                <div class="axis__item axis__item--l"><h4 class="axis__name"><button type="button" class="axis__link" data-confirm-external="https://icid.ncku.edu.tw/">成功大學</button></h4><p class="axis__meta"><span class="job__role">碩士｜創意產業設計研究所 - 互動設計組</span><span class="pixel-num axis__date">2020 - 2022</span></p></div>
                 <span class="pixel-num axis__year">2020</span>
               </li>
               <li class="axis__row">
                 <span class="pixel-num axis__year">2019</span>
-                <div class="axis__item axis__item--r"><h4 class="axis__name">匠家具</h4><p class="axis__meta"><span class="job__role">UI/UX 設計師</span><span class="pixel-num axis__date">2019.02 - 2020.07</span></p></div>
+                <div class="axis__item axis__item--r"><h4 class="axis__name"><button type="button" class="axis__link" data-confirm-external="https://www.gian-tw.com/about">匠家具</button></h4><p class="axis__meta"><span class="job__role">UI/UX 設計師</span><span class="pixel-num axis__date">2019.02 - 2020.07</span></p></div>
               </li>
               <li class="axis__row">
-                <div class="axis__item axis__item--l"><h4 class="axis__name">高雄科技大學</h4><p class="axis__meta"><span class="job__role">學士｜工業設計系</span><span class="pixel-num axis__date">2014 - 2018</span></p></div>
+                <div class="axis__item axis__item--l"><h4 class="axis__name"><button type="button" class="axis__link" data-confirm-external="https://id.nkust.edu.tw/">高雄科技大學</button></h4><p class="axis__meta"><span class="job__role">學士｜工業設計系</span><span class="pixel-num axis__date">2014 - 2018</span></p></div>
                 <span class="pixel-num axis__year">2014</span>
               </li>
             </ol>
@@ -281,15 +286,52 @@
                 <button type="button" class="say__face" data-modal="m-values" aria-label="價值觀對焦" tabindex="-1"><img src="images/logo.png?v=3" alt="" width="108" height="108" /></button>
                 <div class="say__body"><p class="say__bubble">我認為AI 時代下，定義問題與驗證能力比產出更重要</p></div>
               </div>
-              <p>執行設計前，我習慣從上下游確認資訊、開發可行性，最後收斂成設計成果，將模糊的情境與需求具體化並持續追蹤成效。</p>
-              <!-- 無限符號：核心是「實現設計」，在定義問題和驗證成果之間來回。線切成小段，--i 是畫出來的順序 -->
-              <div class="loop">
-                <svg class="loop__line" viewBox="0 0 112 52" shape-rendering="crispEdges" aria-hidden="true"><path style="--i:0" d="M54 23h1v1h-1zM53 24h3v1h-3zM54 25h2v1h-2z"/><path style="--i:1" d="M52 21h2v1h-2zM52 22h3v1h-3zM52 23h2v1h-2z"/><path style="--i:2" d="M50 18h1v1h-1zM49 19h3v1h-3zM50 20h3v1h-3zM51 21h1v1h-1z"/><path style="--i:3" d="M48 16h1v1h-1zM47 17h3v1h-3zM48 18h2v1h-2z"/><path style="--i:4" d="M45 14h2v1h-2zM45 15h3v1h-3zM46 16h2v1h-2z"/><path style="--i:5" d="M43 12h2v1h-2zM43 13h3v1h-3zM44 14h1v1h-1z"/><path style="--i:6" d="M41 9h1v1h-1zM41 10h2v1h-2zM41 11h3v1h-3zM42 12h1v1h-1z"/><path style="--i:7" d="M38 8h2v1h-2zM38 9h3v1h-3zM39 10h2v1h-2z"/><path style="--i:8" d="M36 6h1v1h-1zM35 7h4v1h-4zM36 8h2v1h-2z"/><path style="--i:9" d="M33 5h3v1h-3zM33 6h3v1h-3z"/><path style="--i:10" d="M30 3h1v1h-1zM30 4h3v1h-3zM30 5h3v1h-3z"/><path style="--i:11" d="M29 3h1v1h-1zM29 4h1v1h-1z"/><path style="--i:14" d="M17 3h1v1h-1z"/><path style="--i:15" d="M16 3h1v1h-1zM14 4h4v1h-4zM15 5h2v1h-2z"/><path style="--i:16" d="M12 5h3v1h-3zM12 6h3v1h-3zM12 7h1v1h-1z"/><path style="--i:17" d="M11 6h1v1h-1zM10 7h2v1h-2zM9 8h3v1h-3zM10 9h1v1h-1z"/><path style="--i:18" d="M8 9h2v1h-2zM7 10h3v1h-3zM8 11h1v1h-1z"/><path style="--i:19" d="M6 11h2v1h-2zM5 12h3v1h-3zM5 13h2v1h-2z"/><path style="--i:20" d="M4 14h3v1h-3zM4 15h2v1h-2zM3 16h3v1h-3z"/><path style="--i:21" d="M3 17h2v1h-2zM3 18h2v1h-2zM2 19h3v1h-3z"/><path style="--i:22" d="M2 20h2v1h-2zM2 21h2v1h-2zM2 22h2v1h-2z"/><path style="--i:23" d="M2 23h2v1h-2zM2 24h2v1h-2zM2 25h2v1h-2z"/><path style="--i:24" d="M2 26h2v1h-2zM2 27h2v1h-2zM2 28h2v1h-2z"/><path style="--i:25" d="M2 29h2v1h-2zM2 30h2v1h-2zM2 31h2v1h-2z"/><path style="--i:26" d="M2 32h3v1h-3zM3 33h2v1h-2zM3 34h2v1h-2z"/><path style="--i:27" d="M3 35h3v1h-3zM4 36h2v1h-2zM4 37h3v1h-3z"/><path style="--i:28" d="M5 38h2v1h-2zM5 39h3v1h-3zM6 40h2v1h-2z"/><path style="--i:29" d="M8 40h1v1h-1zM7 41h3v1h-3zM8 42h2v1h-2z"/><path style="--i:30" d="M10 42h1v1h-1zM9 43h3v1h-3zM10 44h2v1h-2zM11 45h1v1h-1z"/><path style="--i:31" d="M12 44h1v1h-1zM12 45h3v1h-3zM12 46h3v1h-3z"/><path style="--i:32" d="M15 46h2v1h-2zM14 47h4v1h-4zM16 48h1v1h-1z"/><path style="--i:33" d="M17 48h1v1h-1z"/><path style="--i:36" d="M29 47h1v1h-1zM29 48h1v1h-1z"/><path style="--i:37" d="M30 46h3v1h-3zM30 47h3v1h-3zM30 48h1v1h-1z"/><path style="--i:38" d="M33 45h3v1h-3zM33 46h3v1h-3z"/><path style="--i:39" d="M36 43h2v1h-2zM35 44h4v1h-4zM36 45h1v1h-1z"/><path style="--i:40" d="M39 41h2v1h-2zM38 42h3v1h-3zM38 43h2v1h-2z"/><path style="--i:41" d="M42 39h1v1h-1zM41 40h3v1h-3zM41 41h2v1h-2zM41 42h1v1h-1z"/><path style="--i:42" d="M44 37h1v1h-1zM43 38h3v1h-3zM43 39h2v1h-2z"/><path style="--i:43" d="M46 35h2v1h-2zM45 36h3v1h-3zM45 37h2v1h-2z"/><path style="--i:44" d="M48 33h2v1h-2zM47 34h3v1h-3zM48 35h1v1h-1z"/><path style="--i:45" d="M51 30h1v1h-1zM50 31h3v1h-3zM49 32h3v1h-3zM50 33h1v1h-1z"/><path style="--i:46" d="M52 28h2v1h-2zM52 29h3v1h-3zM52 30h2v1h-2z"/><path style="--i:47" d="M54 26h2v1h-2zM53 27h3v1h-3zM54 28h1v1h-1z"/><path style="--i:48" d="M57 23h1v1h-1zM56 24h3v1h-3zM56 25h2v1h-2z"/><path style="--i:49" d="M58 21h2v1h-2zM57 22h3v1h-3zM58 23h2v1h-2z"/><path style="--i:50" d="M61 18h1v1h-1zM60 19h3v1h-3zM59 20h3v1h-3zM60 21h1v1h-1z"/><path style="--i:51" d="M63 16h1v1h-1zM62 17h3v1h-3zM62 18h2v1h-2z"/><path style="--i:52" d="M65 14h2v1h-2zM64 15h3v1h-3zM64 16h2v1h-2z"/><path style="--i:53" d="M67 12h2v1h-2zM66 13h3v1h-3zM67 14h1v1h-1z"/><path style="--i:54" d="M70 9h1v1h-1zM69 10h2v1h-2zM68 11h3v1h-3zM69 12h1v1h-1z"/><path style="--i:55" d="M72 8h2v1h-2zM71 9h3v1h-3zM71 10h2v1h-2z"/><path style="--i:56" d="M75 6h1v1h-1zM73 7h4v1h-4zM74 8h2v1h-2z"/><path style="--i:57" d="M76 5h3v1h-3zM76 6h3v1h-3z"/><path style="--i:58" d="M81 3h1v1h-1zM79 4h3v1h-3zM79 5h3v1h-3z"/><path style="--i:59" d="M82 3h2v1h-2zM82 4h2v1h-2z"/><path style="--i:63" d="M95 3h1v1h-1zM95 4h3v1h-3zM95 5h2v1h-2z"/><path style="--i:64" d="M97 5h3v1h-3zM97 6h3v1h-3zM99 7h1v1h-1z"/><path style="--i:65" d="M100 6h1v1h-1zM100 7h2v1h-2zM100 8h3v1h-3zM101 9h1v1h-1z"/><path style="--i:66" d="M102 9h2v1h-2zM102 10h3v1h-3zM103 11h1v1h-1z"/><path style="--i:67" d="M104 11h2v1h-2zM104 12h3v1h-3zM105 13h2v1h-2z"/><path style="--i:68" d="M105 14h3v1h-3zM106 15h2v1h-2zM106 16h3v1h-3z"/><path style="--i:69" d="M107 17h2v1h-2zM107 18h2v1h-2zM107 19h3v1h-3z"/><path style="--i:70" d="M108 20h2v1h-2zM108 21h2v1h-2zM108 22h2v1h-2z"/><path style="--i:71" d="M108 23h2v1h-2zM108 24h2v1h-2zM108 25h2v1h-2z"/><path style="--i:72" d="M108 26h2v1h-2zM108 27h2v1h-2zM108 28h2v1h-2z"/><path style="--i:73" d="M108 29h2v1h-2zM108 30h2v1h-2zM108 31h2v1h-2z"/><path style="--i:74" d="M107 32h3v1h-3zM107 33h2v1h-2zM107 34h2v1h-2z"/><path style="--i:75" d="M106 35h3v1h-3zM106 36h2v1h-2zM105 37h3v1h-3z"/><path style="--i:76" d="M105 38h2v1h-2zM104 39h3v1h-3zM104 40h2v1h-2z"/><path style="--i:77" d="M103 40h1v1h-1zM102 41h3v1h-3zM102 42h2v1h-2z"/><path style="--i:78" d="M101 42h1v1h-1zM100 43h3v1h-3zM100 44h2v1h-2zM100 45h1v1h-1z"/><path style="--i:79" d="M99 44h1v1h-1zM97 45h3v1h-3zM97 46h3v1h-3z"/><path style="--i:80" d="M95 46h2v1h-2zM95 47h3v1h-3zM95 48h1v1h-1z"/><path style="--i:84" d="M82 47h2v1h-2zM82 48h2v1h-2z"/><path style="--i:85" d="M79 46h3v1h-3zM79 47h3v1h-3zM81 48h1v1h-1z"/><path style="--i:86" d="M76 45h3v1h-3zM76 46h3v1h-3z"/><path style="--i:87" d="M74 43h2v1h-2zM73 44h4v1h-4zM75 45h1v1h-1z"/><path style="--i:88" d="M71 41h2v1h-2zM71 42h3v1h-3zM72 43h2v1h-2z"/><path style="--i:89" d="M69 39h1v1h-1zM68 40h3v1h-3zM69 41h2v1h-2zM70 42h1v1h-1z"/><path style="--i:90" d="M67 37h1v1h-1zM66 38h3v1h-3zM67 39h2v1h-2z"/><path style="--i:91" d="M64 35h2v1h-2zM64 36h3v1h-3zM65 37h2v1h-2z"/><path style="--i:92" d="M62 33h2v1h-2zM62 34h3v1h-3zM63 35h1v1h-1z"/><path style="--i:93" d="M60 30h1v1h-1zM59 31h3v1h-3zM60 32h3v1h-3zM61 33h1v1h-1z"/><path style="--i:94" d="M58 28h2v1h-2zM57 29h3v1h-3zM58 30h2v1h-2z"/><path style="--i:95" d="M56 26h2v1h-2zM56 27h3v1h-3zM57 28h1v1h-1z"/><path class="loop__arrow" d="M86 0h3v1h-3zM87 1h3v1h-3zM88 2h3v1h-3zM89 3h3v1h-3zM88 4h3v1h-3zM87 5h3v1h-3zM86 6h3v1h-3zM90 45h3v1h-3zM89 46h3v1h-3zM88 47h3v1h-3zM87 48h3v1h-3zM88 49h3v1h-3zM89 50h3v1h-3zM90 51h3v1h-3zM24 0h3v1h-3zM23 1h3v1h-3zM22 2h3v1h-3zM21 3h3v1h-3zM22 4h3v1h-3zM23 5h3v1h-3zM24 6h3v1h-3zM20 45h3v1h-3zM21 46h3v1h-3zM22 47h3v1h-3zM23 48h3v1h-3zM22 49h3v1h-3zM21 50h3v1h-3zM20 51h3v1h-3z"/></svg>
-                <ul class="loop__list">
-                  <li>定義問題</li>
-                  <li class="loop__core"><span>實現設計</span></li>
-                  <li>驗證成果</li>
-                </ul>
+              <div class="views">
+                <div class="views__bar">
+                  <div class="seg" role="group" aria-label="切換內容"><button type="button" aria-pressed="true">解決問題流程</button><button type="button" aria-pressed="false">工作流程</button></div>
+                </div>
+                <div class="view">
+                  <p>執行設計前，我習慣從上下游確認資訊、開發可行性，最後收斂成設計成果，將模糊的情境與需求具體化並持續追蹤成效。</p>
+                  <!-- 無限符號：核心是「實現設計」，在定義問題和驗證成果之間來回。線切成小段，--i 是畫出來的順序 -->
+                  <div class="loop">
+                    <svg class="loop__line" viewBox="0 0 112 52" shape-rendering="crispEdges" aria-hidden="true"><path style="--i:0" d="M54 23h1v1h-1zM53 24h3v1h-3zM54 25h2v1h-2z"/><path style="--i:1" d="M52 21h2v1h-2zM52 22h3v1h-3zM52 23h2v1h-2z"/><path style="--i:2" d="M50 18h1v1h-1zM49 19h3v1h-3zM50 20h3v1h-3zM51 21h1v1h-1z"/><path style="--i:3" d="M48 16h1v1h-1zM47 17h3v1h-3zM48 18h2v1h-2z"/><path style="--i:4" d="M45 14h2v1h-2zM45 15h3v1h-3zM46 16h2v1h-2z"/><path style="--i:5" d="M43 12h2v1h-2zM43 13h3v1h-3zM44 14h1v1h-1z"/><path style="--i:6" d="M41 9h1v1h-1zM41 10h2v1h-2zM41 11h3v1h-3zM42 12h1v1h-1z"/><path style="--i:7" d="M38 8h2v1h-2zM38 9h3v1h-3zM39 10h2v1h-2z"/><path style="--i:8" d="M36 6h1v1h-1zM35 7h4v1h-4zM36 8h2v1h-2z"/><path style="--i:9" d="M33 5h3v1h-3zM33 6h3v1h-3z"/><path style="--i:10" d="M30 3h1v1h-1zM30 4h3v1h-3zM30 5h3v1h-3z"/><path style="--i:11" d="M29 3h1v1h-1zM29 4h1v1h-1z"/><path style="--i:14" d="M17 3h1v1h-1z"/><path style="--i:15" d="M16 3h1v1h-1zM14 4h4v1h-4zM15 5h2v1h-2z"/><path style="--i:16" d="M12 5h3v1h-3zM12 6h3v1h-3zM12 7h1v1h-1z"/><path style="--i:17" d="M11 6h1v1h-1zM10 7h2v1h-2zM9 8h3v1h-3zM10 9h1v1h-1z"/><path style="--i:18" d="M8 9h2v1h-2zM7 10h3v1h-3zM8 11h1v1h-1z"/><path style="--i:19" d="M6 11h2v1h-2zM5 12h3v1h-3zM5 13h2v1h-2z"/><path style="--i:20" d="M4 14h3v1h-3zM4 15h2v1h-2zM3 16h3v1h-3z"/><path style="--i:21" d="M3 17h2v1h-2zM3 18h2v1h-2zM2 19h3v1h-3z"/><path style="--i:22" d="M2 20h2v1h-2zM2 21h2v1h-2zM2 22h2v1h-2z"/><path style="--i:23" d="M2 23h2v1h-2zM2 24h2v1h-2zM2 25h2v1h-2z"/><path style="--i:24" d="M2 26h2v1h-2zM2 27h2v1h-2zM2 28h2v1h-2z"/><path style="--i:25" d="M2 29h2v1h-2zM2 30h2v1h-2zM2 31h2v1h-2z"/><path style="--i:26" d="M2 32h3v1h-3zM3 33h2v1h-2zM3 34h2v1h-2z"/><path style="--i:27" d="M3 35h3v1h-3zM4 36h2v1h-2zM4 37h3v1h-3z"/><path style="--i:28" d="M5 38h2v1h-2zM5 39h3v1h-3zM6 40h2v1h-2z"/><path style="--i:29" d="M8 40h1v1h-1zM7 41h3v1h-3zM8 42h2v1h-2z"/><path style="--i:30" d="M10 42h1v1h-1zM9 43h3v1h-3zM10 44h2v1h-2zM11 45h1v1h-1z"/><path style="--i:31" d="M12 44h1v1h-1zM12 45h3v1h-3zM12 46h3v1h-3z"/><path style="--i:32" d="M15 46h2v1h-2zM14 47h4v1h-4zM16 48h1v1h-1z"/><path style="--i:33" d="M17 48h1v1h-1z"/><path style="--i:36" d="M29 47h1v1h-1zM29 48h1v1h-1z"/><path style="--i:37" d="M30 46h3v1h-3zM30 47h3v1h-3zM30 48h1v1h-1z"/><path style="--i:38" d="M33 45h3v1h-3zM33 46h3v1h-3z"/><path style="--i:39" d="M36 43h2v1h-2zM35 44h4v1h-4zM36 45h1v1h-1z"/><path style="--i:40" d="M39 41h2v1h-2zM38 42h3v1h-3zM38 43h2v1h-2z"/><path style="--i:41" d="M42 39h1v1h-1zM41 40h3v1h-3zM41 41h2v1h-2zM41 42h1v1h-1z"/><path style="--i:42" d="M44 37h1v1h-1zM43 38h3v1h-3zM43 39h2v1h-2z"/><path style="--i:43" d="M46 35h2v1h-2zM45 36h3v1h-3zM45 37h2v1h-2z"/><path style="--i:44" d="M48 33h2v1h-2zM47 34h3v1h-3zM48 35h1v1h-1z"/><path style="--i:45" d="M51 30h1v1h-1zM50 31h3v1h-3zM49 32h3v1h-3zM50 33h1v1h-1z"/><path style="--i:46" d="M52 28h2v1h-2zM52 29h3v1h-3zM52 30h2v1h-2z"/><path style="--i:47" d="M54 26h2v1h-2zM53 27h3v1h-3zM54 28h1v1h-1z"/><path style="--i:48" d="M57 23h1v1h-1zM56 24h3v1h-3zM56 25h2v1h-2z"/><path style="--i:49" d="M58 21h2v1h-2zM57 22h3v1h-3zM58 23h2v1h-2z"/><path style="--i:50" d="M61 18h1v1h-1zM60 19h3v1h-3zM59 20h3v1h-3zM60 21h1v1h-1z"/><path style="--i:51" d="M63 16h1v1h-1zM62 17h3v1h-3zM62 18h2v1h-2z"/><path style="--i:52" d="M65 14h2v1h-2zM64 15h3v1h-3zM64 16h2v1h-2z"/><path style="--i:53" d="M67 12h2v1h-2zM66 13h3v1h-3zM67 14h1v1h-1z"/><path style="--i:54" d="M70 9h1v1h-1zM69 10h2v1h-2zM68 11h3v1h-3zM69 12h1v1h-1z"/><path style="--i:55" d="M72 8h2v1h-2zM71 9h3v1h-3zM71 10h2v1h-2z"/><path style="--i:56" d="M75 6h1v1h-1zM73 7h4v1h-4zM74 8h2v1h-2z"/><path style="--i:57" d="M76 5h3v1h-3zM76 6h3v1h-3z"/><path style="--i:58" d="M81 3h1v1h-1zM79 4h3v1h-3zM79 5h3v1h-3z"/><path style="--i:59" d="M82 3h2v1h-2zM82 4h2v1h-2z"/><path style="--i:63" d="M95 3h1v1h-1zM95 4h3v1h-3zM95 5h2v1h-2z"/><path style="--i:64" d="M97 5h3v1h-3zM97 6h3v1h-3zM99 7h1v1h-1z"/><path style="--i:65" d="M100 6h1v1h-1zM100 7h2v1h-2zM100 8h3v1h-3zM101 9h1v1h-1z"/><path style="--i:66" d="M102 9h2v1h-2zM102 10h3v1h-3zM103 11h1v1h-1z"/><path style="--i:67" d="M104 11h2v1h-2zM104 12h3v1h-3zM105 13h2v1h-2z"/><path style="--i:68" d="M105 14h3v1h-3zM106 15h2v1h-2zM106 16h3v1h-3z"/><path style="--i:69" d="M107 17h2v1h-2zM107 18h2v1h-2zM107 19h3v1h-3z"/><path style="--i:70" d="M108 20h2v1h-2zM108 21h2v1h-2zM108 22h2v1h-2z"/><path style="--i:71" d="M108 23h2v1h-2zM108 24h2v1h-2zM108 25h2v1h-2z"/><path style="--i:72" d="M108 26h2v1h-2zM108 27h2v1h-2zM108 28h2v1h-2z"/><path style="--i:73" d="M108 29h2v1h-2zM108 30h2v1h-2zM108 31h2v1h-2z"/><path style="--i:74" d="M107 32h3v1h-3zM107 33h2v1h-2zM107 34h2v1h-2z"/><path style="--i:75" d="M106 35h3v1h-3zM106 36h2v1h-2zM105 37h3v1h-3z"/><path style="--i:76" d="M105 38h2v1h-2zM104 39h3v1h-3zM104 40h2v1h-2z"/><path style="--i:77" d="M103 40h1v1h-1zM102 41h3v1h-3zM102 42h2v1h-2z"/><path style="--i:78" d="M101 42h1v1h-1zM100 43h3v1h-3zM100 44h2v1h-2zM100 45h1v1h-1z"/><path style="--i:79" d="M99 44h1v1h-1zM97 45h3v1h-3zM97 46h3v1h-3z"/><path style="--i:80" d="M95 46h2v1h-2zM95 47h3v1h-3zM95 48h1v1h-1z"/><path style="--i:84" d="M82 47h2v1h-2zM82 48h2v1h-2z"/><path style="--i:85" d="M79 46h3v1h-3zM79 47h3v1h-3zM81 48h1v1h-1z"/><path style="--i:86" d="M76 45h3v1h-3zM76 46h3v1h-3z"/><path style="--i:87" d="M74 43h2v1h-2zM73 44h4v1h-4zM75 45h1v1h-1z"/><path style="--i:88" d="M71 41h2v1h-2zM71 42h3v1h-3zM72 43h2v1h-2z"/><path style="--i:89" d="M69 39h1v1h-1zM68 40h3v1h-3zM69 41h2v1h-2zM70 42h1v1h-1z"/><path style="--i:90" d="M67 37h1v1h-1zM66 38h3v1h-3zM67 39h2v1h-2z"/><path style="--i:91" d="M64 35h2v1h-2zM64 36h3v1h-3zM65 37h2v1h-2z"/><path style="--i:92" d="M62 33h2v1h-2zM62 34h3v1h-3zM63 35h1v1h-1z"/><path style="--i:93" d="M60 30h1v1h-1zM59 31h3v1h-3zM60 32h3v1h-3zM61 33h1v1h-1z"/><path style="--i:94" d="M58 28h2v1h-2zM57 29h3v1h-3zM58 30h2v1h-2z"/><path style="--i:95" d="M56 26h2v1h-2zM56 27h3v1h-3zM57 28h1v1h-1z"/><path class="loop__arrow" d="M86 0h3v1h-3zM87 1h3v1h-3zM88 2h3v1h-3zM89 3h3v1h-3zM88 4h3v1h-3zM87 5h3v1h-3zM86 6h3v1h-3zM90 45h3v1h-3zM89 46h3v1h-3zM88 47h3v1h-3zM87 48h3v1h-3zM88 49h3v1h-3zM89 50h3v1h-3zM90 51h3v1h-3zM24 0h3v1h-3zM23 1h3v1h-3zM22 2h3v1h-3zM21 3h3v1h-3zM22 4h3v1h-3zM23 5h3v1h-3zM24 6h3v1h-3zM20 45h3v1h-3zM21 46h3v1h-3zM22 47h3v1h-3zM23 48h3v1h-3zM22 49h3v1h-3zM21 50h3v1h-3zM20 51h3v1h-3z"/></svg>
+                    <ul class="loop__list">
+                      <li>定義問題</li>
+                      <li class="loop__core"><span>實現設計</span></li>
+                      <li>驗證成果</li>
+                    </ul>
+                  </div>
+                </div>
+                <!-- 工作流程：上面是使用者寫的原文，四張卡是同一段話拆成步驟 -->
+                <div class="view" hidden>
+                  <p>我使用Claude建立我的作品網頁，首先用Notion跟手繪草稿訂出框架，接著拍照上傳Claude生成初版與推上Github，再依照專案架構與素材細修敘事。</p>
+                  <ol class="workflow">
+                    <li>
+                      <span class="pixel-num step__n">01</span>
+                      <svg class="ico workflow__ico" aria-hidden="true"><use href="#i-doc"/></svg>
+                      <p class="workflow__tool">Notion、手繪草稿</p>
+                      <h4 class="workflow__h">訂出框架</h4><svg class="ico workflow__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+                    </li>
+                    <li>
+                      <span class="pixel-num step__n">02</span>
+                      <svg class="ico workflow__ico" aria-hidden="true"><use href="#i-chat"/></svg>
+                      <p class="workflow__tool">Claude</p>
+                      <h4 class="workflow__h">拍照上傳，生成初版</h4><svg class="ico workflow__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+                    </li>
+                    <li>
+                      <span class="pixel-num step__n">03</span>
+                      <svg class="ico workflow__ico" aria-hidden="true"><use href="#i-folder"/></svg>
+                      <p class="workflow__tool">Github</p>
+                      <h4 class="workflow__h">推上初版</h4><svg class="ico workflow__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+                    </li>
+                    <li>
+                      <span class="pixel-num step__n">04</span>
+                      <svg class="ico workflow__ico" aria-hidden="true"><use href="#i-pen"/></svg>
+                      <p class="workflow__tool">專案架構與素材</p>
+                      <h4 class="workflow__h">細修敘事</h4>
+                    </li>
+                  </ol>
+                </div>
               </div>
             </div>
           </div>
@@ -301,7 +343,7 @@
             <div class="how how--shots">
               <div class="say">
                 <button type="button" class="say__face" data-modal="m-values" aria-label="價值觀對焦" tabindex="-1"><img src="images/logo.png?v=3" alt="" width="108" height="108" /></button>
-                <div class="say__body"><p class="say__bubble">工作上我喜歡跟大家討論，吸收不同觀點、寫作分享想法並持續調整工作方式與交付內容。</p></div>
+                <div class="say__body"><p class="say__bubble">工作上我喜歡跟大家討論，吸收不同觀點、寫作分享想法並持續調整工作方式與交付內容</p></div>
               </div>
               <ul class="shots">
                 <li class="shots__item">
@@ -328,7 +370,7 @@
               <div class="chat">
                 <div class="say">
                   <button type="button" class="say__face" data-modal="m-values" aria-label="價值觀對焦" tabindex="-1"><img src="images/logo.png?v=3" alt="" width="108" height="108" /></button>
-                  <div class="say__body"><p class="say__bubble">謝謝你看到這裡，歡迎找我聊聊，開始我們的下一段合作!(・∀・)</p></div>
+                  <div class="say__body"><p class="say__bubble">謝謝你看到這裡，歡迎找我聊聊，開始我們的下一段合作!(&#8288;・&#8288;∀&#8288;・&#8288;)</p></div>
                 </div>
                 <!-- icon 跟首頁右上角同一組 -->
                 <div class="chat__sign">
@@ -402,40 +444,40 @@
           <ol class="jobs">
             <li class="job">
               <p class="pixel-num job__date">2026.08 - 2026.12</p>
-              <h3 class="job__h"><span>玉山證券</span><span class="job__role">產品經理</span></h3>
+              <h3 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.esunsec.com.tw/">玉山證券</button></span><span class="job__role">產品經理</span></h3>
               <ul class="job__list">
                 <li>主責股票下單與投顧引流功能，整合跨部門需求、2,000+ 筆用戶評論分析及產品發布流程，推動產品優化與每週版本更新。</li>
               </ul>
             </li>
             <li class="job">
               <p class="pixel-num job__date">2024.02 - 2026.06</p>
-              <h3 class="job__h"><span>昇銳智慧科技</span><span class="job__role">產品設計師</span></h3>
+              <h3 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.hisharp.com/zh-tw">昇銳智慧科技</button></span><span class="job__role">產品設計師</span></h3>
               <ul class="job__list">
-                <li>負責 0-1 AIoT 跨平台 B2B 產品（Web、Desktop、App）設計，推動 6 項產品落地</li>
-                <li>規劃 LLM AI 功能並設計對話流程</li>
-                <li>設計多設備、多層級權限與即時監控儀表板，整合高頻資料，優化資訊呈現與跨設備操作效率</li>
-                <li>建立跨平台設計系統，將色票語意化、深淺模式與共用元件庫，統一 6 項產品設計規範，降低 30% 開發成本</li>
+                <li>負責 0-1 AIoT 跨平台 B2B 產品（Web、Desktop、App）設計，推動 6 項產品落地。</li>
+                <li>規劃 LLM AI 功能並設計對話流程。</li>
+                <li>設計多設備、多層級權限與即時監控儀表板，整合高頻資料，優化資訊呈現與跨設備操作效率。</li>
+                <li>建立跨平台設計系統，將色票語意化、深淺模式與共用元件庫，統一 6 項產品設計規範，降低 <button type="button" class="peek" data-tip-for="tip-source" aria-describedby="tip-source" aria-expanded="false">30%</button> 開發成本。</li>
               </ul>
             </li>
             <li class="job">
               <p class="pixel-num job__date">2023.02 - 2024.02</p>
-              <h3 class="job__h"><span>崧旭資訊</span><span class="job__role">UI/UX 設計師</span></h3>
+              <h3 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.supergeotek.com/tw/">崧旭資訊</button></span><span class="job__role">UI/UX 設計師</span></h3>
               <ul class="job__list">
                 <li>負責 B2G 業務系統前後台與 GIS RWD 網頁設計，透過客戶需求訪談釐清情境，並提出相應的解決方案。</li>
               </ul>
             </li>
             <li class="job">
               <p class="pixel-num job__date">2022.02 - 2022.11</p>
-              <h3 class="job__h"><span>台灣設計研究院 (TDRI)</span><span class="job__role">設計研究助理</span></h3>
+              <h3 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.tdri.org.tw/">台灣設計研究院 (TDRI)</button></span><span class="job__role">設計研究助理</span></h3>
               <ul class="job__list">
-                <li>中英文文獻分析、訪談資料分析</li>
+                <li>中英文文獻分析、訪談資料分析。</li>
               </ul>
             </li>
             <li class="job">
               <p class="pixel-num job__date">2019.02 - 2020.07</p>
-              <h3 class="job__h"><span>匠家具</span><span class="job__role">UI/UX 設計師</span></h3>
+              <h3 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.gian-tw.com/about">匠家具</button></span><span class="job__role">UI/UX 設計師</span></h3>
               <ul class="job__list">
-                <li>品牌官網規劃、網站資訊架構與 UI 設計</li>
+                <li>品牌官網規劃、網站資訊架構與 UI 設計。</li>
               </ul>
             </li>
           </ol>
@@ -497,8 +539,10 @@
       <div class="modal__scroll">
         <section class="slide slide--cover">
           <div class="slide__text">
-            <h2 class="modal__title" id="m-esun-t"><span>玉山證券 App<span class="modal__sub">股票下單&amp;投顧引流設計</span></span><span class="pixel-num modal__title-year">2026</span></h2>
-            <p class="case__p">參與證券 App 核心交易與投資服務體驗設計，涵蓋下單流程優化、投顧專區整合，結合使用者回饋與產品數據，改善金融服務的操作體驗與資訊架構。</p>
+            <h2 class="modal__title" id="m-esun-t"><span>玉山證券 App<span class="modal__sub">股票下單&amp;投顧引流設計<span class="modal__title-year">2026</span></span></span></h2>
+            <div class="modal__foot">
+              <button type="button" class="btn" data-confirm-external="https://apps.apple.com/tw/app/id6447715787" data-store-android="https://play.google.com/store/apps/details?id=com.esunsec.info.esunecounter">前往商店 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
           </div>
           <figure class="ph ph--wide" data-name="work-esun-cover.jpg">
             <figcaption class="ph__name">work-esun-cover.jpg</figcaption>
@@ -509,7 +553,7 @@
         <section class="slide" hidden>
           <h3 class="case__h">背景｜整合交易<wbr>與投資服務體驗</h3>
           <div class="slide__text">
-            <p class="case__p">負責新推出的玉山證券APP第一版上線與維運，並主導跨單位新需求。</p>
+            <p class="case__p">負責新推出的玉山證券APP第一版上線與維運，主導下單流程優化、投顧專區整合等跨單位需求，並結合使用者回饋與產品數據，改善操作體驗與資訊架構。</p>
           </div>
           <figure class="ph ph--wide" data-name="work-esun-context.jpg">
             <figcaption class="ph__name">work-esun-context.jpg</figcaption>
@@ -554,7 +598,7 @@
               <div class="step__body">
                 <h4 class="step__h">投顧專區：<wbr>整合投研報告與資訊入口</h4>
                 <p>針對 APP 與玉山投顧服務的整合需求，規劃投顧專區。</p>
-                <p>縮減8個步驟並整併3份同意書，盤點並整併20份報告與APP以提升投顧開戶率</p>
+                <p>縮減8個步驟並整併3份同意書，盤點並整併20份報告與APP以提升投顧開戶率。</p>
               </div>
             </div>
           </div>
@@ -574,12 +618,12 @@
               <li><strong>3</strong><span>份同意書整併</span></li>
             </ul>
             <p class="proof__h">質化成果</p>
-            <p class="proof__soft">用埋點、App 評論與問卷持續驗證成效</p>
+            <p class="proof__soft">用埋點、App 評論與問卷持續驗證成效。</p>
           </div>
           <div class="slide__text">
             <p class="case__p">透過下單流程優化與投顧專區整合，進一步思考如何透過產品數據驗證設計成效。</p>
             <ul class="checklist">
-              <li>各部門測試: 開發後整合業務單位意見、客服意見了解設計成效</li>
+              <li>各部門測試: 開發後整合業務單位意見、客服意見了解設計成效。</li>
               <li>流程事件埋點: 觀察操作耗時與各階段停留情況，追蹤投顧專區曝光、點擊與服務使用率。</li>
               <li>使用者回饋：結合 App 評論與上述洞察，在問卷持續驗證設計成效。</li>
             </ul>
@@ -604,7 +648,10 @@
       <div class="modal__scroll">
         <section class="slide slide--cover">
           <div class="slide__text">
-            <h2 class="modal__title" id="m-aiot-t"><span>AIoT 跨平台生態系<span class="modal__sub">智慧工地安防</span></span><span class="pixel-num modal__title-year">2025</span></h2>
+            <h2 class="modal__title" id="m-aiot-t"><span>AIoT 跨平台生態系<span class="modal__sub">智慧工地安防<span class="modal__title-year">2025</span></span></span></h2>
+            <div class="modal__foot">
+              <button type="button" class="btn" data-confirm-external="https://apps.apple.com/tw/app/hisharpview/id6745200101" data-store-android="https://play.google.com/store/apps/details?id=com.hisharp.hisharp_vx">前往商店 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
           </div>
           <figure class="ph ph--wide" data-name="work-aiot-cover.jpg">
             <figcaption class="ph__name">work-aiot-cover.jpg</figcaption>
@@ -613,96 +660,262 @@
         </section>
 
         <section class="slide" hidden>
-          <h3 class="case__h">背景｜跨平台、跨設備的<wbr>複雜產品生態</h3>
+          <h3 class="case__h">背景｜專案總覽</h3>
           <div class="slide__text">
-            <p class="case__p">產品涵蓋 Web、Desktop、App 等不同類型的監控設備，使用者需要在多平台完成設備設定、即時監控、事件處理與權限管理，除了單一功能設計，也需要建立能跨產品延伸的架構。</p>
+            <div class="facts">
+              <div><h4 class="info__h">產品概述</h4><p class="case__p">安防監控生態系，包含攝影機影片管理、回放、排程。</p></div>
+              <div><h4 class="info__h">時間</h4><p class="case__p">2025~2026</p></div>
+              <div><h4 class="info__h">規格</h4><p class="case__p">Web / Mobile / Desktop</p></div>
+              <div><h4 class="info__h">語系</h4><p class="case__p">中 / 英 / 日</p></div>
+              <div><h4 class="info__h">我的角色</h4><p class="case__p">產品設計師 : 競品分析 → 功能規劃 → UI/UX設計</p></div>
+            </div>
           </div>
           <figure class="ph ph--wide" data-name="work-aiot-context.jpg">
             <figcaption class="ph__name">work-aiot-context.jpg</figcaption>
-            <span class="ph__desc">跨平台、跨設備產品生態示意</span>
+            <span class="ph__desc">跨平台產品畫面總覽</span>
           </figure>
         </section>
 
         <section class="slide" hidden>
-          <h3 class="case__h">挑戰｜讓複雜系統變得<wbr>可理解、可操作</h3>
-          <div class="slide__text">
-            <p class="case__p">作為主要產品設計者，我負責從需求釐清、流程設計到 UI 落地，並與 PM、前後端及韌體工程師協作。設計範圍涵蓋多層級權限、設備控制、即時監控、異常告警、LLM 功能以及跨產品 Design System。</p>
+          <h3 class="case__h">挑戰｜挑戰與核心決策</h3>
+          <div class="match">
+            <div class="match__head" aria-hidden="true"><span>挑戰</span><span>核心決策</span></div>
+            <ol class="match__list">
+              <li>
+                <div class="match__card"><h4 class="match__tag">挑戰</h4><span class="pixel-num step__n">01</span><p class="duo__t">沒有PM、規格書或文件不足、需求模糊，啟動成本極高。</p></div>
+                <span class="match__link" aria-hidden="true"></span>
+                <div class="match__card match__card--to"><h4 class="match__tag">核心決策</h4><p class="duo__t">主動補位收集數據、制定設計目標</p><p class="duo__p">在需求模糊的情境下，透過功能盤點、競品分析與跨部門協作，將問題收斂成可執行的設計方案。</p></div>
+              </li>
+              <li>
+                <div class="match__card"><h4 class="match__tag">挑戰</h4><span class="pixel-num step__n">02</span><p class="duo__t">既有產品操作間不一致，且有許多違反易用性原則的地方。</p></div>
+                <span class="match__link" aria-hidden="true"></span>
+                <div class="match__card match__card--to"><h4 class="match__tag">核心決策</h4><p class="duo__t">設計系統導入提升開發效率</p><p class="duo__p">建立並維護跨產品設計系統，提升介面一致性與設計/開發效率。</p></div>
+              </li>
+              <li>
+                <div class="match__card"><h4 class="match__tag">挑戰</h4><span class="pixel-num step__n">03</span><p class="duo__t">需要同時啟動多個產品，包含網頁、APP與桌面應用程式，<s>老闆馬上就要</s>。</p></div>
+                <span class="match__link" aria-hidden="true"></span>
+                <div class="match__card match__card--to"><h4 class="match__tag">核心決策</h4><p class="duo__t">梳理流程，建立文件，建立跨平台工作流程</p><p class="duo__p">整合既有產品與競品流程，設計 AIoT 跨平台產品，並在交付時建立團隊工作流程。</p></div>
+              </li>
+            </ol>
           </div>
-          <figure class="ph ph--wide" data-name="work-aiot-role.jpg">
-            <figcaption class="ph__name">work-aiot-role.jpg</figcaption>
-            <span class="ph__desc">協作角色 / 任務範圍</span>
+        </section>
+
+        <section class="slide" data-nav="使用者情境" hidden>
+          <h3 class="case__h">設計｜使用者情境</h3>
+          <div class="slide__text">
+            <p class="case__p">釐清商業模式，梳理不同產品定位與設計目標。</p>
+          </div>
+          <div class="slide__side roles-box">
+            <table class="roles">
+              <thead><tr><td></td><th scope="col">角色需求</th><th scope="col">對應產品</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="roles__who"><svg class="ico" aria-hidden="true"><use href="#i-fae"/></svg><span>FAE (現場工程師)</span></span></th><td>搜尋設備、設備設定</td><td>IPfinder / WEB</td></tr>
+                <tr><th scope="row"><span class="roles__who"><svg class="ico" aria-hidden="true"><use href="#i-admin"/></svg><span>管理者 (Admin)</span></span></th><td>監看、回放、事件、權限、排程</td><td>WEB / VMS / APP</td></tr>
+                <tr><th scope="row"><span class="roles__who"><svg class="ico" aria-hidden="true"><use href="#i-member"/></svg><span>一般使用者 (User)</span></span></th><td>遠端查看、簡易操作</td><td>WEB / VMS / APP</td></tr>
+                <tr><th scope="row"><span class="roles__who"><svg class="ico" aria-hidden="true"><use href="#i-guest"/></svg><span>訪客 (Guest)</span></span></th><td>純瀏覽</td><td>WEB/本地裝置</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="slide" data-nav="競品分析" hidden>
+          <h3 class="case__h">設計｜競品分析</h3>
+          <div class="slide__text">
+            <p class="case__p">與主管討論並決定生態系產品策略，<b class="draw-line">不與大廠拼功能，而是朝向小眾、低彈性、高特色設計。</b></p>
+          </div>
+          <figure class="ph ph--wide" data-name="work-aiot-competitors.jpg">
+            <figcaption class="ph__name">work-aiot-competitors.jpg</figcaption>
+            <span class="ph__desc">競品定位圖：B2B / B2C、功能完整 / 功能精簡</span>
           </figure>
         </section>
 
-        <section class="slide" hidden>
-          <h3 class="case__h">設計｜建立<wbr>可跨產品延伸的<wbr>核心規則</h3>
+        <section class="slide slide--stage" data-nav="設計系統" hidden>
+          <h3 class="case__h">設計｜建置設計系統<wbr>降低開發成本</h3>
           <div class="slide__text">
-            <div class="step">
-              <span class="pixel-num step__n">01</span>
-              <div class="step__body">
-                <h4 class="step__h">權限設計：<wbr>釐清角色、設備與資料關係</h4>
-                <p>面對不同客戶、組織層級與使用角色，我先拆解「誰能看到什麼、控制什麼、管理什麼」，整理角色、設備與資料範圍之間的關係。</p>
-                <p>將複雜權限轉換為可理解的設定流程與介面層級，讓管理者能快速確認不同角色的操作範圍，也避免使用者接觸到不屬於自身權限的設備與資訊。</p>
+            <p class="case__p">制定團隊準設計系統，並複用於多個產品，希望降低<button type="button" class="peek" data-tip-for="tip-source" aria-describedby="tip-source" aria-expanded="false">30%</button>開發成本和教學文件製作成本。</p>
+            <ul class="checklist checklist--row">
+              <li><button type="button" class="peek" data-tip-for="tip-tokens" aria-describedby="tip-tokens" aria-expanded="false">色票語意化</button></li>
+              <li><button type="button" class="peek" data-tip-for="tip-library" aria-describedby="tip-library" aria-expanded="false">元件庫</button>建置與交付</li>
+              <li>深淺色票對應轉換</li>
+            </ul>
+          </div>
+          <div class="views slide__side">
+            <div class="views__bar">
+              <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">Dark</button><button type="button" aria-pressed="false">Light</button></div>
+            </div>
+            <div class="view">
+              <figure class="ph ph--wide" data-name="work-aiot-system-dark.jpg"><figcaption class="ph__name">work-aiot-system-dark.jpg</figcaption><span class="ph__desc">設計系統：深色模式</span></figure>
+            </div>
+            <div class="view" hidden>
+              <figure class="ph ph--wide" data-name="work-aiot-system-light.jpg"><figcaption class="ph__name">work-aiot-system-light.jpg</figcaption><span class="ph__desc">設計系統：淺色模式</span></figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide slide--stage slide--menu" data-nav="設計亮點" hidden>
+          <h3 class="case__h">設計｜設計亮點</h3>
+          <div class="slide__text">
+            <span class="pick pick--feat"><select aria-label="切換功能"><option>工地儀表板</option><option>監控主視窗</option><option>排程</option><option>設備管理與設定</option><option>權限規劃</option></select></span>
+            <div class="feats">
+              <div class="feat is-on">
+                <button type="button" class="feat__h" aria-expanded="true">工地儀表板</button>
+              </div>
+              <div class="feat">
+                <button type="button" class="feat__h" aria-expanded="false">監控主視窗</button>
+                <div class="feat__body">
+                  <div class="view__note"><div class="sidemenu" role="group" aria-label="切換功能"><button type="button" aria-pressed="true">監看中</button><button type="button" aria-pressed="false">對應設備</button><button type="button" aria-pressed="false">事件列表</button></div></div>
+                  <div class="view__note" hidden><div class="sidemenu" role="group" aria-label="切換功能"><button type="button" aria-pressed="true">IP輸入</button><button type="button" aria-pressed="false">卡片式顯示設備(icon)</button><button type="button" aria-pressed="false">警報設定</button></div></div>
+                </div>
+              </div>
+              <div class="feat">
+                <button type="button" class="feat__h" aria-expanded="false">排程</button>
+                <div class="feat__body"><p class="case__p">找<button type="button" class="peek" data-tip-for="tip-rival" aria-describedby="tip-rival" aria-expanded="false">競品UI</button>，並發展出適合小廠的版本。</p></div>
+              </div>
+              <div class="feat">
+                <button type="button" class="feat__h" aria-expanded="false">設備管理與設定</button>
+              </div>
+              <div class="feat">
+                <button type="button" class="feat__h" aria-expanded="false">權限規劃</button>
+                <div class="feat__body"><p class="case__p">以<button type="button" class="peek" data-tip-for="tip-permit" aria-describedby="tip-permit" aria-expanded="false">文件</button>降低複雜功能溝通成本。</p></div>
               </div>
             </div>
           </div>
-          <figure class="ph ph--wide" data-name="work-aiot-permission.jpg">
-            <figcaption class="ph__name">work-aiot-permission.jpg</figcaption>
-            <span class="ph__desc">權限設定畫面</span>
-          </figure>
-        </section>
-
-        <section class="slide" hidden>
-          <h3 class="case__h">設計｜建立<wbr>可跨產品延伸的<wbr>核心規則</h3>
-          <div class="slide__text">
-            <div class="step">
-              <span class="pixel-num step__n">02</span>
-              <div class="step__body">
-                <h4 class="step__h">監控與告警：<wbr>縮短從發現到處理的流程</h4>
-                <p>監控情境需要同時處理大量即時影像、設備狀態與異常事件，因此設計重點不是顯示更多資訊，而是協助操作者快速判斷「現在需要處理什麼」。</p>
-                <p>我重新整理儀表板資訊層級，將即時狀態、異常事件與設備資訊集中呈現，並建立從 發現異常 → 查看事件 → 確認設備 → 執行處置 的操作流程，降低在不同頁面間切換的成本。</p>
+          <div class="views slide__side">
+            <div class="views__bar">
+              <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">電視牆</button><button type="button" aria-pressed="false">後台</button></div>
+            </div>
+            <div class="view">
+              <figure class="ph ph--wide" data-name="work-aiot-dashboard-wall.jpg"><figcaption class="ph__name">work-aiot-dashboard-wall.jpg</figcaption><span class="ph__desc">工地儀表板：電視牆</span></figure>
+            </div>
+            <div class="view" hidden>
+              <figure class="ph ph--wide" data-name="work-aiot-dashboard-admin.jpg"><figcaption class="ph__name">work-aiot-dashboard-admin.jpg</figcaption><span class="ph__desc">工地儀表板：後台</span></figure>
+            </div>
+          </div>
+          <div class="views slide__side" hidden>
+            <div class="views__bar">
+              <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">桌面</button><button type="button" aria-pressed="false">APP</button></div>
+              <span class="pick"><select aria-label="切換功能"><option>監看中</option><option>對應設備</option><option>事件列表</option></select></span>
+              <span class="pick" hidden><select aria-label="切換功能"><option>IP輸入</option><option>卡片式顯示設備(icon)</option><option>警報設定</option></select></span>
+            </div>
+            <div class="view">
+              <figure class="ph ph--wide" data-name="work-aiot-monitor-desktop-live.jpg"><figcaption class="ph__name">work-aiot-monitor-desktop-live.jpg</figcaption><span class="ph__desc">監看中</span></figure>
+              <figure class="ph ph--wide" data-name="work-aiot-monitor-desktop-device.jpg" hidden><figcaption class="ph__name">work-aiot-monitor-desktop-device.jpg</figcaption><span class="ph__desc">對應設備</span></figure>
+              <figure class="ph ph--wide" data-name="work-aiot-monitor-desktop-events.jpg" hidden><figcaption class="ph__name">work-aiot-monitor-desktop-events.jpg</figcaption><span class="ph__desc">事件列表</span></figure>
+            </div>
+            <div class="view" hidden>
+              <figure class="ph ph--wide" data-name="work-aiot-monitor-app-ip.jpg"><figcaption class="ph__name">work-aiot-monitor-app-ip.jpg</figcaption><span class="ph__desc">IP輸入</span></figure>
+              <figure class="ph ph--wide" data-name="work-aiot-monitor-app-cards.jpg" hidden><figcaption class="ph__name">work-aiot-monitor-app-cards.jpg</figcaption><span class="ph__desc">卡片式顯示設備(icon)</span></figure>
+              <figure class="ph ph--wide" data-name="work-aiot-monitor-app-alarm.jpg" hidden><figcaption class="ph__name">work-aiot-monitor-app-alarm.jpg</figcaption><span class="ph__desc">警報設定</span></figure>
+            </div>
+          </div>
+          <div class="views slide__side" hidden>
+            <div class="views__bar">
+              <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">Web</button><button type="button" aria-pressed="false">APP</button></div>
+            </div>
+            <div class="view">
+              <figure class="ph ph--wide" data-name="work-aiot-schedule-web.jpg"><figcaption class="ph__name">work-aiot-schedule-web.jpg</figcaption><span class="ph__desc">排程：Web</span></figure>
+            </div>
+            <div class="view" hidden>
+              <div class="phones">
+                <figure class="ph ph--wide" data-name="work-aiot-schedule-app-1.jpg"><figcaption class="ph__name">work-aiot-schedule-app-1.jpg</figcaption><span class="ph__desc">排程：APP</span></figure>
+                <figure class="ph ph--wide" data-name="work-aiot-schedule-app-2.jpg"><figcaption class="ph__name">work-aiot-schedule-app-2.jpg</figcaption><span class="ph__desc">排程：APP</span></figure>
+                <figure class="ph ph--wide" data-name="work-aiot-schedule-app-3.jpg"><figcaption class="ph__name">work-aiot-schedule-app-3.jpg</figcaption><span class="ph__desc">排程：APP</span></figure>
               </div>
             </div>
           </div>
-          <figure class="ph ph--wide" data-name="work-aiot-dashboard.jpg">
-            <figcaption class="ph__name">work-aiot-dashboard.jpg</figcaption>
-            <span class="ph__desc">監控儀表板 / 告警處置流程</span>
-          </figure>
+          <div class="views slide__side" hidden><div class="view">
+            <figure class="ph ph--wide" data-name="work-aiot-device.jpg"><figcaption class="ph__name">work-aiot-device.jpg</figcaption><span class="ph__desc">設備管理與設定畫面</span></figure>
+          </div></div>
+          <div class="views slide__side" hidden>
+            <div class="views__bar">
+              <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">列表</button><button type="button" aria-pressed="false">新增</button><button type="button" aria-pressed="false">權限設定</button></div>
+            </div>
+            <div class="view">
+              <figure class="ph ph--wide" data-name="work-aiot-permission-list.jpg"><figcaption class="ph__name">work-aiot-permission-list.jpg</figcaption><span class="ph__desc">權限：列表</span></figure>
+            </div>
+            <div class="view" hidden>
+              <figure class="ph ph--wide" data-name="work-aiot-permission-add.jpg"><figcaption class="ph__name">work-aiot-permission-add.jpg</figcaption><span class="ph__desc">權限：新增</span></figure>
+            </div>
+            <div class="view" hidden>
+              <figure class="ph ph--wide" data-name="work-aiot-permission-set.jpg"><figcaption class="ph__name">work-aiot-permission-set.jpg</figcaption><span class="ph__desc">權限設定畫面</span></figure>
+            </div>
+          </div>
         </section>
 
-        <section class="slide" hidden>
-          <h3 class="case__h">設計｜建立<wbr>可跨產品延伸的<wbr>核心規則</h3>
+        <section class="slide slide--stage" data-nav="導入 LLM" hidden>
+          <h3 class="case__h">設計｜導入 LLM</h3>
           <div class="slide__text">
-            <div class="step">
-              <span class="pixel-num step__n">03</span>
-              <div class="step__body">
-                <h4 class="step__h">LLM 功能：<wbr>讓 AI 進入既有工作流程</h4>
-                <p>LLM 並非獨立聊天室，而是作為既有監控與管理流程的輔助工具。</p>
-                <p>我從實際任務出發，定義 AI 可以協助查詢、摘要與操作的位置，並設計提示、回覆與操作回饋方式，讓使用者能以自然語言取得系統資訊，同時保留必要的操作確認與系統狀態，避免 AI 回覆與實際設備操作脫節。</p>
+            <p class="case__p">相比手動操作，預期提升30%的查詢效率。</p>
+          </div>
+          <ol class="steps slide__side">
+            <li><figure class="ph ph--wide" data-name="work-aiot-llm-1.jpg"><figcaption class="ph__name">work-aiot-llm-1.jpg</figcaption><span class="ph__desc">LLM 語音指令流程畫面</span></figure><svg class="ico steps__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></li>
+            <li><figure class="ph ph--wide" data-name="work-aiot-llm-2.jpg"><figcaption class="ph__name">work-aiot-llm-2.jpg</figcaption><span class="ph__desc">LLM 語音指令流程畫面</span></figure><p class="steps__note">預先列出使用者需求</p><svg class="ico steps__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></li>
+            <li><figure class="ph ph--wide" data-name="work-aiot-llm-3.jpg"><figcaption class="ph__name">work-aiot-llm-3.jpg</figcaption><span class="ph__desc">LLM 語音指令流程畫面</span></figure><p class="steps__note">運作狀態透明化</p><svg class="ico steps__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></li>
+            <li><figure class="ph ph--wide" data-name="work-aiot-llm-4.jpg"><figcaption class="ph__name">work-aiot-llm-4.jpg</figcaption><span class="ph__desc">LLM 語音指令流程畫面</span></figure><p class="steps__note">錯誤引導</p></li>
+          </ol>
+        </section>
+
+        <section class="slide slide--stage slide--menu" data-nav="既有產品優化" hidden>
+          <h3 class="case__h">設計｜既有產品優化</h3>
+          <div class="slide__text">
+            <span class="pick pick--feat"><select aria-label="切換功能"><option>再設計</option><option>優化流程</option></select></span>
+            <div class="feats">
+              <div class="feat is-on">
+                <button type="button" class="feat__h" aria-expanded="true">再設計</button>
+                <div class="feat__body"><p class="case__p">針對<button type="button" class="peek" data-tip-for="tip-core" aria-describedby="tip-core" aria-expanded="false">核心流程</button>，以最低的開發成本再設計，希望減少30%的操作時間、提升滿意度。</p>
+                  <div class="view__note"><p class="view__h">不易閱讀與操作的排版</p></div>
+                  <div class="view__note" hidden><p class="view__h">依照任務順序重組資訊與操作區</p></div>
+                </div>
+              </div>
+              <div class="feat">
+                <button type="button" class="feat__h" aria-expanded="false">優化流程</button>
+                <div class="feat__body"><p class="case__p">減少<button type="button" class="peek" data-tip-for="tip-flow" aria-describedby="tip-flow" aria-expanded="false">2次點擊</button>，且依平台特性轉化為適用操作。</p></div>
               </div>
             </div>
           </div>
-          <figure class="ph ph--wide" data-name="work-aiot-llm.jpg">
-            <figcaption class="ph__name">work-aiot-llm.jpg</figcaption>
-            <span class="ph__desc">LLM 功能畫面</span>
-          </figure>
-        </section>
-
-        <section class="slide" hidden>
-          <h3 class="case__h">設計｜建立<wbr>可跨產品延伸的<wbr>核心規則</h3>
-          <div class="slide__text">
-            <div class="step">
-              <span class="pixel-num step__n">04</span>
-              <div class="step__body">
-                <h4 class="step__h">Design System：<wbr>統一多產品的設計與開發規則</h4>
-                <p>因產品橫跨 Web、Desktop、App 與不同專案，早期各產品存在元件與視覺規則不一致的問題。</p>
-                <p>我建立跨產品 Design System，包含語意化色票、深淺模式、狀態規則與共用元件，並與工程端確認可重複使用的實作方式，使新功能能直接沿用既有規則，而非每次重新設計與開發。</p>
+          <div class="views slide__side">
+            <div class="views__bar">
+              <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">BEFORE</button><button type="button" aria-pressed="false">AFTER</button></div>
+            </div>
+            <div class="view">
+              <figure class="ph ph--wide" data-name="work-aiot-ipfinder-before.jpg"><figcaption class="ph__name">work-aiot-ipfinder-before.jpg</figcaption><span class="ph__desc">IPfinder 改版前</span></figure>
+              <p class="view__h view__cap">不易閱讀與操作的排版</p>
+            </div>
+            <div class="view" hidden>
+              <figure class="ph ph--wide" data-name="work-aiot-ipfinder-after.jpg"><figcaption class="ph__name">work-aiot-ipfinder-after.jpg</figcaption><span class="ph__desc">IPfinder 改版後</span></figure>
+              <p class="view__h view__cap">依照任務順序重組資訊與操作區</p>
+            </div>
+          </div>
+          <div class="views slide__side" hidden>
+            <div class="views__bar">
+              <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">桌面</button><button type="button" aria-pressed="false">手機</button></div>
+            </div>
+            <div class="view">
+              <figure class="ph ph--wide" data-name="work-aiot-add-device-desktop.jpg"><figcaption class="ph__name">work-aiot-add-device-desktop.jpg</figcaption><span class="ph__desc">新增設備：桌面版</span></figure>
+            </div>
+            <div class="view" hidden>
+              <div class="phones">
+                <figure class="ph ph--wide" data-name="work-aiot-add-device-app-1.jpg"><figcaption class="ph__name">work-aiot-add-device-app-1.jpg</figcaption><span class="ph__desc">新增設備：手機版</span></figure>
+                <figure class="ph ph--wide" data-name="work-aiot-add-device-app-2.jpg"><figcaption class="ph__name">work-aiot-add-device-app-2.jpg</figcaption><span class="ph__desc">新增設備：手機版</span></figure>
+                <figure class="ph ph--wide" data-name="work-aiot-add-device-app-3.jpg"><figcaption class="ph__name">work-aiot-add-device-app-3.jpg</figcaption><span class="ph__desc">新增設備：手機版</span></figure>
               </div>
             </div>
           </div>
-          <figure class="ph ph--wide" data-name="work-aiot-tokens.jpg">
-            <figcaption class="ph__name">work-aiot-tokens.jpg</figcaption>
-            <span class="ph__desc">語意化色票 / 共用元件</span>
+        </section>
+
+        <section class="slide" hidden>
+          <h3 class="case__h">成果｜建立協作機制</h3>
+          <div class="slide__text">
+            <dl class="team">
+              <div><dt>PO</dt><dd>以競品確認各產品定位、功能。</dd></div>
+              <div><dt>Firmware / Back-end</dt><dd>確認欄位/可行性。</dd></div>
+              <div><dt>Front-end / iOS / Android</dt><dd>資料與互動邏輯。</dd></div>
+              <div><dt>UI/UX</dt><dd>提供設計系統與欄位，同步進度。</dd></div>
+            </dl>
+          </div>
+          <figure class="ph ph--wide" data-name="work-aiot-team.jpg">
+            <figcaption class="ph__name">work-aiot-team.jpg</figcaption>
+            <span class="ph__desc">跨部門協作關係圖</span>
           </figure>
         </section>
 
@@ -711,14 +924,18 @@
           <div class="proof" id="proof-aiot">
             <p class="proof__h">量化成果</p>
             <ul class="proof__nums">
-              <li><strong>30%</strong><span>開發與迭代成本降低（估計）</span></li>
+              <li><strong>30%</strong><span>開發與迭代成本降低</span></li>
               <li><strong>6</strong><span>項產品套用同一套規範</span></li>
             </ul>
             <p class="proof__h">質化成果</p>
-            <p class="proof__soft">權限、設備與告警架構可延伸到智慧工地</p>
+            <p class="proof__soft">權限、設備管理與警報邏輯架構可延伸到智慧工地。</p>
           </div>
           <div class="slide__text">
-            <p class="case__p">Design System 逐步套用至多項產品，減少重複設計與前端實作成本，估計降低約 <strong class="note" tabindex="0" data-tip="數據來源：兩方法間重複開發的頁面數約略估算">30%</strong> 開發與迭代成本。同時建立可延伸的權限、設備與告警架構，使後續智慧工地與其他 AIoT 情境能沿用既有設計規則。</p>
+            <ul class="checklist">
+              <li>Design System 套用至多項產品，減少重複設計與前端實作成本。</li>
+              <li>降低約 <strong><button type="button" class="peek" data-tip-for="tip-source" aria-describedby="tip-source" aria-expanded="false">30%</button></strong> 開發與迭代成本，建立可延伸的權限、設備管理與警報邏輯架構。</li>
+              <li>後續智慧工地與其他 AIoT 情境專案能沿用既有設計規則。</li>
+            </ul>
           </div>
           <figure class="ph ph--wide" data-name="work-aiot-system.jpg">
             <figcaption class="ph__name">work-aiot-system.jpg</figcaption>
@@ -740,7 +957,10 @@
       <div class="modal__scroll">
         <section class="slide slide--cover">
           <div class="slide__text">
-            <h2 class="modal__title" id="m-forestry-t"><span>社區林業<span class="modal__sub">前後台設計</span></span><span class="pixel-num modal__title-year">2023</span></h2>
+            <h2 class="modal__title" id="m-forestry-t"><span>社區林業<span class="modal__sub">前後台設計<span class="modal__title-year">2023</span></span></span></h2>
+            <div class="modal__foot">
+              <button type="button" class="btn" data-confirm-external="https://communityforestry.forest.gov.tw/">前往站台 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
           </div>
           <figure class="ph ph--wide" data-name="work-forestry-cover.jpg">
             <figcaption class="ph__name">work-forestry-cover.jpg</figcaption>
@@ -784,18 +1004,12 @@
         <section class="slide" hidden>
           <h3 class="case__h">成果｜通過 AA <wbr>無障礙標章</h3>
           <div class="proof" id="proof-forestry">
-            <p class="proof__h">量化成果</p>
             <ul class="proof__nums">
               <li><strong>AA</strong><span>無障礙標章認證</span></li>
             </ul>
-            <p class="proof__h">質化成果</p>
-            <p class="proof__soft">兼顧前台閱讀與後台管理效率</p>
           </div>
           <div class="slide__text">
-            <p class="case__p">網站最終通過 AA 無障礙標章認證，在大量資訊與規範限制下，同時兼顧前台閱讀與後台管理效率。</p>
-            <div class="modal__foot">
-              <button type="button" class="btn" data-confirm-external="https://communityforestry.forest.gov.tw/">前往站台 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            </div>
+            <p class="case__p">網站最終通過 AA 無障礙標章認證。</p>
           </div>
           <figure class="ph ph--wide" data-name="work-forestry-result.jpg">
             <figcaption class="ph__name">work-forestry-result.jpg</figcaption>
@@ -817,7 +1031,7 @@
       <div class="modal__scroll">
         <section class="slide slide--cover">
           <div class="slide__text">
-            <h2 class="modal__title" id="m-nft-t"><span>提升NFT交易信任感<span class="modal__sub">UX研究</span></span><span class="pixel-num modal__title-year">2022</span></h2>
+            <h2 class="modal__title" id="m-nft-t"><span>提升NFT交易信任感<span class="modal__sub">UX研究<span class="modal__title-year">2022</span></span></span></h2>
           </div>
           <figure class="ph ph--wide" data-name="work-nft-cover.jpg">
             <figcaption class="ph__name">work-nft-cover.jpg</figcaption>
@@ -867,8 +1081,8 @@
               <li><strong>2</strong><span>種研究方法並用</span></li>
             </ul>
             <p class="proof__h">質化成果</p>
-            <p class="proof__soft">降低資訊搜尋成本、增加決策依據</p>
-            <p class="proof__soft">設計重點延伸到平台信任與資訊透明度</p>
+            <p class="proof__soft">降低資訊搜尋成本、增加決策依據。</p>
+            <p class="proof__soft">設計重點延伸到平台信任與資訊透明度。</p>
           </div>
           <div class="slide__text">
             <p class="case__p">提出以「降低資訊搜尋成本、增加決策依據」為核心的交易體驗，將設計重點從操作效率延伸至平台信任與資訊透明度。</p>
@@ -893,7 +1107,7 @@
       <div class="modal__scroll">
         <section class="slide slide--cover">
           <div class="slide__text">
-            <h2 class="modal__title" id="m-gian-t"><span>匠家具<span class="modal__sub">品牌前台設計</span></span><span class="pixel-num modal__title-year">2020</span></h2>
+            <h2 class="modal__title" id="m-gian-t"><span>匠家具<span class="modal__sub">品牌前台設計<span class="modal__title-year">2020</span></span></span></h2>
             <div class="modal__foot">
               <button type="button" class="btn" data-confirm-external="https://www.gian-tw.com/about">前往站台 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
@@ -924,8 +1138,8 @@
   <div class="modal modal--confirm" id="m-next" hidden>
     <div class="modal__scrim" data-close></div>
     <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="m-next-t" aria-describedby="m-next-d">
-      <h3 id="m-next-t" class="confirm-box__title">系統訊息</h3>
-      <p id="m-next-d" class="confirm-box__desc">要前往下一個專案嗎？</p>
+      <h3 id="m-next-t" class="confirm-box__title">要前往下一個專案嗎？</h3>
+      <p id="m-next-d" class="confirm-box__desc">接下來是<br /><span class="confirm-box__url" id="nextName"></span></p>
       <div class="confirm-box__actions">
         <button type="button" class="btn" data-close data-focus>取消</button>
         <button type="button" class="btn btn--primary" id="nextGo">確定</button>
@@ -933,11 +1147,46 @@
     </div>
   </div>
 
+  <!-- AIoT 內文底線字點開的補充彈窗 -->
+  <!-- 底線字的提示框：電腦滑到就顯示，手機點一下打開、點旁邊關掉 -->
+  <div class="tip tip--pic" id="tip-tokens" role="tooltip" hidden>
+    <p class="tip__h">色票語意化</p>
+    <figure class="ph ph--wide" data-name="work-aiot-tokens.jpg"><figcaption class="ph__name">work-aiot-tokens.jpg</figcaption><span class="ph__desc">語意化色票</span></figure>
+  </div>
+  <div class="tip tip--pic" id="tip-library" role="tooltip" hidden>
+    <p class="tip__h">元件庫</p>
+    <figure class="ph ph--wide" data-name="work-aiot-components.jpg"><figcaption class="ph__name">work-aiot-components.jpg</figcaption><span class="ph__desc">元件庫</span></figure>
+  </div>
+  <div class="tip" id="tip-core" role="tooltip" hidden>
+    <p class="tip__h">核心流程</p>
+    <div class="track"><ol><li>掃描</li><li>選取</li><li>設定</li><li>套用</li></ol></div>
+  </div>
+  <div class="tip" id="tip-flow" role="tooltip" hidden>
+    <p class="tip__h">新增設備流程</p>
+    <div class="flows">
+      <div class="flow"><p class="flow__h">BEFORE</p><ol><li>新增設備</li><li>掃描</li><li>選取設備</li><li>測試</li><li>成功連線設備</li></ol></div>
+      <div class="flow flow--new"><p class="flow__h">AFTER</p><ol><li>新增設備</li><li class="flow__note">自動掃描</li><li>選取設備</li><li class="flow__note">自動測試</li><li>成功連線設備</li></ol></div>
+    </div>
+  </div>
+  <div class="tip tip--pic" id="tip-rival" role="tooltip" hidden>
+    <p class="tip__h">競品UI</p>
+    <figure class="ph ph--wide ph--phone" data-name="work-aiot-tapo.jpg"><figcaption class="ph__name">work-aiot-tapo.jpg</figcaption><span class="ph__desc">TAPO</span></figure>
+  </div>
+  <div class="tip tip--pic" id="tip-permit" role="tooltip" hidden>
+    <p class="tip__h">權限規劃文件</p>
+    <p>規劃權限與極限案例。</p>
+    <figure class="ph ph--wide" data-name="work-aiot-permission-doc.jpg"><figcaption class="ph__name">work-aiot-permission-doc.jpg</figcaption><span class="ph__desc">權限規劃文件</span></figure>
+  </div>
+  <div class="tip" id="tip-source" role="tooltip" hidden>
+    <p class="tip__h">計算邏輯</p>
+    <p>根據6項產品全部頁面共186頁，共用版位與元件庫省下約50+個頁面的工作量計算而成。</p>
+  </div>
+
   <!-- Email 彈窗：電腦沒有設定郵件程式時，mailto 會沒反應，所以提供三種寄法 -->
   <div class="modal modal--confirm" id="m-mail" hidden>
     <div class="modal__scrim" data-close></div>
     <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="mailTitle">
-      <h3 id="mailTitle" class="confirm-box__title">Email</h3>
+      <h3 id="mailTitle" class="confirm-box__title">寫信給我</h3>
       <p class="confirm-box__desc"><span class="confirm-box__url" id="mailAddr">uuu015119@gmail.com</span></p>
       <div class="confirm-box__actions confirm-box__actions--stack">
         <a class="btn btn--primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=uuu015119@gmail.com" target="_blank" rel="noopener">用 Gmail 寫信</a>
@@ -962,15 +1211,15 @@
   <div class="modal modal--confirm" id="m-photo" hidden>
     <div class="modal__scrim" data-close></div>
     <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="m-photo-t" aria-describedby="m-photo-d">
-      <h3 id="m-photo-t" class="confirm-box__title">系統訊息</h3>
-      <p id="m-photo-d" class="confirm-box__desc">帥哥的照片不能關掉!</p>
+      <h3 id="m-photo-t" class="confirm-box__title">帥哥的照片不能關掉!</h3>
+      <p id="m-photo-d" class="confirm-box__desc">不過可以按「－」縮小。</p>
       <div class="confirm-box__actions">
         <button type="button" class="btn btn--primary" data-close data-focus>確認</button>
       </div>
     </div>
   </div>
 
-  <script src="i18n-en.js?v=59"></script>
+  <script src="i18n-en.js?v=79"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1007,9 +1256,9 @@
         var key = zh.trim();
         return lang === 'en' ? zh.replace(key, function () { return EN[key]; }) : zh;
       }
-      // 手機版內文只在詞和詞之間換行：在詞的交界放看不見的換行點（ZWSP），搭配 CSS 的 keep-all
-      var SOFT = '.modal :is(.case__p, .step__body p, .checklist li, .job__list li, .slide--text p, .proj__name, .asks p):not(.how--chat *)';
-      var KEEP = /監控|優化|投顧|涵蓋|下單|用戶|色票|語意化|元件庫|儀表板|前後台|前後端|後台|權限|層級|架構|不同|步驟|整併|同意書|埋點|客服|點擊|產品設計者|韌體|工程端|操作者|接觸到|不屬於|不只是|頁面|聊天室|而非|新功能|無障礙|標章|分層|元件化|競品|門檻|開戶率|使用率|證券|具備|具體化|上下游|建置|即時|維運|新需求|動線|並與|並主導|您覺得|為甚麼|上下班/g;
+      // 專案列表與價值觀對焦只在詞和詞之間換行：在詞的交界放看不見的換行點（ZWSP），搭配 CSS 的 keep-all；內頁內文填滿寬度，不用這個
+      var SOFT = '.modal :is(.proj__name, .asks p, .duo__t, .steps__note)';
+      var KEEP = /跨平台|需求模糊|啟動成本|規格書|易用性|啟動|應用程式|監控|優化|投顧|涵蓋|下單|用戶|色票|語意化|元件庫|儀表板|前後台|前後端|後台|權限|層級|架構|不同|步驟|整併|同意書|埋點|客服|點擊|產品設計者|韌體|工程端|操作者|接觸到|不屬於|不只是|頁面|聊天室|而非|新功能|無障礙|標章|分層|元件化|競品|門檻|開戶率|使用率|證券|具備|具體化|上下游|建置|即時|維運|新需求|動線|並與|並主導|您覺得|為甚麼|上下班/g;
       var segmenter = window.Intl && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
       function softBreaks(text) {
         if (!segmenter) return text;
@@ -1021,6 +1270,13 @@
         text.replace(KEEP, function (word, at) { for (var i = 1; i < word.length; i++) delete cuts[at + i]; return word; });
         return Array.from({ length: text.length }, function (_, i) { return (cuts[i] ? '\u200B' : '') + text[i]; }).join('');
       }
+      // 內文照字數自然換行：標點前後也能換（不避頭尾），中文和英數之間不留空格，全站才一致。只動顯示，不動原文
+      var BODY = '.modal :is(.case__p, .step__body p, .checklist li, .job__list li, .duo__p, .work__intro, .how p:not([class]), .team dd, .confirm-box__desc), .tip p';
+      function plainWrap(text) {
+        return text.replace(/([\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]) +/g, '$1').replace(/(^|[^: ]) +(?=[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef])/g, '$1')
+          .replace(/(.)(?=[，。、：；！？）」])(?!。$)/g, '$1\u200B').replace(/[（「]/g, '$&\u200B')
+          .replace(/→ +/g, '→').replace(/UI\/UX設計/g, 'UI/UX\u2060設\u2060計');   // 流程箭頭兩邊不留空格；UI/UX設計 不拆成兩行
+      }
       function translate(scope) {
         var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT), node;
         while ((node = walker.nextNode())) {
@@ -1028,7 +1284,7 @@
           var zh = originalText(node);
           if (!Object.prototype.hasOwnProperty.call(EN, zh.trim())) continue;
           zhText.set(node, zh);
-          node.nodeValue = lang === 'zh' && node.parentNode.closest(SOFT) ? softBreaks(zh) : toLang(zh);
+          node.nodeValue = lang === 'zh' && node.parentNode.closest(SOFT) ? softBreaks(zh) : lang === 'zh' && node.parentNode.closest(BODY) ? plainWrap(zh) : toLang(zh);
         }
         [scope].concat(Array.prototype.slice.call(scope.querySelectorAll('[data-tip], [aria-label], [alt]'))).forEach(function (el) {
           ['data-tip', 'aria-label', 'alt'].forEach(function (name) {
@@ -1216,6 +1472,8 @@
               ph.appendChild(img);
               translate(ph);
               ph.classList.add('has-img');
+              // 內頁的 UI 圖可以放大；使用者的照片、結尾頁的卡片和提示框裡的圖不行
+              if (/^work-/.test(ph.dataset.name) && ph.closest('.modal--deck') && !ph.closest('.slide--end, button')) addZoom(ph, img);
             };
             img.onerror = function () { next(i + 1); };
             img.src = urls[i];
@@ -1224,17 +1482,140 @@
       }
       fillImages(document.querySelector('.dash'));
 
-      // 對話泡泡打字機：每個泡泡只在第一次看到時打一次。還沒打出來的字先佔位，泡泡大小不會跳動
+      // UI 圖放大：電腦在框內放大，拖曳移動、再點一次還原；手機的框太小，改成全螢幕，雙指縮放或點兩下
+      var zoomed = null, viewer = null;
+      var narrow = window.matchMedia('(max-width: 960px)');
+      function zoomer(box, img) {
+        var z = {
+          s: 1, x: 0, y: 0,
+          draw: function () {
+            var fit = Math.min(box.clientWidth / img.naturalWidth, box.clientHeight / img.naturalHeight) * z.s;
+            var mx = Math.max(0, (img.naturalWidth * fit - box.clientWidth) / 2), my = Math.max(0, (img.naturalHeight * fit - box.clientHeight) / 2);
+            z.x = Math.max(-mx, Math.min(mx, z.x));   // 圖不會被拖到框外
+            z.y = Math.max(-my, Math.min(my, z.y));
+            img.style.transform = z.s === 1 ? '' : 'translate(' + z.x + 'px, ' + z.y + 'px) scale(' + z.s + ')';
+          },
+          // 放大時手指或滑鼠指著的那一點不動
+          to: function (s, clientX, clientY) {
+            var b = box.getBoundingClientRect(), px = clientX - b.left - b.width / 2, py = clientY - b.top - b.height / 2;
+            z.x = px - (px - z.x) * s / z.s;
+            z.y = py - (py - z.y) * s / z.s;
+            z.s = s;
+            z.draw();
+          },
+          move: function (dx, dy) { z.x += dx; z.y += dy; z.draw(); },
+          reset: function () { z.s = 1; z.x = z.y = 0; z.draw(); }
+        };
+        return z;
+      }
+      function addZoom(ph, img) {
+        var z = zoomer(ph, img), btn = document.createElement('button'), drag = null, moved = false;
+        btn.type = 'button';
+        btn.className = 'ph__zoom';
+        function label(on) {
+          btn.setAttribute('aria-label', on ? '還原圖片' : '放大圖片');
+          btn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-zoom-' + (on ? 'out' : 'in') + '"/></svg>';
+          zhAttr.delete(btn);
+          translate(btn);
+        }
+        label(false);
+        img.draggable = false;
+        ph.classList.add('can-zoom');
+        ph.appendChild(btn);
+        ph.addEventListener('click', function (e) {
+          if (moved) { moved = false; return; }
+          if (narrow.matches) { openViewer(img, btn); return; }
+          if (zoomed && zoomed.ph === ph) { resetZoom(); return; }
+          resetZoom();
+          var b = ph.getBoundingClientRect(), mid = btn.contains(e.target);
+          var full = 1 / Math.min(b.width / img.naturalWidth, b.height / img.naturalHeight);   // 圖的原始大小
+          z.to(Math.max(2, Math.min(4, full)), mid ? b.left + b.width / 2 : e.clientX, mid ? b.top + b.height / 2 : e.clientY);
+          ph.classList.add('is-zoomed');
+          label(true);
+          zoomed = { ph: ph, off: function () { z.reset(); ph.classList.remove('is-zoomed'); label(false); } };
+        });
+        ph.addEventListener('pointerdown', function (e) {
+          moved = false;
+          if (e.button || !zoomed || zoomed.ph !== ph || btn.contains(e.target)) return;
+          drag = { x: e.clientX, y: e.clientY };
+          ph.setPointerCapture(e.pointerId);
+        });
+        ph.addEventListener('pointermove', function (e) {
+          if (!drag) return;
+          var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+          if (!moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+          moved = true;
+          drag = { x: e.clientX, y: e.clientY };
+          z.move(dx, dy);
+        });
+        ['pointerup', 'pointercancel'].forEach(function (name) { ph.addEventListener(name, function () { drag = null; }); });
+      }
+      function resetZoom() { if (zoomed) { var z = zoomed; zoomed = null; z.off(); } }
+      document.addEventListener('click', function (e) { if (zoomed && !zoomed.ph.contains(e.target) && e.target.closest('button, select')) resetZoom(); });
+      window.addEventListener('resize', resetZoom);
+
+      function openViewer(src, back) {
+        var box = document.createElement('div'), img = src.cloneNode(), x = document.createElement('button');
+        var z = zoomer(box, img), fingers = new Map(), tap = null, start = null;
+        box.className = 'viewer';
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.setAttribute('aria-label', src.alt);
+        img.removeAttribute('style');
+        x.type = 'button';
+        x.className = 'btn-icon viewer__close';
+        x.setAttribute('aria-label', '關閉');
+        x.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>';
+        translate(x);
+        x.addEventListener('click', function () { viewer.close(); });
+        function pair() {
+          var p = Array.from(fingers.values());
+          return { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2, d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1 };
+        }
+        box.addEventListener('pointerdown', function (e) {
+          if (x.contains(e.target)) return;
+          fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          start = fingers.size === 1 ? { x: e.clientX, y: e.clientY, at: Date.now() } : null;
+        });
+        box.addEventListener('pointermove', function (e) {
+          var was = fingers.get(e.pointerId);
+          if (!was) return;
+          var two = fingers.size === 2 ? pair() : null;
+          fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (two) {
+            var now = pair();
+            z.move(now.x - two.x, now.y - two.y);
+            z.to(Math.max(1, Math.min(6, z.s * now.d / two.d)), now.x, now.y);
+          } else if (fingers.size === 1) z.move(e.clientX - was.x, e.clientY - was.y);
+        });
+        box.addEventListener('pointerup', function (e) {
+          fingers.delete(e.pointerId);
+          if (!start || Date.now() - start.at > 300 || Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10) { tap = null; return; }
+          if (tap && Date.now() - tap < 350) { tap = null; if (z.s > 1) z.reset(); else z.to(2.5, e.clientX, e.clientY); }
+          else tap = Date.now();
+        });
+        box.addEventListener('pointercancel', function (e) { fingers.delete(e.pointerId); });
+        window.addEventListener('resize', z.reset);
+        box.append(img, x);
+        document.body.appendChild(box);
+        x.focus();
+        viewer = { close: function () { window.removeEventListener('resize', z.reset); box.remove(); viewer = null; back.focus(); } };
+      }
+
+      // 對話泡泡打字機：每個泡泡只在第一次看到時打一次。整句一開始就排好，沒打到的字只是看不見；
+      // 全部包在同一個 span、游標不佔位置，所以泡泡大小和換行從頭到尾都不會動
       var typing = null;
       function typeBubble(p) {
         if (p.dataset.typed || reduceMotion.matches) return;
         p.dataset.typed = '1';
-        var node = p.firstChild, chars = Array.from(node.nodeValue), at = 0;
-        var caret = document.createElement('i'), rest = document.createElement('span'), shown = document.createTextNode('');
+        var node = p.firstChild, chars = node.nodeValue.match(/!?\([^)]*\)|[^]/gu), at = 0;   // 顏文字當成一個字一起出現，拆開打字距會跳
+        var line = document.createElement('span'), caret = document.createElement('i'), rest = document.createElement('span'), shown = document.createTextNode('');
         caret.className = 'say__caret';
         rest.className = 'say__rest';
         rest.textContent = node.nodeValue;
-        p.replaceChildren(shown, caret, rest);
+        line.append(shown, rest);
+        rest.before(caret);
+        p.replaceChildren(line);
         var step = Math.min(37, 1730 / chars.length);   // 長句（英文）也在 1.7 秒內打完
         var timer = window.setTimeout(function () {
           timer = window.setInterval(function () {
@@ -1253,13 +1634,68 @@
         typing = finish;
       }
 
+      // 提示框：一次只開一個，不跟著滑鼠；預設在文字上方，上方放不下（例如大張圖片）才改到下方
+      var tip = null;
+      function hideTip() {
+        if (!tip) return;
+        if (tip.box.id) tip.box.hidden = true;
+        else tip.box.remove();   // 首頁卡片用的是複製品
+        if (tip.anchor.hasAttribute('aria-expanded')) tip.anchor.setAttribute('aria-expanded', 'false');
+        tip = null;
+      }
+      function showTip(anchor, box, side) {
+        if (tip && tip.anchor === anchor) return;
+        hideTip();
+        tip = { anchor: anchor, box: box };
+        box.hidden = false;
+        fillImages(box);
+        if (anchor.hasAttribute('aria-expanded')) anchor.setAttribute('aria-expanded', 'true');
+        var gap = side ? 20 : 10, edge = 12, W = document.documentElement.clientWidth, H = window.innerHeight;
+        var a = anchor.getBoundingClientRect(), x, y;
+        box.style.maxWidth = side === 'left' ? a.left - gap - edge + 'px' : '';
+        var pic = box.querySelector('.ph');
+        if (pic) {   // 上方空間不太夠時，圖片等比縮小到剛好放得下；連縮小都看不清楚才會改到下方
+          pic.style.width = '';
+          var fit = pic.offsetHeight + a.top - gap - edge - box.offsetHeight - 4;
+          if (fit >= (pic.offsetHeight > pic.offsetWidth ? 240 : 150) && fit < pic.offsetHeight) pic.style.width = Math.floor(fit * pic.offsetWidth / pic.offsetHeight) + 'px';
+        }
+        var w = box.offsetWidth, h = box.offsetHeight;
+        function clamp(v, max) { return Math.max(edge, Math.min(v, max - edge)); }
+        if (side === 'left') {
+          x = a.left - gap - w;
+          y = clamp(a.top + (a.height - h) / 2, H - h);
+          box.style.setProperty('--tail', a.top + a.height / 2 - y + 'px');
+        } else {
+          x = clamp(a.left + (a.width - w) / 2, W - w);
+          y = a.top - gap - h;
+          if (y < edge && !side) y = Math.max(edge, Math.min(a.bottom + gap, H - edge - h));
+          box.style.setProperty('--tail', a.left + a.width / 2 - x + 'px');
+        }
+        box.style.left = Math.round(x) + 'px';
+        box.style.top = Math.round(y) + 'px';
+      }
+
       // 簡報式內頁：一個 .slide 一頁；目錄取自各頁 h3「｜」前的段落名，data-star 會加上 S / T / A / R
+      // 第一次打開內頁時，在手機的上一頁 / 下一頁旁邊提示可以左右滑；看過就不再出現
+      var swipeHint = null;
+      function hideSwipeHint() { if (swipeHint) { swipeHint.remove(); swipeHint = null; } }
+      function showSwipeHint(foot) {
+        try { if (localStorage.getItem('umin-swipe-hint')) return; localStorage.setItem('umin-swipe-hint', '1'); } catch (e) { return; }
+        swipeHint = document.createElement('p');
+        swipeHint.className = 'deck__hint';
+        swipeHint.setAttribute('role', 'status');
+        swipeHint.textContent = '左右滑可以換頁';
+        translate(swipeHint);
+        foot.insertBefore(swipeHint, foot.querySelector('.deck__prev'));
+        setTimeout(hideSwipeHint, 6000);
+      }
       function setupDeck(m) {
         var slides = Array.prototype.slice.call(m.querySelectorAll('.slide'));
         var scroll = m.querySelector('.modal__scroll');
         var toc = document.createElement('nav'), foot = document.createElement('div');
-        var chapters = [], current = 0;
+        var chapters = [], current = 0, menu = null;
         var hasEnd = !!m.querySelector('.slide--end');
+        var onward = m.getAttribute('data-next');   // 沒有結尾頁、但最後一頁接到專案的（關於我）
         toc.className = 'deck__toc';
         toc.setAttribute('aria-label', '目錄');
         slides.forEach(function (slide, i) {
@@ -1278,9 +1714,13 @@
             btn.appendChild(letter);
           }
           btn.appendChild(document.createElement('span')).textContent = name;
-          btn.addEventListener('click', function () { go(i); });
+          btn.addEventListener('click', function () {
+            if (menu && menu.btn === btn) setMenu(menu.hidden);   // 有小目錄的段落：先選要看哪一頁
+            else go(i);
+          });
+          if (slide.dataset.nav) addMenu(btn, name);
           // 成果頁的 .proof 是滑到 R 時跳出的數據卡（只有桌機），移到目錄按鈕旁邊
-          var proof = slide.querySelector('.proof');
+          var proof = slides.filter(function (s) { var t = s.querySelector('.case__h'); return t && t.dataset.zh.split('｜')[0] === name; }).map(function (s) { return s.querySelector('.proof'); }).filter(Boolean)[0];   // 不一定在該段第一頁（AIoT 的成果前面是協作）
           if (proof) {
             var hold = document.createElement('div');
             hold.className = 'deck__hold';
@@ -1288,9 +1728,42 @@
             hold.appendChild(btn);
             hold.appendChild(proof);
             toc.appendChild(hold);
-          } else toc.appendChild(btn);
+          } else if (!btn.parentNode) toc.appendChild(btn);
           chapters.push({ name: name, start: i, btn: btn });
         });
+
+        // 段落裡的頁有 data-nav 時，點目錄會展開小目錄，選了才跳過去
+        function addMenu(btn, name) {
+          var hold = document.createElement('div');
+          hold.className = 'deck__hold';
+          menu = document.createElement('div');
+          menu.className = 'deck__menu';
+          menu.id = m.id + '-menu';
+          menu.hidden = true;
+          menu.btn = btn;
+          slides.forEach(function (slide, n) {
+            var h = slide.querySelector('.case__h');
+            if (!slide.dataset.nav || h.dataset.zh.split('｜')[0] !== name) return;
+            var item = document.createElement('button');
+            item.type = 'button';
+            item.textContent = slide.dataset.nav;
+            item.page = n;
+            item.addEventListener('click', function () { go(n); btn.focus(); });
+            menu.appendChild(item);
+          });
+          menu.style.setProperty('--rows', Math.ceil(menu.children.length / 2));   // 兩欄，由上往下讀
+          btn.setAttribute('aria-expanded', 'false');
+          btn.setAttribute('aria-controls', menu.id);
+          btn.insertAdjacentHTML('beforeend', '<svg class="ico deck__caret" aria-hidden="true"><use href="#i-arrow"/></svg>');
+          hold.append(btn, menu);
+          toc.appendChild(hold);
+          m.addEventListener('pointerdown', function (e) { if (!hold.contains(e.target)) setMenu(false); }, true);
+        }
+        function setMenu(on) {
+          if (!menu) return;
+          menu.hidden = !on;
+          menu.btn.setAttribute('aria-expanded', String(on));
+        }
 
         foot.className = 'deck__foot';
         foot.innerHTML = '<span class="pixel-num deck__count" role="status"></span>' +
@@ -1304,12 +1777,7 @@
           else m.querySelector('.modal__name').insertAdjacentElement('afterend', toc);
         }
         placeToc();
-        wide.addEventListener('change', function () {
-          placeToc();
-          if (!m.classList.contains('is-open')) return;
-          foot.hidden = slides.length === 1 && !m.prevDeck;
-          go(current);   // 手機轉橫、視窗拉寬時停在同一段
-        });
+        wide.addEventListener('change', placeToc);
         var count = foot.querySelector('.deck__count');
         var prev = foot.querySelector('.deck__prev'), next = foot.querySelector('.deck__next');
         prev.addEventListener('click', function () { backward(); });
@@ -1324,67 +1792,36 @@
         function forward() {
           if (current < slides.length - 1) go(current + 1);
           else {
-            var more = slides[current].querySelector('.slide__next');
+            var more = onward ? document.querySelector('.dash [data-modal="' + onward + '"]') : slides[current].querySelector('.slide__next');
             if (!more) return;
             nextCard = more;
+            var ask = document.getElementById('m-next-t');
+            ask.textContent = m.getAttribute('data-next-ask') || '要前往下一個專案嗎？';
+            translate(ask);
+            document.getElementById('nextName').textContent = document.querySelector('#' + more.getAttribute('data-modal') + ' .modal__title > span').firstChild.nodeValue;
             openModal('m-next');
           }
         }
 
-        // 手機（≤960px）：不分頁，整個專案一直往下滑；目錄變成跳到該段的捷徑
-        function flow() { return !wide.matches; }
-        slides.forEach(function (slide, n) {
-          var h = slide.querySelector('.case__h'), before = n && slides[n - 1].querySelector('.case__h');
-          slide.classList.toggle('slide--cont', !!(h && before && h.dataset.zh === before.dataset.zh));   // 同一段的下一個步驟，標題不重複
-        });
-        var seen = new IntersectionObserver(function (entries) {
-          if (!m.classList.contains('is-flow')) return;
-          entries.forEach(function (en) {
-            if (!en.isIntersecting) return;
-            var slide = en.target.closest('.slide');
-            if (slide.classList.contains('is-seen')) return;
-            slide.classList.add('is-seen');   // 滑到才開始跑這段的動畫
-            var bubble = slide.querySelector('.say__bubble');
-            if (bubble) { if (typing) typing(); typeBubble(bubble); }
-          });
-        }, { root: scroll, rootMargin: '0px 0px -25% 0px' });
-        slides.forEach(function (slide) { seen.observe(slide.querySelector('.how, .chat__sign') || slide); });
-        function markChapter() {
-          var line = scroll.getBoundingClientRect().top + scroll.clientHeight * 0.35, at = 0;
-          slides.forEach(function (slide, n) { if (slide.getBoundingClientRect().top <= line) at = n; });
-          if (scroll.scrollTop > 0 && scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 4) at = slides.length - 1;
-          current = at;
-          markTab();
-        }
-        scroll.addEventListener('scroll', function () { if (m.classList.contains('is-flow') && flow()) markChapter(); }, { passive: true });
-        function markTab() {
-          chapters.forEach(function (c, n) {
-            var end = n + 1 < chapters.length ? chapters[n + 1].start : slides.length - (hasEnd ? 1 : 0);
-            if (current >= c.start && current < end) c.btn.setAttribute('aria-current', 'true');
-            else c.btn.removeAttribute('aria-current');
-          });
-        }
-        function flowTo(i, smooth) {
-          slides.forEach(function (slide) { slide.hidden = false; });
-          foot.hidden = true;
-          var top = i === 0 ? 0 : slides[i].getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop;
-          scroll.scrollTo({ top: top, behavior: smooth && !reduceMotion.matches ? 'smooth' : 'instant' });
-          markChapter();
-        }
         function go(i) {
-          m.classList.toggle('is-flow', flow());
-          if (flow()) { flowTo(i, true); return; }
           var focused = document.activeElement;
+          hideTip();
+          resetZoom();
           current = Math.max(0, Math.min(slides.length - 1, i));
           slides.forEach(function (slide, n) { slide.hidden = n !== current; });
           scroll.scrollTop = 0;
+          setMenu(false);
+          if (menu) Array.prototype.forEach.call(menu.children, function (item) {
+            if (item.page === current) item.setAttribute('aria-current', 'page');
+            else item.removeAttribute('aria-current');
+          });
           if (typing) typing();
           var bubble = slides[current].querySelector('.say__bubble');
           if (bubble) typeBubble(bubble);
           count.textContent = (current + 1) + ' / ' + slides.length;
           prev.disabled = current === 0 && !m.prevDeck;
-          next.disabled = current === slides.length - 1 && !hasEnd;
-          nextLabel.textContent = current === slides.length - 1 && hasEnd ? '下一個專案' : '下一頁';
+          next.disabled = current === slides.length - 1 && !hasEnd && !onward;
+          nextLabel.textContent = current < slides.length - 1 ? '下一頁' : onward ? m.getAttribute('data-next-label') : hasEnd ? '下一個專案' : '下一頁';
           translate(nextLabel);
           // 焦點所在的按鈕被停用、或跟著上一頁被藏起來時，移到可用的翻頁鈕，才能繼續用鍵盤操作
           if (focused === document.body || focused.disabled || focused.closest('[hidden]')) (next.hidden || next.disabled ? prev : next).focus();
@@ -1394,22 +1831,42 @@
             else c.btn.removeAttribute('aria-current');
           });
         }
+        // 手機左右滑換頁，跟按上一頁 / 下一頁一樣。照片上的橫拖是畫辨識框；螢幕最邊緣留給瀏覽器的返回手勢
+        var from = null;
+        scroll.addEventListener('touchstart', function (e) {
+          var t = e.touches[0];
+          from = e.touches.length === 1 && !wide.matches && !e.target.closest('.ph--draw.has-img') && t.clientX > 24 && t.clientX < window.innerWidth - 24 ? { x: t.clientX, y: t.clientY, at: Date.now() } : null;
+        }, { passive: true });
+        scroll.addEventListener('touchcancel', function () { from = null; });
+        scroll.addEventListener('touchend', function (e) {
+          if (!from) return;
+          var t = e.changedTouches[0], dx = t.clientX - from.x, dy = t.clientY - from.y, quick = Date.now() - from.at < 800;
+          from = null;
+          if (!quick || Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+          hideSwipeHint();
+          if (dx < 0) forward(); else backward();
+        });
+        foot.addEventListener('click', hideSwipeHint);
         translate(toc);
         translate(foot);
         m.deck = {
           // back = 從下一個專案退回來，停在最後一頁
           open: function (back) {
-            slides.forEach(function (slide) { slide.classList.remove('is-seen'); });
-            m.classList.toggle('is-flow', flow());
-            if (flow()) { flowTo(0); m.querySelector('.modal__close').focus({ preventScroll: true }); return; }
             foot.hidden = slides.length === 1 && !m.prevDeck;   // 只有一頁、也不是翻過來的，就不需要翻頁列
             next.hidden = slides.length === 1;
             go(back ? slides.length - 1 : 0);
             (foot.hidden ? m.querySelector('.modal__close') : next.hidden ? prev : next).focus();
+            if (!wide.matches && slides.length > 1) showSwipeHint(foot);
+          },
+          // Esc 先收起小目錄，再按一次才關頁面
+          closeMenu: function () {
+            if (!menu || menu.hidden) return false;
+            setMenu(false);
+            menu.btn.focus();
+            return true;
           },
           // 簡報筆送出的是 PageUp / PageDown
           key: function (key, held) {
-            if (m.classList.contains('is-flow')) return false;   // 讓瀏覽器自己捲
             if (key === 'ArrowRight' || key === 'PageDown') { if (!held || current < slides.length - 1) forward(); }   // 按住不放不會衝進下一個專案
             else if (key === 'ArrowLeft' || key === 'PageUp') { if (!held || current > 0) backward(); }
             else if (key === 'Home') go(0);
@@ -1420,6 +1877,86 @@
         };
       }
       Array.prototype.forEach.call(document.querySelectorAll('.modal--deck'), setupDeck);
+
+      // 同一頁裡切換畫面（Dark / Light、桌面 / 手機…）。一頁有好幾個功能（.feat）時，各組 .views 只管自己的那一項
+      function scopeOf(box) {
+        var slide = box.closest('.slide'), feats = slide.querySelectorAll('.feat');
+        return feats[Array.prototype.indexOf.call(slide.querySelectorAll('.views'), box)] || slide;
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('.seg'), function (seg) {
+        var box = seg.closest('.views');
+        var tabs = Array.prototype.slice.call(seg.children), panes = box.querySelectorAll('.view');
+        var notes = scopeOf(box).querySelectorAll('.view__note');   // 左欄跟著畫面切換的說明
+        var picks = seg.parentNode.querySelectorAll('.pick');   // 手機版的下拉選單，一個畫面一組
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () {
+            tabs.forEach(function (t, n) { t.setAttribute('aria-pressed', String(n === i)); panes[n].hidden = n !== i; if (notes[n]) notes[n].hidden = n !== i; if (picks[n]) picks[n].hidden = n !== i; });
+          });
+        });
+        // 側選單：每一項對應右邊同一組裡的一張圖
+        Array.prototype.forEach.call(scopeOf(box).querySelectorAll('.sidemenu'), function (menu, m) {
+          var items = Array.prototype.slice.call(menu.children), pics = panes[m].children;
+          var pick = picks[m].querySelector('select');   // 手機版改用下拉選單，跟側選單同步
+          function show(i) {
+            items.forEach(function (t, n) { t.setAttribute('aria-pressed', String(n === i)); pics[n].hidden = n !== i; });
+            pick.selectedIndex = i;
+          }
+          items.forEach(function (item, i) { item.addEventListener('click', function () { show(i); }); });
+          pick.addEventListener('change', function () { show(pick.selectedIndex); });
+        });
+      });
+      // 設計亮點、既有產品優化：左邊選功能，展開它的說明，右邊換成它的畫面；手機用下拉選單選
+      Array.prototype.forEach.call(document.querySelectorAll('.slide--menu'), function (slide) {
+        var feats = slide.querySelectorAll('.feat'), boxes = slide.querySelectorAll('.views'), pick = slide.querySelector('.pick--feat select');
+        function show(i) {
+          Array.prototype.forEach.call(feats, function (f, n) {
+            f.classList.toggle('is-on', n === i);
+            f.firstElementChild.setAttribute('aria-expanded', String(n === i));
+            boxes[n].hidden = n !== i;
+          });
+          pick.selectedIndex = i;
+        }
+        Array.prototype.forEach.call(feats, function (f, i) { f.firstElementChild.addEventListener('click', function () { show(i); }); });
+        pick.addEventListener('change', function () { show(pick.selectedIndex); });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-tip-for]'), function (b) {
+        var box = document.getElementById(b.getAttribute('data-tip-for')), touch = false;
+        b.addEventListener('pointerdown', function (e) { touch = e.pointerType !== 'mouse'; });
+        b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') showTip(b, box); });
+        b.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hideTip(); });
+        b.addEventListener('focus', function () { if (b.matches(':focus-visible')) showTip(b, box); });
+        b.addEventListener('blur', hideTip);
+        b.addEventListener('click', function () {   // 手機：點一下打開，再點一下或點旁邊關掉
+          if (touch && tip && tip.anchor === b) hideTip();
+          else showTip(b, box);
+        });
+      });
+      document.addEventListener('pointerdown', function (e) { if (tip && !tip.anchor.contains(e.target) && !tip.box.contains(e.target)) hideTip(); }, true);
+      document.addEventListener('scroll', function (e) { if (tip && !tip.box.contains(e.target)) hideTip(); }, true);
+      window.addEventListener('resize', hideTip);
+
+      // 首頁卡片：滑到時在卡片外面顯示成果（內容取自內頁成果頁的 .proof）。大卡放左邊、小卡放上方，不會蓋到卡片
+      var canHover = window.matchMedia('(hover: hover) and (min-width: 961px)');
+      Array.prototype.forEach.call(document.querySelectorAll('.dash .tile'), function (card) {
+        var proof = document.querySelector('#' + card.getAttribute('data-modal') + ' .proof');
+        if (!proof) return;
+        var side = card.classList.contains('tile--wide') ? 'left' : 'top';
+        card.setAttribute('aria-describedby', proof.id);
+        function show() {
+          if (!canHover.matches || anyModalOpen()) return;
+          var box = proof.cloneNode(true);   // 每次重新複製，語言才會跟著切換
+          box.removeAttribute('id');
+          box.className = 'proof proof--card proof--' + side;
+          box.setAttribute('aria-hidden', 'true');
+          document.body.appendChild(box);
+          showTip(card, box, side);
+        }
+        card.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(); });
+        card.addEventListener('pointerleave', hideTip);
+        card.addEventListener('focus', function () { if (card.matches(':focus-visible')) show(); });
+        card.addEventListener('blur', hideTip);
+        card.addEventListener('click', hideTip);
+      });
 
       function anyModalOpen() { return !!document.querySelector('.modal.is-open'); }
       var lockedY = 0;
@@ -1485,6 +2022,7 @@
       function openModal(id, back, opener) {
         var m = document.getElementById(id);
         if (!m) return;
+        hideTip();
         var from = m.deck && document.querySelector('.modal--deck.is-open');
         window.clearTimeout(m.hideTimer);
         if (m.endDissolve) m.endDissolve();
@@ -1508,13 +2046,14 @@
         if (m.deck) m.deck.open(back);
         else if (closeBtn) closeBtn.focus();
       }
-      // 辨識框出現後就一直在，翻頁再回來也不重播；關閉彈窗才重新開始
-      document.querySelector('.detect').addEventListener('animationend', function () { this.closest('.modal').classList.add('is-lit'); });
       function closeModal(m) {
         if (!m.classList.contains('is-open')) return;
         var full = !m.classList.contains('modal--confirm');
+        hideTip();
+        resetZoom();
         if (m.endDissolve) m.endDissolve();
-        m.classList.remove('is-open', 'is-lit');
+        m.classList.remove('is-open');
+        Array.prototype.forEach.call(m.querySelectorAll('.detect'), function (box) { box.remove(); });
         if (typing && m.deck) typing();
         if (full) scramble();   // 關閉滿版彈窗回首頁時重跑
         if (full) m.hidden = true;   // 滿版彈窗直接關掉；小彈窗淡出
@@ -1567,7 +2106,7 @@
       }
       winEl.addEventListener('pointerdown', function (e) {
         if (e.button || drag || e.target.closest('button')) return;
-        if (!e.target.closest(e.pointerType === 'mouse' ? '.win__bar, .win__photo' : '.win__bar')) return;
+        if (!e.target.closest('.win__bar')) return;
         if (homing) { window.clearTimeout(homing); homing = 0; dockWin(); }
         var area = document.querySelector('.dash').getBoundingClientRect(), box = dock.getBoundingClientRect();
         drag = {
@@ -1604,6 +2143,53 @@
       }
       winEl.addEventListener('pointerup', endDrag);
       winEl.addEventListener('pointercancel', endDrag);
+
+      // 影像辨識框：在有我照片的地方拖曳就畫出來，大小照拖曳範圍，再畫一次會取代舊的
+      Array.prototype.forEach.call(document.querySelectorAll('.win__photo .ph, .ph--photo'), function (photo) {
+        var draw = null;
+        photo.classList.add('ph--draw');
+        photo.addEventListener('dragstart', function (e) { e.preventDefault(); });
+        photo.addEventListener('pointerdown', function (e) {
+          if (e.button || draw || !photo.classList.contains('has-img')) return;
+          draw = { id: e.pointerId, x: e.clientX, y: e.clientY, box: null };
+          photo.setPointerCapture(e.pointerId);
+        });
+        photo.addEventListener('pointermove', function (e) {
+          if (!draw || e.pointerId !== draw.id) return;
+          if (!draw.box) {
+            if (Math.hypot(e.clientX - draw.x, e.clientY - draw.y) < 8) return;   // 只是點一下，不畫也不清掉舊的
+            var old = photo.querySelector('.detect');
+            if (old) old.remove();
+            draw.box = document.createElement('span');
+            draw.box.className = 'detect';
+            draw.box.setAttribute('aria-hidden', 'true');
+            draw.box.innerHTML = '<span class="detect__tag">Designer:umin</span>';
+            photo.appendChild(draw.box);
+            photo.classList.add('is-drawing');
+          }
+          var area = photo.getBoundingClientRect(), left = area.left + photo.clientLeft, top = area.top + photo.clientTop;
+          var w = photo.clientWidth, h = photo.clientHeight, tag = draw.box.firstChild;
+          function inside(v, max) { return Math.max(0, Math.min(max, v)); }
+          var x1 = inside(draw.x - left, w), x2 = inside(e.clientX - left, w), y1 = inside(draw.y - top, h), y2 = inside(e.clientY - top, h);
+          var x = Math.min(x1, x2), y = Math.min(y1, y2), right = Math.max(x1, x2), bottom = Math.max(y1, y2);
+          // 用百分比，照片縮放時框會跟著
+          draw.box.style.left = x / w * 100 + '%';
+          draw.box.style.top = y / h * 100 + '%';
+          draw.box.style.width = (right - x) / w * 100 + '%';
+          draw.box.style.height = (bottom - y) / h * 100 + '%';
+          // 標籤預設在左下；靠近照片邊緣時換邊，才不會被切掉
+          draw.box.classList.toggle('detect--up', bottom + tag.offsetHeight > h);
+          draw.box.classList.toggle('detect--in', bottom + tag.offsetHeight > h && y < tag.offsetHeight);
+          draw.box.classList.toggle('detect--end', x + tag.offsetWidth > w);
+        });
+        function stop(e) {
+          if (!draw || e.pointerId !== draw.id) return;
+          draw = null;
+          photo.classList.remove('is-drawing');
+        }
+        photo.addEventListener('pointerup', stop);
+        photo.addEventListener('pointercancel', stop);
+      });
       document.addEventListener('visibilitychange', function () { if (document.hidden) dockWin(); });   // 開了別的分頁再回來
       var winW = window.innerWidth;
       window.addEventListener('resize', function () { if (window.innerWidth !== winW) { winW = window.innerWidth; dockWin(); } });
@@ -1613,6 +2199,7 @@
       Array.prototype.forEach.call(document.querySelectorAll('[data-confirm-external]'), function (el) {
         el.addEventListener('click', function () {
           var url = el.getAttribute('data-confirm-external');
+          if (el.dataset.storeAndroid && /Android/i.test(navigator.userAgent)) url = el.dataset.storeAndroid;   // 前往商店：Android 開 Google Play，iPhone 和電腦開 App Store
           var name = el.getAttribute('data-confirm-name');   // 有名稱就顯示名稱，不露出網址
           confirmUrlEl.textContent = name && lang === 'en' ? EN[name] : name || url;
           confirmGo.href = url;
@@ -1625,9 +2212,16 @@
       document.addEventListener('touchstart', function () {}, { passive: true });   // iPhone 要有這行，手指按住時卡片才會沉下去
       document.addEventListener('keydown', function (e) {
         var open = document.querySelectorAll('.modal.is-open');
+        if (viewer) {   // 全螢幕看圖時，鍵盤只管這一層
+          if (e.key === 'Escape') viewer.close();
+          else if (e.key === 'Tab') e.preventDefault();
+          return;
+        }
         var top = open[open.length - 1];
         if (!top) return;
-        if (e.key === 'Escape') closeModal(top);
+        if (e.key === 'Escape' && tip) hideTip();
+        else if (e.key === 'Escape' && zoomed) resetZoom();
+        else if (e.key === 'Escape') { if (!top.deck || !top.deck.closeMenu()) closeModal(top); }
         else if (top.deck && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && top.deck.key(e.key, e.repeat)) e.preventDefault();
       });
     })();
