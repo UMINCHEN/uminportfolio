@@ -197,7 +197,7 @@ window.UMIN_EN = {
   "我的角色": "My role",
   "安防監控生態系，包含攝影機影片管理、回放、排程。": "A security monitoring ecosystem covering camera video management, playback and scheduling.",
   "中 / 英 / 日": "Chinese / English / Japanese",
-  "產品設計師 : 需求分析 → 功能定義 → 介面設計": "Product Designer: requirements → feature definition → interface design",
+  "產品設計師 : 競品分析 → 功能規劃 → UI/UX設計": "Product Designer: competitor analysis → feature planning → UI/UX design",
   "挑戰｜挑戰與核心決策": "Challenge｜Challenges and key decisions",
   "核心決策": "Key decisions",
   "沒有PM、規格書或文件不足、需求模糊，啟動成本極高。": "No PM, few specs or documents and vague requirements made it very costly to get started.",

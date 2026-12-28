@@ -667,7 +667,7 @@
               <div><h4 class="info__h">時間</h4><p class="case__p">2025~2026</p></div>
               <div><h4 class="info__h">規格</h4><p class="case__p">Web / Mobile / Desktop</p></div>
               <div><h4 class="info__h">語系</h4><p class="case__p">中 / 英 / 日</p></div>
-              <div><h4 class="info__h">我的角色</h4><p class="case__p">產品設計師 : 需求分析 → 功能定義 → 介面設計</p></div>
+              <div><h4 class="info__h">我的角色</h4><p class="case__p">產品設計師 : 競品分析 → 功能規劃 → UI/UX設計</p></div>
             </div>
           </div>
           <figure class="ph ph--wide" data-name="work-aiot-context.jpg">
@@ -1219,7 +1219,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=78"></script>
+  <script src="i18n-en.js?v=79"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1274,7 +1274,8 @@
       var BODY = '.modal :is(.case__p, .step__body p, .checklist li, .job__list li, .duo__p, .work__intro, .how p:not([class]), .team dd, .confirm-box__desc), .tip p';
       function plainWrap(text) {
         return text.replace(/([\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]) +/g, '$1').replace(/(^|[^: ]) +(?=[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef])/g, '$1')
-          .replace(/(.)(?=[，。、：；！？）」])(?!。$)/g, '$1\u200B').replace(/[（「]/g, '$&\u200B');
+          .replace(/(.)(?=[，。、：；！？）」])(?!。$)/g, '$1\u200B').replace(/[（「]/g, '$&\u200B')
+          .replace(/→ +/g, '→').replace(/UI\/UX設計/g, 'UI/UX\u2060設\u2060計');   // 流程箭頭兩邊不留空格；UI/UX設計 不拆成兩行
       }
       function translate(scope) {
         var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT), node;
