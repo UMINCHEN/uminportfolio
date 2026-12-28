@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=175" />
+  <link rel="stylesheet" href="style.css?v=176" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -1259,8 +1259,8 @@
         var key = zh.trim();
         return lang === 'en' ? zh.replace(key, function () { return EN[key]; }) : zh;
       }
-      // 專案列表與價值觀對焦只在詞和詞之間換行：在詞的交界放看不見的換行點（ZWSP），搭配 CSS 的 keep-all；內頁內文填滿寬度，不用這個
-      var SOFT = '.modal :is(.proj__name, .asks p, .duo__t, .steps__note)';
+      // 專案列表的專案名（標題）只在詞和詞之間換行：在詞的交界放看不見的換行點（ZWSP），搭配 CSS 的 keep-all；其他文字都用 freeWrap，不避頭尾
+      var SOFT = '.modal .proj__name';
       var KEEP = /跨平台|需求模糊|啟動成本|規格書|易用性|啟動|應用程式|監控|優化|投顧|涵蓋|下單|用戶|色票|語意化|元件庫|儀表板|前後台|前後端|後台|權限|層級|架構|不同|步驟|整併|同意書|埋點|客服|點擊|產品設計者|韌體|工程端|操作者|接觸到|不屬於|不只是|頁面|聊天室|而非|新功能|無障礙|標章|分層|元件化|競品|門檻|開戶率|使用率|證券|具備|具體化|上下游|建置|即時|維運|新需求|動線|並與|並主導|您覺得|為甚麼|上下班/g;
       var segmenter = window.Intl && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
       function softBreaks(text) {
@@ -1273,11 +1273,14 @@
         text.replace(KEEP, function (word, at) { for (var i = 1; i < word.length; i++) delete cuts[at + i]; return word; });
         return Array.from({ length: text.length }, function (_, i) { return (cuts[i] ? '\u200B' : '') + text[i]; }).join('');
       }
-      // 內文照字數自然換行：標點前後也能換（不避頭尾），中文和英數之間不留空格，全站才一致。只動顯示，不動原文
-      var BODY = '.modal :is(.case__p, .step__body p, .checklist li, .job__list li, .duo__p, .work__intro, .how p:not([class]), .team dd, .confirm-box__desc), .tip p';
+      // 全站文字照字數自然換行：標點前後也能換（不避頭尾），只有段落最後的標點不單獨成一行。只動顯示，不動原文
+      function freeWrap(text) {
+        return text.replace(/(.)(?=[，。、：；！？!?）」])(?![。！？!?]$)/g, '$1\u200B').replace(/[（「]/g, '$&\u200B');
+      }
+      // 內文另外拿掉中文和英數之間的空格，全站才一致
+      var BODY = '.modal :is(.case__p, .duo__t, .steps__note, .step__body p, .checklist li, .job__list li, .duo__p, .work__intro, .how p:not([class]), .team dd, .confirm-box__desc), .tip p';
       function plainWrap(text) {
-        return text.replace(/([\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]) +/g, '$1').replace(/(^|[^: ]) +(?=[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef])/g, '$1')
-          .replace(/(.)(?=[，。、：；！？）」])(?!。$)/g, '$1\u200B').replace(/[（「]/g, '$&\u200B')
+        return freeWrap(text.replace(/([\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]) +/g, '$1').replace(/(^|[^: ]) +(?=[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef])/g, '$1'))
           .replace(/→ +/g, '→').replace(/UI\/UX設計/g, 'UI/UX\u2060設\u2060計');   // 流程箭頭兩邊不留空格；UI/UX設計 不拆成兩行
       }
       function translate(scope) {
@@ -1287,7 +1290,7 @@
           var zh = originalText(node);
           if (!Object.prototype.hasOwnProperty.call(EN, zh.trim())) continue;
           zhText.set(node, zh);
-          node.nodeValue = lang === 'zh' && node.parentNode.closest(SOFT) ? softBreaks(zh) : lang === 'zh' && node.parentNode.closest(BODY) ? plainWrap(zh) : toLang(zh);
+          node.nodeValue = lang === 'zh' && node.parentNode.closest(SOFT) ? softBreaks(zh) : lang === 'zh' && node.parentNode.closest(BODY) ? plainWrap(zh) : lang === 'zh' ? freeWrap(zh) : toLang(zh);
         }
         [scope].concat(Array.prototype.slice.call(scope.querySelectorAll('[data-tip], [aria-label], [alt]'))).forEach(function (el) {
           ['data-tip', 'aria-label', 'alt'].forEach(function (name) {

@@ -635,7 +635,8 @@ body::before {
 .match__list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
 .match__card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 14px; min-width: 0; padding: 14px 20px; border: 2px solid var(--line); border-radius: var(--radius-card); }
 .match__card--to { grid-template-columns: minmax(0, 1fr); border-color: var(--accent-deep); }
-.match__card .step__n { margin-top: 0.3em; }
+.match__card .step__n { margin-top: 0.42em; padding: 0; font-size: 0.95em; color: var(--detect); background: none; }   /* green, no fill (U, 2026-12-28) */
+:root[data-theme="win95"] .match__card .step__n { color: #007A00; }   /* the neon is unreadable on white */
 .match__tag { display: none; }
 .match__link { position: relative; align-self: center; justify-self: center; width: 28px; height: 20px; }   /* short pixel arrow, 4px thick */
 .match__link::before { content: ""; position: absolute; left: 0; right: 8px; top: 8px; height: 4px; background: var(--accent); }
@@ -665,13 +666,11 @@ body::before {
 .roles :is(th, td) { padding: 18px 24px 18px 0; border-bottom: 2px solid var(--line-soft); line-height: 1.6; vertical-align: top; }
 .roles thead :is(th, td) { padding-block: 0 10px; border-color: var(--line); color: var(--accent); font-weight: 700; }
 .roles tbody th { font-weight: 700; }
-.roles tbody :is(th, td) { word-break: keep-all; }
+.roles tbody th { word-break: keep-all; }
 .roles__who { display: flex; align-items: center; gap: 14px; }
 .roles__who .ico { flex: none; width: 36px; height: 36px; color: var(--accent); }
-.duo__t { text-wrap: pretty; }
-:root:not([lang="en"]) :is(.duo__t, .steps__note) { word-break: keep-all; overflow-wrap: anywhere; }   /* bold lines break between words, never inside one */
 :root:not([lang="en"]) .duo__t s { white-space: nowrap; }
-:is(.confirm-box__title, .view__h, .steps__note) { text-wrap: balance; }
+:is(.confirm-box__title, .view__h) { text-wrap: balance; }
 .flows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
 .flow__h { margin-bottom: 10px; font-size: 0.85em; line-height: 1.4; color: var(--ink-mid); }
 :is(.flow--new, .pair > :last-child) .flow__h { color: var(--accent); }
@@ -891,9 +890,8 @@ body::before {
 .asks { list-style: none; display: grid; gap: clamp(14px, 2.7vh, 28px); margin: 0; padding: 6px 0 0; }
 .asks li { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: baseline; }
 .asks__n { font-size: 0.8rem; color: var(--accent); }
-.asks p { font-size: clamp(1.12rem, 1.45vw, 1.35rem); line-height: 1.6; text-wrap: pretty; }
+.asks p { font-size: clamp(1.12rem, 1.45vw, 1.35rem); line-height: 1.6; }
 
-:root:not([lang="en"]) .asks p { word-break: keep-all; overflow-wrap: anywhere; }   /* breaks between words on desktop too */
 
 /* ---- project list: same timeline, one box per project; only the ones with an arrow open ---- */
 .job--proj { display: block; padding-bottom: 14px; }
@@ -1046,8 +1044,7 @@ body::before {
 }
 .say__body { min-height: calc(var(--px) * 17); display: grid; align-items: center; }
 .say__body::after { content: ""; position: absolute; right: calc(100% - 1px); top: calc(var(--px) * 7); width: calc(var(--px) * 3); height: calc(var(--px) * 3); background: var(--say); clip-path: polygon(0 0, 100% 0, 100% 100%, 66.66% 100%, 66.66% 66.66%, 33.33% 66.66%, 33.33% 33.33%, 0 33.33%); }
-.say .say__bubble { text-wrap: pretty; font-family: var(--font-pixel-cjk); font-weight: 400; }   /* pixel lettering, never bold (U, 2026-12-27) */
-.how--chat .say__bubble { word-break: keep-all; overflow-wrap: anywhere; }   /* wraps after punctuation, never inside a word */
+.say .say__bubble { font-family: var(--font-pixel-cjk); font-weight: 400; }   /* pixel lettering, never bold (U, 2026-12-27) */
 @media (min-width: 961px) { .how--shots .say .say__bubble { font-size: 1.05em; } .how--chat .say .say__bubble { font-size: 1.03em; } :root[lang="en"] .how--chat .say .say__bubble { padding-inline: 18px; } }   /* keeps the longest bubble on one line */
 .say__rest { visibility: hidden; }
 .say__caret { position: absolute; width: 0; height: 1em; margin-top: 0.25em; }   /* out of the flow: it must never push the words */
