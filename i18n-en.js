@@ -208,7 +208,7 @@ window.UMIN_EN = {
   "主動補位，收集數據並制定設計目標": "Stepped in to gather data and set design goals",
   "在需求模糊的情況下，透過功能盤點、競品分析與跨部門協作，將問題收斂為可執行的設計方案。": "With vague requirements, I used feature audits, competitor analysis and cross-team work to narrow the problems into design solutions we could build.",
   "導入設計系統，提升開發效率": "Introduced a design system to speed up development",
-  "建立並維護跨產品的設計系統，讓介面更一致，設計與開發也更有效率。": "Built and maintained a cross-product design system, making interfaces more consistent and design and development faster.",
+  "建立並維護跨產品的設計系統，優化並整併既有產品進入生態系，讓介面更一致，開發也更有效率。": "Built and maintained a cross-product design system, and refined existing products and merged them into the ecosystem, making interfaces more consistent and development faster.",
   "梳理流程與文件，建立跨平台工作流程": "Sorted out flows and documentation, and set up a cross-platform workflow",
   "整合既有產品與競品的操作流程，設計 AIoT 跨平台產品，並在交付時建立團隊的工作流程。": "Combined flows from existing and competing products to design the AIoT cross-platform products, and set up a team workflow at handoff.",
   "成果｜建立協作機制": "Results｜Setting up how we work together",

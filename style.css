@@ -978,12 +978,12 @@ body::before {
 .info__list .job__role { line-height: 1.6; letter-spacing: 0; }
 .info:not(.info--wide) .info__list > li { padding-block: clamp(10px, 2.2vh, 20px); }
 .info__list--hobbies > li { flex-direction: row; justify-content: flex-start; align-items: center; gap: 14px; }
-.info__list--hobbies .ico { width: 40px; height: 40px; }
+.info__list--hobbies .ico { width: 28px; height: 28px; }
 @media (prefers-reduced-motion: reduce) { .info__h::before { background-image: url('images/pixel-star.png?v=3'); } }
 @media (max-width: 960px) {
   .slide--text.slide--info .slide__text { gap: 32px; }
   .info__list--hobbies > li { padding-inline: 12px; gap: 10px; }
-  .info__list--hobbies .ico { width: 30px; height: 30px; }
+  .info__list--hobbies .ico { width: 24px; height: 24px; }
 }
 @media (max-width: 640px) {
   .slide--text.slide--info .slide__text { gap: 22px; }
@@ -998,7 +998,7 @@ body::before {
   .info__list--hobbies > li { flex-direction: column; gap: 8px; padding-inline: 2px; text-align: center; }
   .info__list--hobbies span { font-size: 0.9rem; }
   .info:not(.info--wide) .info__list--langs > li { gap: 2px; padding-block: 9px; }
-  .info__list--hobbies .ico { width: 32px; height: 32px; }
+  .info__list--hobbies .ico { width: 22px; height: 22px; }
   :root[lang="en"] .info__list--hobbies { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -1008,7 +1008,7 @@ body::before {
   .info { gap: 6px; }
   .info__h { font-size: 1rem; }
   .info__list > li { gap: 1px; padding-block: 7px; }
-  .info__list--hobbies .ico { width: 26px; height: 26px; }
+  .info__list--hobbies .ico { width: 20px; height: 20px; }
   .info:not(.info--wide) .info__list--langs > li { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: baseline; gap: 0 10px; }
 }
 
@@ -1122,9 +1122,19 @@ body::before {
 .chat__sign { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
 .chat__name { font-family: var(--font-pixel-cjk); font-size: clamp(1.9rem, 2.5vw, 2.4rem); line-height: 1.25; white-space: nowrap; text-shadow: 1.5px 1.5px 0 var(--accent-shade); }
 @media (min-width: 961px) { .chat__name { width: 0; } }   /* sits above the buttons, so a long name may run over them instead of widening the column */
+@media (min-width: 961px) and (max-width: 1279px) { :root[lang="en"] .chat__name { font-size: 1.9vw; } }   /* the long English name must not run into the buttons */
 @media (min-width: 961px) and (max-width: 1199px) { :root[lang="en"] .chat__sign { gap: 10px; } :root[lang="en"] .chat__sign .id-tag { gap: 5px; padding-inline: 6px; font-size: 0.8rem; } }
 .how .chat__role { margin-top: 6px; line-height: 1; }
 .chat__acts { flex: none; display: flex; gap: 16px; }
+/* desktop with a mouse: the job title follows the pointer like on the home page, and the name sits level with the buttons (U, 2026-12-28) */
+.chat__tag { display: none; position: fixed; z-index: 6; left: 0; top: 0; line-height: 1; pointer-events: none; visibility: hidden; }
+.chat__tag.is-on { visibility: visible; }
+.chat__tag .id-tag { padding: 6px 14px 6px 10px; font-size: 1.1rem; }
+@media (min-width: 961px) and (hover: hover) {
+  .chat__tag { display: block; }
+  .how .chat__role { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  .how .chat__sign .chat__name { line-height: 1; }
+}
 .collage { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 16px; height: min(560px, calc(100vh - 300px)); min-height: 280px; }
 .collage .ph { padding: 12px; min-height: 0; }
 .collage .ph:first-child { grid-row: 1 / 3; }

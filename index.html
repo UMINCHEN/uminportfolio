@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=186" />
+  <link rel="stylesheet" href="style.css?v=187" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -389,6 +389,8 @@
                   </div>
                 </div>
               </div>
+              <!-- 有滑鼠的電腦：抬頭跟著游標，原位的那個只留給螢幕閱讀器 -->
+              <p class="chat__tag" id="chatTag" aria-hidden="true"><span class="id-tag">產品設計師(UI/UX)</span></p>
               <div class="collage">
                 <div class="ph" data-name="about-contact-1.jpg"><span class="ph__name">about-contact-1.jpg</span></div>
                 <div class="ph" data-name="about-contact-2.jpg"><span class="ph__name">about-contact-2.jpg</span></div>
@@ -692,7 +694,7 @@
               <li>
                 <div class="match__card"><h4 class="match__tag">挑戰</h4><span class="pixel-num step__n">02</span><p class="duo__t">既有產品之間的操作方式不一致，且多處違反易用性原則。</p></div>
                 <span class="match__link" aria-hidden="true"></span>
-                <div class="match__card match__card--to"><h4 class="match__tag">核心決策</h4><p class="duo__t">導入設計系統，提升開發效率</p><p class="duo__p">建立並維護跨產品的設計系統，讓介面更一致，設計與開發也更有效率。</p></div>
+                <div class="match__card match__card--to"><h4 class="match__tag">核心決策</h4><p class="duo__t">導入設計系統，提升開發效率</p><p class="duo__p">建立並維護跨產品的設計系統，優化並整併既有產品進入生態系，讓介面更一致，開發也更有效率。</p></div>
               </li>
               <li>
                 <div class="match__card"><h4 class="match__tag">挑戰</h4><span class="pixel-num step__n">03</span><p class="duo__t"><s>老闆馬上就要，</s>網頁、APP與桌面應用程式等多個產品必須同時啟動。</p></div>
@@ -1231,7 +1233,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=94"></script>
+  <script src="i18n-en.js?v=95"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1405,6 +1407,14 @@
         winTag.classList.add('is-on');
       });
       introWin.addEventListener('pointerleave', hideTag);
+      // 聯絡我的抬頭也跟著滑鼠，感應範圍是整塊內容；滑到三顆按鈕上會讓開（2026-12-28 指定）
+      var chatTag = document.getElementById('chatTag'), chatArea = chatTag.parentNode;
+      chatArea.addEventListener('pointermove', function (e) {
+        var on = e.pointerType === 'mouse' && !e.target.closest('.btn');
+        if (on) chatTag.style.transform = 'translate(' + Math.round(e.clientX + 20) + 'px,' + Math.round(e.clientY - chatTag.offsetHeight / 2) + 'px)';
+        chatTag.classList.toggle('is-on', on);
+      });
+      chatArea.addEventListener('pointerleave', function () { chatTag.classList.remove('is-on'); });
 
       // 深色 / Windows 95 淺色：連點左上 LOGO + UMIN 五次切換（兩下之間超過 1.5 秒就重新計算）
       var root = document.documentElement;
