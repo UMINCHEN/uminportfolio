@@ -305,7 +305,7 @@ window.UMIN_EN = {
   "不用從空白開始想怎麼問": "no need to work out what to ask from scratch",
   "運作狀態透明化：": "Show what is happening: ",
   "看得到LLM正在處理什麼": "users can see what the LLM is working on",
-  "錯誤引導：": "Guide users through errors: ",
+  "錯誤狀態引導：": "Guide users through errors: ",
   "聽不懂或做不到時，告訴使用者下一步": "when it can't understand or act, it says what to do next",
   "LLM 語音指令流程畫面": "LLM voice command flow",
   "新增設備": "Add device",
