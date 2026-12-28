@@ -319,7 +319,7 @@ window.UMIN_EN = {
   "自動測試": "Auto test",
   "針對": "Redesigned the ",
   "核心流程": "core flow",
-  "，以最低的開發成本再設計，希望減少30%的操作時間、提升滿意度。": " at the lowest development cost, aiming to cut task time by 30% and raise satisfaction.",
+  "，以最低的開發成本再設計，希望提升滿意度。": " at the lowest development cost, aiming to raise satisfaction.",
   "選取": "Select",
   "設定": "Set up",
   "套用": "Apply",
