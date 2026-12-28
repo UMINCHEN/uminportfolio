@@ -628,8 +628,8 @@ body::before {
 /* challenge and decision: one row each, joined by an arrow (U, 2026-12-27) */
 .flow__h { font-weight: 700; color: var(--accent); }
 .flow ol { margin: 0; padding: 0; list-style: none; }
-.match { min-width: 0; font-size: clamp(0.95rem, 1.2vw, 1.3rem); --link: clamp(44px, 4.4vw, 72px); }
-.match__head, .match__list li { display: grid; grid-template-columns: minmax(0, 4.5fr) var(--link) minmax(0, 7.5fr); }
+.match { min-width: 0; font-size: clamp(0.95rem, 1.2vw, 1.3rem); --link: 44px; }
+.match__head, .match__list li { display: grid; grid-template-columns: minmax(0, 5fr) var(--link) minmax(0, 7fr); }
 .match__head { margin-bottom: 12px; font-size: 1.05em; font-weight: 700; line-height: 1.5; color: var(--accent); }
 .match__head span + span { grid-column: 3; }
 .match__list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
@@ -637,27 +637,25 @@ body::before {
 .match__card--to { grid-template-columns: minmax(0, 1fr); border-color: var(--accent-deep); }
 .match__card .step__n { margin-top: 0.3em; }
 .match__tag { display: none; }
-.match__link { position: relative; align-self: center; height: 18px; }
-.match__link::before { content: ""; position: absolute; left: 0; right: 8px; top: 8px; height: 2px; background: var(--accent); }
-.match__link::after { content: ""; position: absolute; right: 0; top: 0; width: 12px; height: 18px; background: var(--accent); clip-path: polygon(0 0, 33.4% 0, 33.4% 22.3%, 66.7% 22.3%, 66.7% 38.9%, 100% 38.9%, 100% 61.1%, 66.7% 61.1%, 66.7% 77.7%, 33.4% 77.7%, 33.4% 100%, 0 100%); }
+.match__link { position: relative; align-self: center; justify-self: center; width: 28px; height: 20px; }   /* short pixel arrow, 4px thick */
+.match__link::before { content: ""; position: absolute; left: 0; right: 8px; top: 8px; height: 4px; background: var(--accent); }
+.match__link::after { content: ""; position: absolute; right: 0; top: 0; width: 12px; height: 20px; background: var(--accent); clip-path: polygon(0 0, 4px 0, 4px 4px, 8px 4px, 8px 8px, 12px 8px, 12px 12px, 8px 12px, 8px 16px, 4px 16px, 4px 20px, 0 20px); }
 .duo__t { font-weight: 700; line-height: var(--lh-text); }
 .duo__t s { font-weight: 400; color: var(--ink-dim); }
 .duo__p { margin-top: 4px; font-size: 0.92em; line-height: var(--lh-text); }
 @media (min-width: 961px) {
-  .modal--deck .slide:has(> .match) > .case__h { grid-column: 1 / -1; }
-  .slide > .match { grid-column: 1 / -1; grid-row: 2; align-self: stretch; display: flex; flex-direction: column; }
+  .slide > .match { grid-column: 2; grid-row: 1 / -1; align-self: stretch; display: flex; flex-direction: column; }
   .match__list { flex: 1; grid-auto-rows: 1fr; }
 }
 @media (min-width: 961px) and (max-width: 1199px) { .match { font-size: 0.9rem; } .match__list { gap: 12px; } .match__card { padding: 8px 14px; } }
+@media (min-width: 961px) and (max-height: 760px) { .match__head { margin-bottom: 6px; } .match__list { gap: 10px; } .match__card { padding: 6px 14px; } :root[lang="en"] .match { font-size: 0.85rem; } :root[lang="en"] .match :is(.duo__t, .duo__p) { line-height: 1.4; } }
 @media (max-width: 960px) {   /* phones: each challenge sits right above its own decision */
   .match__head { display: none; }
   .match__list { gap: 28px; }
   .match__list li { grid-template-columns: minmax(0, 1fr); }
   .match__card { padding: 14px 16px; }
   .match__tag { display: block; grid-column: 1 / -1; margin-bottom: 4px; font-size: 0.9em; font-weight: 700; line-height: 1.5; color: var(--accent); }
-  .match__link { justify-self: center; width: 18px; height: 30px; }
-  .match__link::before { left: 8px; right: auto; top: 0; bottom: 8px; width: 2px; height: auto; }
-  .match__link::after { right: auto; left: 3px; top: auto; bottom: -3px; transform: rotate(90deg); }
+  .match__link { transform: rotate(90deg); margin: 9px 0; }
 }
 .team > div { padding: 12px 0; border-bottom: 2px solid var(--line-soft); }
 .team > div:first-child { padding-top: 0; }
