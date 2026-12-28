@@ -953,6 +953,8 @@ body::before {
 .info__h::before { content: ""; flex: none; width: 1.15em; height: 1.15em; background: url('images/pixel-star.gif?v=3') center / contain no-repeat; image-rendering: pixelated; }
 .facts { display: grid; gap: clamp(12px, 2.4vh, 24px); }   /* AIoT 背景：五個小標＋一行說明 */
 .facts > div { display: grid; gap: 4px; }
+/* 小標不放星星（2026-12-28 指定） */
+.facts .info__h::before { content: none; }
 .facts .info__h { font-size: clamp(1.05rem, 1.3vw, 1.25rem); }
 .facts .case__p { margin: 0; }
 @media (min-width: 961px) and (max-height: 760px) { .facts { gap: 9px; } .facts > div { gap: 0; } }

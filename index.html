@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=170" />
+  <link rel="stylesheet" href="style.css?v=171" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -904,6 +904,22 @@
         </section>
 
         <section class="slide" hidden>
+          <h3 class="case__h">成果｜建立協作機制</h3>
+          <div class="slide__text">
+            <dl class="team">
+              <div><dt>PO</dt><dd>以競品確認各產品定位、功能。</dd></div>
+              <div><dt>Firmware / Back-end</dt><dd>確認欄位/可行性。</dd></div>
+              <div><dt>Front-end / iOS / Android</dt><dd>資料與互動邏輯。</dd></div>
+              <div><dt>UI/UX</dt><dd>提供設計系統與欄位，同步進度。</dd></div>
+            </dl>
+          </div>
+          <figure class="ph ph--wide" data-name="work-aiot-team.jpg">
+            <figcaption class="ph__name">work-aiot-team.jpg</figcaption>
+            <span class="ph__desc">跨部門協作關係圖</span>
+          </figure>
+        </section>
+
+        <section class="slide" hidden>
           <h3 class="case__h">成果｜從單一介面<wbr>延伸為產品系統</h3>
           <div class="proof" id="proof-aiot">
             <p class="proof__h">量化成果</p>
@@ -924,22 +940,6 @@
           <figure class="ph ph--wide" data-name="work-aiot-system.jpg">
             <figcaption class="ph__name">work-aiot-system.jpg</figcaption>
             <span class="ph__desc">跨產品設計系統 / 元件一覽</span>
-          </figure>
-        </section>
-
-        <section class="slide" hidden>
-          <h3 class="case__h">成果｜建立協作機制</h3>
-          <div class="slide__text">
-            <dl class="team">
-              <div><dt>PO</dt><dd>以競品確認各產品定位、功能。</dd></div>
-              <div><dt>Firmware / Back-end</dt><dd>確認欄位/可行性。</dd></div>
-              <div><dt>Front-end / iOS / Android</dt><dd>資料與互動邏輯。</dd></div>
-              <div><dt>UI/UX</dt><dd>提供設計系統與欄位，同步進度。</dd></div>
-            </dl>
-          </div>
-          <figure class="ph ph--wide" data-name="work-aiot-team.jpg">
-            <figcaption class="ph__name">work-aiot-team.jpg</figcaption>
-            <span class="ph__desc">跨部門協作關係圖</span>
           </figure>
         </section>
       </div>
@@ -1719,7 +1719,7 @@
           });
           if (slide.dataset.nav) addMenu(btn, name);
           // 成果頁的 .proof 是滑到 R 時跳出的數據卡（只有桌機），移到目錄按鈕旁邊
-          var proof = slide.querySelector('.proof');
+          var proof = slides.filter(function (s) { var t = s.querySelector('.case__h'); return t && t.dataset.zh.split('｜')[0] === name; }).map(function (s) { return s.querySelector('.proof'); }).filter(Boolean)[0];   // 不一定在該段第一頁（AIoT 的成果前面是協作）
           if (proof) {
             var hold = document.createElement('div');
             hold.className = 'deck__hold';
