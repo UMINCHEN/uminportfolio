@@ -740,9 +740,6 @@ body::before {
 /* side menu: the list on the left picks which screen of the current tab is shown (U, 2026-12-27) */
 .pick, .view__cap { display: none; }
 .view__cap--all { display: block; margin-top: 12px; }
-.part__h { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; line-height: 1.4; color: var(--accent); }   /* two topics on one page, no menu (U, 2026-12-28) */
-.slide__text > * + .part__h { margin-top: 28px; }
-@media (max-width: 960px) { .slide__text > * + .part__h { margin-top: 18px; } }
 .pick { position: relative; }
 .pick::after { content: ""; position: absolute; right: 12px; top: 50%; width: 10px; height: 6px; margin-top: -3px; background: currentColor; clip-path: polygon(0 0, 20% 0, 20% 33%, 40% 33%, 40% 66%, 60% 66%, 60% 33%, 80% 33%, 80% 0, 100% 0, 100% 33%, 80% 33%, 80% 66%, 60% 66%, 60% 100%, 40% 100%, 40% 66%, 20% 66%, 20% 33%, 0 33%); pointer-events: none; }
 .pick select { width: 100%; height: 40px; padding: 0 30px 0 12px; font-family: var(--font-cjk); font-size: 1rem; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-card); appearance: none; text-overflow: ellipsis; cursor: pointer; }
