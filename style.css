@@ -674,6 +674,23 @@ body::before {
 .roles thead :is(th, td) { padding-block: 0 10px; border-color: var(--line); color: var(--ink-dim); font-weight: 700; }
 .roles tbody th { font-size: 1.25em; font-weight: 700; }
 .roles tbody th { word-break: keep-all; }
+.measure { align-content: start; gap: 20px; padding-block: 24px 12px; }   /* AIoT 成果：衡量設計成效的表 */
+.measure .info__h::before { content: none; }
+.measure tbody th { width: 9.5em; font-size: 1.05em; }
+@media (min-width: 961px) {
+  .measure { grid-template-rows: auto 1fr; }
+  .measure .roles { height: 100%; }        /* 五列平均撐滿，跟其他頁的圖片一樣高 */
+  .measure thead tr { height: 1px; white-space: nowrap; }
+}
+@media (min-width: 961px) and (max-height: 760px) {
+  .measure { gap: 8px; padding-block: 12px 4px; }
+  .measure .roles { font-size: 0.88em; }
+  .measure .roles tbody :is(th, td) { padding-block: 6px; line-height: 1.4; }
+}
+@media (max-width: 960px) {
+  .measure { display: grid; gap: 16px; }
+  .measure tbody th { width: 6.6em; }
+}
 .roles__who { display: flex; align-items: center; gap: 10px; }
 .roles__who .ico { flex: none; width: 24px; height: 24px; color: var(--accent); }
 :root:not([lang="en"]) .duo__t s { white-space: nowrap; }

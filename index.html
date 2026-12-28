@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=195" />
+  <link rel="stylesheet" href="style.css?v=196" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -880,19 +880,29 @@
         </section>
 
         <section class="slide" hidden>
-          <h3 class="case__h">成果｜建立協作機制</h3>
+          <h3 class="case__h">成果｜推動產品上線<wbr>並整合生態系</h3>
           <div class="slide__text">
-            <dl class="team">
-              <div><dt>PO</dt><dd>以競品確認各產品定位、功能。</dd></div>
-              <div><dt>Firmware / Back-end</dt><dd>確認欄位/可行性。</dd></div>
-              <div><dt>Front-end / iOS / Android</dt><dd>資料與互動邏輯。</dd></div>
-              <div><dt>UI/UX</dt><dd>提供設計系統與欄位，同步進度。</dd></div>
-            </dl>
+            <ul class="checklist">
+              <li>推行6項產品上線。</li>
+              <li>優化2項既有產品，並整合入生態系。</li>
+              <li>產品涵蓋網頁、APP與桌面應用程式，支援中、英、日三種語系。</li>
+              <li>新增設備流程減少2次點擊。</li>
+              <li>規劃LLM語音功能，並設計對話流程。</li>
+            </ul>
           </div>
-          <figure class="ph ph--wide" data-name="work-aiot-team.jpg">
-            <figcaption class="ph__name">work-aiot-team.jpg</figcaption>
-            <span class="ph__desc">跨部門協作關係圖</span>
-          </figure>
+          <div class="slide__side roles-box measure">
+            <h4 class="info__h">預期如何衡量設計成效</h4>
+            <table class="roles">
+              <thead><tr><th scope="col">衡量項目</th><th scope="col">衡量方式</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">操作效率</th><td>比較改版前後，完成「新增設備」與「找到事件」所需的時間和點擊次數</td></tr>
+                <tr><th scope="row">任務完成率</th><td>請 FAE 與管理者實際操作核心任務，記錄完成率與錯誤次數</td></tr>
+                <tr><th scope="row">滿意度</th><td>操作後填寫易用性量表 (SUS) 與簡短訪談，比較新舊版的分數</td></tr>
+                <tr><th scope="row">LLM 使用成效</th><td>記錄語音指令的成功率，以及中途改回手動操作的比例</td></tr>
+                <tr><th scope="row">開發效率</th><td>追蹤元件複用率，以及新頁面的設計與開發工時</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section class="slide" hidden>
@@ -916,6 +926,22 @@
           <figure class="ph ph--wide" data-name="work-aiot-system.jpg">
             <figcaption class="ph__name">work-aiot-system.jpg</figcaption>
             <span class="ph__desc">跨產品設計系統 / 元件一覽</span>
+          </figure>
+        </section>
+
+        <section class="slide" hidden>
+          <h3 class="case__h">成果｜建立協作機制</h3>
+          <div class="slide__text">
+            <dl class="team">
+              <div><dt>PO</dt><dd>以競品確認各產品定位、功能。</dd></div>
+              <div><dt>Firmware / Back-end</dt><dd>確認欄位/可行性。</dd></div>
+              <div><dt>Front-end / iOS / Android</dt><dd>資料與互動邏輯。</dd></div>
+              <div><dt>UI/UX</dt><dd>提供設計系統與欄位，同步進度。</dd></div>
+            </dl>
+          </div>
+          <figure class="ph ph--wide" data-name="work-aiot-team.jpg">
+            <figcaption class="ph__name">work-aiot-team.jpg</figcaption>
+            <span class="ph__desc">跨部門協作關係圖</span>
           </figure>
         </section>
       </div>
@@ -1185,7 +1211,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=104"></script>
+  <script src="i18n-en.js?v=105"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1241,7 +1267,7 @@
         return text.replace(/(.)(?=[，。、：；！？!?）」])(?![。！？!?]$)/g, '$1\u200B').replace(/[（「]/g, '$&\u200B');
       }
       // 內文另外拿掉中文和英數之間的空格，全站才一致
-      var BODY = '.modal :is(.case__p, .duo__t, .steps__cap, .step__body p, .checklist li, .job__list li, .duo__p, .work__intro, .how p:not([class]), .team dd, .confirm-box__desc), .tip p';
+      var BODY = '.modal :is(.case__p, .duo__t, .steps__cap, .step__body p, .checklist li, .job__list li, .duo__p, .work__intro, .how p:not([class]), .team dd, .measure td, .confirm-box__desc), .tip p';
       function plainWrap(text) {
         return freeWrap(text.replace(/([\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]) +/g, '$1').replace(/(^|[^: ]) +(?=[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef])/g, '$1'))
           .replace(/→ +/g, '→').replace(/UI\/UX設計/g, 'UI/UX\u2060設\u2060計');   // 流程箭頭兩邊不留空格；UI/UX設計 不拆成兩行
