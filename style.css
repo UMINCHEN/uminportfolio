@@ -472,8 +472,11 @@ body::before {
 .step__h .phrases > span { display: inline-block; }
 
 .checklist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
-.checklist li { position: relative; padding-left: 26px; color: var(--ink); font-size: 1em; line-height: var(--lh-text); }
-.checklist li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 12px; height: 12px; background: var(--accent); box-shadow: 1px 1px 0 var(--accent-deep), 2px 2px 0 var(--accent-deep); }
+.checklist li { position: relative; padding-left: 24px; color: var(--ink); font-size: 1em; line-height: var(--lh-text); }
+.checklist li::before, .job__list li::before {   /* the one bullet of the site: a pixel diamond on a 2px grid (picked by U, 2026-12-28) */
+  content: ""; position: absolute; left: 1px; top: calc(0.8em - 5px); width: 10px; height: 10px; background: var(--accent);
+  clip-path: polygon(4px 0, 6px 0, 6px 2px, 8px 2px, 8px 4px, 10px 4px, 10px 6px, 8px 6px, 8px 8px, 6px 8px, 6px 10px, 4px 10px, 4px 8px, 2px 8px, 2px 6px, 0 6px, 0 4px, 2px 4px, 2px 2px, 4px 2px);
+}
 .modal__foot { margin-top: 28px; }
 
 /* ---- slides: one block per page, for presenting ---- */
@@ -885,8 +888,7 @@ body::before {
 :is(.job__h, .proj__name) > .job__role { font-weight: 400; }
 .job__role { font-size: 1rem; color: var(--ink-dim); }
 .job__list { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 8px; }
-.job__list li { position: relative; padding-left: 18px; line-height: var(--lh-text); }
-.job__list li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 6px; height: 6px; background: var(--ink-dim); }
+.job__list li { position: relative; padding-left: 24px; line-height: var(--lh-text); }
 .job__list li:empty { display: none; }   /* lines the English resume leaves out */
 .job__list li:is(:only-child, :first-child:has(+ :empty:last-child)) { padding-left: 0; }   /* a single line needs no bullet */
 .job__list li:is(:only-child, :first-child:has(+ :empty:last-child))::before { display: none; }
