@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=192" />
+  <link rel="stylesheet" href="style.css?v=193" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -786,7 +786,7 @@
                 <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">桌面</button><button type="button" aria-pressed="false">APP</button></div>
               </div>
               <div class="view">
-                <!-- 數字球的位置是圖片的百分比（left / top），換上圖片後在這裡調 -->
+                <!-- 菱形數字的位置是圖片的百分比（left / top），換上圖片後在這裡調 -->
                 <figure class="ph ph--wide" data-name="work-aiot-monitor-desktop.jpg"><figcaption class="ph__name">work-aiot-monitor-desktop.jpg</figcaption><span class="ph__desc">監控主視窗：桌面</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: 40%; top: 30%">1</span><span class="pin" style="left: 12%; top: 50%">2</span><span class="pin" style="left: 84%; top: 60%">3</span></span></span></figure>
               </div>
               <div class="view" hidden>
@@ -1498,7 +1498,7 @@
         label(false);
         img.draggable = false;
         ph.classList.add('can-zoom');
-        var pins = ph.querySelector('.pins');   // 數字球貼著圖片走，不是貼著外框
+        var pins = ph.querySelector('.pins');   // 菱形數字貼著圖片走，不是貼著外框
         if (pins) pins.style.setProperty('--r', img.naturalWidth / img.naturalHeight);
         ph.appendChild(btn);
         ph.addEventListener('click', function (e) {
@@ -1892,13 +1892,23 @@
         Array.prototype.forEach.call(tabs, function (t, i) { t.addEventListener('click', function () { show(i); }); });
         pick.addEventListener('change', function () { show(pick.selectedIndex); });
       });
+      var leaving = 0;
       Array.prototype.forEach.call(document.querySelectorAll('[data-tip-for]'), function (b) {
         var box = document.getElementById(b.getAttribute('data-tip-for')), touch = false;
         b.addEventListener('pointerdown', function (e) { touch = e.pointerType !== 'mouse'; });
-        b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') showTip(b, box); });
-        b.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hideTip(); });
+        // 滑鼠可以從文字移到提示框上，離開兩者才關；留 0.25 秒讓滑鼠跨過中間的空隙
+        function stay(e) { if (e.pointerType === 'mouse') clearTimeout(leaving); }
+        function leave(e) {
+          if (e.pointerType !== 'mouse') return;
+          clearTimeout(leaving);
+          leaving = setTimeout(function () { if (tip && tip.box === box) hideTip(); }, 250);
+        }
+        b.addEventListener('pointerenter', function (e) { stay(e); if (e.pointerType === 'mouse') showTip(b, box); });
+        b.addEventListener('pointerleave', leave);
+        box.addEventListener('pointerenter', stay);
+        box.addEventListener('pointerleave', leave);
         b.addEventListener('focus', function () { if (b.matches(':focus-visible')) showTip(b, box); });
-        b.addEventListener('blur', hideTip);
+        b.addEventListener('blur', function () { if (!box.matches(':hover')) hideTip(); });
         b.addEventListener('click', function () {   // 手機：點一下打開，再點一下或點旁邊關掉
           if (touch && tip && tip.anchor === b) hideTip();
           else showTip(b, box);
