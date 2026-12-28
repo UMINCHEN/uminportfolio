@@ -277,8 +277,6 @@ window.UMIN_EN = {
   "以": "Used ",
   "文件": "documentation",
   "降低複雜功能溝通成本。": " to cut the back and forth around complex features.",
-  "新增設備：桌面版": "Add device: desktop",
-  "新增設備：手機版": "Add device: mobile",
   "工地儀表板：電視牆": "Site dashboard: video wall",
   "工地儀表板：後台": "Site dashboard: admin",
   "設備管理與設定畫面": "Device management and settings",
