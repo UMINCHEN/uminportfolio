@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=182" />
+  <link rel="stylesheet" href="style.css?v=183" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -460,7 +460,7 @@
                 <li>負責 0-1 AIoT 跨平台 B2B 產品（Web、Desktop、App）設計，推動 6 項產品落地。</li>
                 <li>規劃 LLM AI 功能並設計對話流程。</li>
                 <li>設計多設備、多層級權限與即時監控儀表板，整合高頻資料，優化資訊呈現與跨設備操作效率。</li>
-                <li>建立跨平台設計系統，將色票語意化、深淺模式與共用元件庫，統一 6 項產品設計規範，降低 <button type="button" class="peek peek--num" data-tip-for="tip-source" aria-describedby="tip-source" aria-expanded="false">30%</button> 開發成本。</li>
+                <li>建立跨平台設計系統，將色票語意化、深淺模式與共用元件庫，統一 6 項產品設計規範，降低 <button type="button" class="peek" data-tip-for="tip-source" aria-describedby="tip-source" aria-expanded="false">30%</button> 開發成本。</li>
               </ul>
             </li>
             <li class="job">
@@ -710,7 +710,7 @@
           </div>
           <div class="slide__side roles-box">
             <table class="roles">
-              <thead><tr><td></td><th scope="col">角色需求</th><th scope="col">對應產品</th></tr></thead>
+              <thead><tr><td></td><th scope="col">角色需求與目標</th><th scope="col">對應產品</th></tr></thead>
               <tbody>
                 <tr><th scope="row"><span class="roles__who"><svg class="ico" aria-hidden="true"><use href="#i-fae"/></svg><span>FAE (現場工程師)</span></span></th><td>搜尋設備、設備設定</td><td>IPfinder / WEB</td></tr>
                 <tr><th scope="row"><span class="roles__who"><svg class="ico" aria-hidden="true"><use href="#i-admin"/></svg><span>管理者 (Admin)</span></span></th><td>監看、回放、事件、權限、排程</td><td>WEB / VMS / APP</td></tr>
@@ -735,7 +735,7 @@
         <section class="slide slide--stage" data-nav="設計系統" hidden>
           <h3 class="case__h">設計｜建置設計系統<wbr>降低開發成本</h3>
           <div class="slide__text">
-            <p class="case__p">制定團隊準設計系統，並複用於多個產品，預期降低<button type="button" class="peek peek--num" data-tip-for="tip-source" aria-describedby="tip-source" aria-expanded="false">30%</button>開發成本和教學文件製作成本。</p>
+            <p class="case__p">制定團隊準設計系統，並複用於多個產品，預期降低<button type="button" class="peek" data-tip-for="tip-source" aria-describedby="tip-source" aria-expanded="false">30%</button>開發成本和教學文件製作成本。</p>
             <ul class="checklist checklist--row">
               <li>將<button type="button" class="peek" data-tip-for="tip-tokens" aria-describedby="tip-tokens" aria-expanded="false">色票語意化</button>讓多位設計師與前端更好協作與交接。</li>
               <li><button type="button" class="peek" data-tip-for="tip-library" aria-describedby="tip-library" aria-expanded="false">元件庫</button>建置與交付減少設計與開發時溝通互動樣式的成本。</li>
@@ -744,13 +744,22 @@
           </div>
           <div class="views slide__side">
             <div class="views__bar">
-              <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">Dark</button><button type="button" aria-pressed="false">Light</button></div>
+              <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">深色</button><button type="button" aria-pressed="false">淺色</button></div>
+              <span class="pick pick--sys"><select aria-label="切換產品"><option>NVR</option><option>VMS</option><option>IPC</option><option>APP</option><option>IPfinder</option></select></span>
             </div>
             <div class="view">
-              <figure class="ph ph--wide" data-name="work-aiot-system-dark.jpg"><figcaption class="ph__name">work-aiot-system-dark.jpg</figcaption><span class="ph__desc">設計系統：深色模式</span></figure>
+              <figure class="ph ph--wide" data-name="work-aiot-system-nvr-dark.jpg"><figcaption class="ph__name">work-aiot-system-nvr-dark.jpg</figcaption><span class="ph__desc">NVR：深色模式</span></figure>
+              <figure class="ph ph--wide" data-name="work-aiot-system-vms-dark.jpg" hidden><figcaption class="ph__name">work-aiot-system-vms-dark.jpg</figcaption><span class="ph__desc">VMS：深色模式</span></figure>
+              <figure class="ph ph--wide" data-name="work-aiot-system-ipc-dark.jpg" hidden><figcaption class="ph__name">work-aiot-system-ipc-dark.jpg</figcaption><span class="ph__desc">IPC：深色模式</span></figure>
+              <figure class="ph ph--wide" data-name="work-aiot-system-app-dark.jpg" hidden><figcaption class="ph__name">work-aiot-system-app-dark.jpg</figcaption><span class="ph__desc">APP：深色模式</span></figure>
+              <figure class="ph ph--wide" data-name="work-aiot-system-ipfinder-dark.jpg" hidden><figcaption class="ph__name">work-aiot-system-ipfinder-dark.jpg</figcaption><span class="ph__desc">IPfinder：深色模式</span></figure>
             </div>
             <div class="view" hidden>
-              <figure class="ph ph--wide" data-name="work-aiot-system-light.jpg"><figcaption class="ph__name">work-aiot-system-light.jpg</figcaption><span class="ph__desc">設計系統：淺色模式</span></figure>
+              <figure class="ph ph--wide" data-name="work-aiot-system-nvr-light.jpg"><figcaption class="ph__name">work-aiot-system-nvr-light.jpg</figcaption><span class="ph__desc">NVR：淺色模式</span></figure>
+              <figure class="ph ph--wide" data-name="work-aiot-system-vms-light.jpg" hidden><figcaption class="ph__name">work-aiot-system-vms-light.jpg</figcaption><span class="ph__desc">VMS：淺色模式</span></figure>
+              <figure class="ph ph--wide" data-name="work-aiot-system-ipc-light.jpg" hidden><figcaption class="ph__name">work-aiot-system-ipc-light.jpg</figcaption><span class="ph__desc">IPC：淺色模式</span></figure>
+              <figure class="ph ph--wide" data-name="work-aiot-system-app-light.jpg" hidden><figcaption class="ph__name">work-aiot-system-app-light.jpg</figcaption><span class="ph__desc">APP：淺色模式</span></figure>
+              <figure class="ph ph--wide" data-name="work-aiot-system-ipfinder-light.jpg" hidden><figcaption class="ph__name">work-aiot-system-ipfinder-light.jpg</figcaption><span class="ph__desc">IPfinder：淺色模式</span></figure>
             </div>
           </div>
         </section>
@@ -936,7 +945,7 @@
           <div class="slide__text">
             <ul class="checklist">
               <li>Design System 套用至多項產品，減少重複設計與前端實作成本。</li>
-              <li>降低約 <button type="button" class="peek peek--num" data-tip-for="tip-source" aria-describedby="tip-source" aria-expanded="false">30%</button> 開發與迭代成本，建立可延伸的權限、設備管理與警報邏輯架構。</li>
+              <li>降低約 <button type="button" class="peek" data-tip-for="tip-source" aria-describedby="tip-source" aria-expanded="false">30%</button> 開發與迭代成本，建立可延伸的權限、設備管理與警報邏輯架構。</li>
               <li>後續智慧工地與其他 AIoT 情境專案能沿用既有設計規則。</li>
             </ul>
           </div>
@@ -1222,7 +1231,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=91"></script>
+  <script src="i18n-en.js?v=92"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1884,7 +1893,7 @@
       }
       Array.prototype.forEach.call(document.querySelectorAll('.modal--deck'), setupDeck);
 
-      // 同一頁裡切換畫面（Dark / Light、桌面 / 手機…）。一頁有好幾個功能（.feat）時，各組 .views 只管自己的那一項
+      // 同一頁裡切換畫面（深色 / 淺色、桌面 / 手機…）。一頁有好幾個功能（.feat）時，各組 .views 只管自己的那一項
       function scopeOf(box) {
         var slide = box.closest('.slide'), feats = slide.querySelectorAll('.feat');
         return feats[Array.prototype.indexOf.call(slide.querySelectorAll('.views'), box)] || slide;
@@ -1893,7 +1902,7 @@
         var box = seg.closest('.views');
         var tabs = Array.prototype.slice.call(seg.children), panes = box.querySelectorAll('.view');
         var notes = scopeOf(box).querySelectorAll('.view__note');   // 左欄跟著畫面切換的說明
-        var picks = seg.parentNode.querySelectorAll('.pick');   // 手機版的下拉選單，一個畫面一組
+        var picks = seg.parentNode.querySelectorAll('.pick:not(.pick--sys)');   // 手機版的下拉選單，一個畫面一組
         tabs.forEach(function (tab, i) {
           tab.addEventListener('click', function () {
             tabs.forEach(function (t, n) { t.setAttribute('aria-pressed', String(n === i)); panes[n].hidden = n !== i; if (notes[n]) notes[n].hidden = n !== i; if (picks[n]) picks[n].hidden = n !== i; });
@@ -1909,6 +1918,14 @@
           }
           items.forEach(function (item, i) { item.addEventListener('click', function () { show(i); }); });
           pick.addEventListener('change', function () { show(pick.selectedIndex); });
+        });
+      });
+      // 設計系統：下拉選單換產品，深色和淺色兩組圖一起換，切換深淺時停在同一個產品
+      Array.prototype.forEach.call(document.querySelectorAll('.pick--sys select'), function (pick) {
+        pick.addEventListener('change', function () {
+          Array.prototype.forEach.call(pick.closest('.views').querySelectorAll('.view'), function (view) {
+            Array.prototype.forEach.call(view.children, function (pic, n) { pic.hidden = n !== pick.selectedIndex; });
+          });
         });
       });
       // 設計亮點、既有產品優化：左邊選功能，展開它的說明，右邊換成它的畫面；手機用下拉選單選

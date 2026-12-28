@@ -529,7 +529,7 @@ body::before {
   background: none; border: 0; border-bottom: 4px solid transparent; cursor: pointer;
 }
 .deck__tab:hover { color: var(--ink); }
-.deck__tab[aria-current] { color: var(--ink); border-bottom-color: var(--accent); }
+.deck__tab[aria-current] { color: var(--ink); border-bottom-color: var(--ink-dim); }   /* grey green (U, 2026-12-28) */
 .deck__tab:focus-visible { outline-offset: -4px; }
 .deck__letter { position: relative; top: 1px; font-family: var(--font-pixel); font-size: 1em; color: var(--accent); }
 .deck__foot { flex: none; display: flex; align-items: center; gap: 14px; padding: 13px 24px 15px; border-top: 2px solid var(--line); }
@@ -549,7 +549,7 @@ body::before {
   .deck__foot .btn { margin-block: 13px 15px; }
   .deck__foot .deck__toc { margin: -2px 0 0 -12px; }
   .deck__foot .deck__tab { padding: 0 18px; border-bottom: 0; border-top: 4px solid transparent; }
-  .deck__foot .deck__tab[aria-current] { border-top-color: var(--accent); }
+  .deck__foot .deck__tab[aria-current] { border-top-color: var(--ink-dim); }
   .deck__count { margin: 0 0 0 auto; font-size: 0.65rem; word-spacing: -0.5em; }
 }
 @media (min-width: 961px) and (max-width: 1199px) { .deck__foot .deck__tab { padding: 0 9px; gap: 6px; } }
@@ -672,7 +672,7 @@ body::before {
 .roles { width: 100%; border-collapse: collapse; text-align: left; }
 .roles :is(th, td) { padding: 18px 24px 18px 0; border-bottom: 2px solid var(--line-soft); line-height: 1.6; vertical-align: top; }
 .roles thead :is(th, td) { padding-block: 0 10px; border-color: var(--line); color: var(--ink-dim); font-weight: 700; }
-.roles tbody th { font-weight: 700; }
+.roles tbody th { font-size: 1.25em; font-weight: 700; }
 .roles tbody th { word-break: keep-all; }
 .roles__who { display: flex; align-items: center; gap: 10px; }
 .roles__who .ico { flex: none; width: 24px; height: 24px; color: var(--accent); }
@@ -701,6 +701,7 @@ body::before {
   .pair { grid-template-columns: minmax(0, 1fr); }
   .pair > div { grid-template-rows: auto; grid-row: auto; }
   .roles { font-size: 0.92em; }
+  .roles tbody th { font-size: 1.1em; }
   .roles__who { flex-direction: column; align-items: flex-start; gap: 6px; }
   .roles__who .ico { width: 18px; height: 18px; }
   .roles :is(th, td) { padding: 12px 10px 12px 0; }
@@ -708,9 +709,9 @@ body::before {
 
 /* ---- design pages from U's sketch (2026-12-26): a sentence, a view switch, then the picture takes the rest ---- */
 .slide--stage .checklist { margin: 18px 0 0; }
-.peek { padding: 0; font: inherit; line-height: inherit; color: var(--accent); text-align: inherit; background: none; border: 0; border-bottom: 2px solid currentColor; cursor: pointer; }
-.peek:hover { color: var(--accent-hi); }
-.peek--num, .peek--num:hover { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }   /* the 30% cost saving looks the same everywhere: bold white (U, 2026-12-28) */
+/* words with a tip: bold white over a gold line, everywhere (U, 2026-12-28) */
+.peek { padding: 0; font: inherit; font-weight: 700; line-height: inherit; color: var(--ink); text-align: inherit; background: none; border: 0; border-bottom: 2px solid var(--accent); cursor: pointer; }
+.peek:hover { border-bottom-color: var(--accent-hi); }
 .views { display: flex; flex-direction: column; min-width: 0; }
 /* the view switch is a tab sitting on the picture's top left corner (U, 2026-12-26) */
 .views__bar { display: flex; margin-bottom: -2px; }
@@ -738,6 +739,12 @@ body::before {
 .view__h { font-weight: 700; line-height: var(--lh-text); }
 /* side menu: the list on the left picks which screen of the current tab is shown (U, 2026-12-27) */
 .pick, .view__cap { display: none; }
+.pick { position: relative; }
+.pick::after { content: ""; position: absolute; right: 12px; top: 50%; width: 10px; height: 6px; margin-top: -3px; background: currentColor; clip-path: polygon(0 0, 20% 0, 20% 33%, 40% 33%, 40% 66%, 60% 66%, 60% 33%, 80% 33%, 80% 0, 100% 0, 100% 33%, 80% 33%, 80% 66%, 60% 66%, 60% 100%, 40% 100%, 40% 66%, 20% 66%, 20% 33%, 0 33%); pointer-events: none; }
+.pick select { width: 100%; height: 40px; padding: 0 30px 0 12px; font-family: var(--font-cjk); font-size: 1rem; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-card); appearance: none; text-overflow: ellipsis; cursor: pointer; }
+/* design system: which product is shown, beside the dark / light switch (U, 2026-12-28) */
+.pick--sys { display: block; width: 160px; margin: 0 0 10px 12px; }
+@media (min-width: 961px) { .pick--sys select { height: 36px; } }
 .views[hidden] { display: none; }
 /* feature list: one open at a time, its words and side menu unfold under it (U merged these pages, 2026-12-27) */
 .feats { border: 2px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
@@ -775,11 +782,9 @@ body::before {
   .slide--menu .seg { flex: none; border-radius: var(--radius-card); }
   .slide--menu .seg button { padding: 6px 14px; }
   .slide--menu .view .ph--wide { border-top-left-radius: var(--radius-card); }
-  .pick { display: block; position: relative; flex: 1; min-width: 0; }
+  .pick { display: block; flex: 1; min-width: 0; }
   .pick[hidden] { display: none; }
   .view__cap { display: block; margin-top: 12px; }   /* before / after caption goes under its picture */
-  .pick::after { content: ""; position: absolute; right: 12px; top: 50%; width: 10px; height: 6px; margin-top: -3px; background: currentColor; clip-path: polygon(0 0, 20% 0, 20% 33%, 40% 33%, 40% 66%, 60% 66%, 60% 33%, 80% 33%, 80% 0, 100% 0, 100% 33%, 80% 33%, 80% 66%, 60% 66%, 60% 100%, 40% 100%, 40% 66%, 20% 66%, 20% 33%, 0 33%); pointer-events: none; }
-  .pick select { width: 100%; height: 40px; padding: 0 30px 0 12px; font-family: var(--font-cjk); font-size: 1rem; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-card); appearance: none; text-overflow: ellipsis; cursor: pointer; }
 }
 .phones { display: flex; justify-content: center; gap: 24px; padding: 24px; border: 2px solid var(--line); border-radius: var(--radius-card); }
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 44px; margin: 0; padding: 0; list-style: none; }
