@@ -634,7 +634,8 @@ body::before {
 .match__head span + span { grid-column: 3; }
 .match__list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
 .match__card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 14px; min-width: 0; padding: 14px 20px; border: 2px solid var(--line); border-radius: var(--radius-card); }
-.match__card--to { grid-template-columns: minmax(0, 1fr); border-color: var(--accent-deep); }
+.match__card--to { grid-template-columns: minmax(0, 1fr); color: var(--on-accent); background: var(--accent); border-color: var(--accent); }   /* solid (U, 2026-12-28) */
+.match__card--to :is(.duo__t, .duo__p, .match__tag) { color: inherit; }
 .match__card .step__n { margin-top: 0.42em; padding: 0; font-size: 0.95em; color: var(--detect); background: none; }   /* green, no fill (U, 2026-12-28) */
 :root[data-theme="win95"] .match__card .step__n { color: #007A00; }   /* the neon is unreadable on white */
 .match__tag { display: none; }
@@ -664,11 +665,11 @@ body::before {
 .team dd { margin: 0; line-height: var(--lh-text); }
 .roles { width: 100%; border-collapse: collapse; text-align: left; }
 .roles :is(th, td) { padding: 18px 24px 18px 0; border-bottom: 2px solid var(--line-soft); line-height: 1.6; vertical-align: top; }
-.roles thead :is(th, td) { padding-block: 0 10px; border-color: var(--line); color: var(--accent); font-weight: 700; }
+.roles thead :is(th, td) { padding-block: 0 10px; border-color: var(--line); color: var(--ink-dim); font-weight: 700; }
 .roles tbody th { font-weight: 700; }
 .roles tbody th { word-break: keep-all; }
-.roles__who { display: flex; align-items: center; gap: 14px; }
-.roles__who .ico { flex: none; width: 36px; height: 36px; color: var(--accent); }
+.roles__who { display: flex; align-items: center; gap: 10px; }
+.roles__who .ico { flex: none; width: 24px; height: 24px; color: var(--accent); }
 :root:not([lang="en"]) .duo__t s { white-space: nowrap; }
 :is(.confirm-box__title, .view__h) { text-wrap: balance; }
 .flows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
@@ -695,7 +696,7 @@ body::before {
   .pair > div { grid-template-rows: auto; grid-row: auto; }
   .roles { font-size: 0.92em; }
   .roles__who { flex-direction: column; align-items: flex-start; gap: 6px; }
-  .roles__who .ico { width: 24px; height: 24px; }
+  .roles__who .ico { width: 18px; height: 18px; }
   .roles :is(th, td) { padding: 12px 10px 12px 0; }
 }
 
