@@ -164,7 +164,7 @@ body::before {
 }
 .ph__name { font-family: var(--font-pixel); font-size: 0.58rem; line-height: 1.5; color: var(--ink-dim); letter-spacing: 0.01em; word-break: break-all; }
 .ph__desc { font-size: 0.84rem; color: var(--ink-mid); }
-.ph.has-img::before, .ph.has-img > :not(img, .detect, .ph__zoom) { display: none; }
+.ph.has-img::before, .ph.has-img > :not(img, .detect, .ph__zoom, .pins) { display: none; }
 .ph.has-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .win__photo .ph.has-img > img { object-position: center 80%; -webkit-user-drag: none; user-select: none; }
 .ph--wide.has-img > img { object-fit: contain; }   /* case-study screenshots are never cropped */
@@ -444,7 +444,7 @@ body::before {
 .modal__ico { flex: none; width: 16px; height: 16px; fill: var(--accent); }   /* 8 x 8 grid, 2px per pixel, as tall as the title text */
 [data-theme="win95"] .modal__ico { fill: #FFFFFF; }
 @media (max-width: 960px) { .modal--deck .modal__ico { width: 12px; height: 12px; } }
-.modal__kicker { font-family: var(--font-pixel-cjk); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 12px; }
+.modal__kicker { font-family: var(--font-pixel-cjk); font-size: 0.72rem; color: var(--ink); letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 12px; }
 .modal__scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 36px 40px; }
 .modal__title {
   display: flex; flex-direction: column; gap: 18px;
@@ -747,38 +747,35 @@ body::before {
 .pick::after { content: ""; position: absolute; right: 12px; top: 50%; width: 10px; height: 6px; margin-top: -3px; background: currentColor; clip-path: polygon(0 0, 20% 0, 20% 33%, 40% 33%, 40% 66%, 60% 66%, 60% 33%, 80% 33%, 80% 0, 100% 0, 100% 33%, 80% 33%, 80% 66%, 60% 66%, 60% 100%, 40% 100%, 40% 66%, 20% 66%, 20% 33%, 0 33%); pointer-events: none; }
 .pick select { width: 100%; height: 40px; padding: 0 30px 0 12px; font-family: var(--font-cjk); font-size: 1rem; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-card); appearance: none; text-overflow: ellipsis; cursor: pointer; }
 .views[hidden] { display: none; }
-/* feature list: one open at a time, its words and side menu unfold under it (U merged these pages, 2026-12-27) */
-.feats { border: 2px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
-.feat + .feat { border-top: 2px solid var(--line); }
-.feat__h { display: block; width: 100%; padding: 14px 18px; font: inherit; line-height: 1.5; text-align: left; color: var(--ink); background: none; border: 0; cursor: pointer; }
-.feat__h:hover { background: var(--surface-2); }
-.feat.is-on .feat__h { font-weight: 700; color: var(--on-accent, #1A1400); background: var(--accent); }
-.feat__h:focus-visible { outline-offset: -4px; }
-.feat__body { padding: 14px 18px; }
-.feat:not(.is-on) .feat__body { display: none; }
-.feat__body:has(> .view__note > .sidemenu) { padding: 0; }
-.feat__body > .view__note:has(> .sidemenu) { margin-top: 0; }
-.feat .sidemenu { border: 0; border-radius: 0; }
-.feat .sidemenu button { padding: 10px 18px 10px 34px; }
-.feat .sidemenu button[aria-pressed="true"] { color: var(--accent); background: var(--surface-2); }
-@media (min-width: 961px) and (max-height: 760px) {   /* short laptops: the whole list fits without scrolling */
-  .feat__h { padding-block: 10px; }
-  .feat .sidemenu button { padding-block: 6px; }
+/* features: tabs on top of the picture, their words stay under the title on the left (U, 2026-12-28) */
+.feat:not(.is-on) { display: none; }
+.stage { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.stage .views { flex: 1; min-height: 0; }
+.seg--feat { align-self: flex-start; margin-bottom: -2px; }
+.stage .ph--wide, .stage .phones { border-top-left-radius: 0; }
+.stage .views .seg button[aria-pressed="true"] { color: var(--accent); background: var(--surface-2); }   /* second level: quieter than the feature tabs */
+@media (min-width: 961px) {
+  .stage .views__bar { position: absolute; top: 0; right: 0; }
+  .stage .views .seg { border-radius: var(--radius-card) var(--radius-card) 0 0; }
 }
-.sidemenu { display: flex; flex-direction: column; border: 2px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
-.sidemenu button { padding: 14px 18px; font: inherit; line-height: 1.5; text-align: left; color: var(--ink); background: none; border: 0; cursor: pointer; }
-.sidemenu button + button { border-top: 2px solid var(--line-soft); }
-.sidemenu button:hover { background: var(--surface-2); }
-.sidemenu button[aria-pressed="true"] { font-weight: 700; color: var(--on-accent, #1A1400); background: var(--accent); }
-.sidemenu button:focus-visible { outline-offset: -4px; }
+@media (min-width: 961px) and (max-width: 1279px) { .stage .seg--feat { margin-bottom: 10px; border-radius: var(--radius-card); } .stage .views__bar { position: static; } }
+@media (min-width: 961px) { :root[lang="en"] .stage .seg--feat { margin-bottom: 10px; border-radius: var(--radius-card); } :root[lang="en"] .stage .views__bar { position: static; } :root[lang="en"] .seg--feat button { padding-inline: 10px; font-size: 0.85rem; } }
+/* numbered balls on the picture, the same numbers explained under the title (U, 2026-12-28) */
+.pin { position: relative; z-index: 0; flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding: 1px 0 0 2px; font-family: var(--font-pixel); font-size: 0.7rem; line-height: 1; color: var(--on-accent); background: var(--accent); --ball: polygon(28% 0, 72% 0, 72% 7%, 86% 7%, 86% 14%, 93% 14%, 93% 28%, 100% 28%, 100% 72%, 93% 72%, 93% 86%, 86% 86%, 86% 93%, 72% 93%, 72% 100%, 28% 100%, 28% 93%, 14% 93%, 14% 86%, 7% 86%, 7% 72%, 0 72%, 0 28%, 7% 28%, 7% 14%, 14% 14%, 14% 7%, 28% 7%); clip-path: var(--ball); }
+.pins { position: absolute; inset: 0; container-type: size; pointer-events: none; }
+.pins__in { position: absolute; inset: 0; margin: auto; width: min(100cqw, 100cqh * var(--r, 100)); height: min(100cqh, 100cqw / var(--r, 0.01)); }
+.pins .pin { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; background: var(--bg); }   /* dark rim, so a ball stands out on any screenshot */
+.pins .pin::before { content: ""; position: absolute; inset: 3px; z-index: -1; background: var(--accent); clip-path: var(--ball); }
+[data-theme="win95"] .pins .pin { background: #FFFFFF; }
+.feat .view__note { margin-top: 0; }
+.is-zoomed .pins { display: none; }
+.pinlist { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.pinlist li { display: flex; align-items: center; gap: 12px; line-height: var(--lh-text); color: var(--ink); }
 .view > .ph[hidden] { display: none; }
 @media (max-width: 960px) {
-  /* phones: the feature list and the side menu become dropdowns (U, 2026-12-27) */
-  .feat:not(.is-on), .feat__h, .slide--menu .sidemenu, .feat .view__note { display: none; }
-  .feat { border: 0; }
-  .feats { border: 0; }
+  /* phones: the feature tabs become a dropdown (U, 2026-12-27) */
+  .seg--feat { display: none; }
   .feat__body { padding: 12px 0 0; }
-  .feat__body:not(:has(> .case__p)) { display: none; }
   .slide--menu .views__bar { gap: 10px; margin: 0 0 12px; }
   .slide--menu .seg { flex: none; border-radius: var(--radius-card); }
   .slide--menu .seg button { padding: 6px 14px; }
@@ -868,8 +865,7 @@ body::before {
 [data-theme="win95"] .deck__menu { background: #C0C0C0; }
 [data-theme="win95"] .deck__menu button { color: #000000; }
 [data-theme="win95"] .deck__menu button:is(:hover, [aria-current]) { color: #FFFFFF; background: #000080; border-left-color: #000080; }
-[data-theme="win95"] :is(.seg button[aria-pressed="true"], .feat.is-on .feat__h) { color: #FFFFFF; background: #000080; }
-[data-theme="win95"] .feat .sidemenu button[aria-pressed="true"] { color: #000080; }
+[data-theme="win95"] :is(.seg button[aria-pressed="true"]) { color: #FFFFFF; background: #000080; }
 
 /* ---- work history: title on the left, timeline on the right ---- */
 .work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 32px 48px; align-items: start; width: 100%; max-width: 1360px; margin: 0 auto; }
