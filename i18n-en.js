@@ -318,8 +318,6 @@ window.UMIN_EN = {
   "選取": "Select",
   "設定": "Set up",
   "套用": "Apply",
-  "不易閱讀與操作的排版": "A layout that was hard to read and use",
-  "依照任務順序重組資訊與操作區": "Information and controls regrouped in task order",
   "IPfinder 改版前": "IPfinder before",
   "IPfinder 改版後": "IPfinder after",
   "規劃權限與極限案例。": "Planned permissions and edge cases.",

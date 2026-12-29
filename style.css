@@ -758,8 +758,7 @@ body::before {
 .slide__text > .view__note:first-child, .view__note[hidden]:first-child + .view__note { margin-top: 0; }
 .view__h { font-weight: 700; line-height: var(--lh-text); }
 /* side menu: the list on the left picks which screen of the current tab is shown (U, 2026-12-27) */
-.pick, .view__cap { display: none; }
-.view__cap--all { display: block; margin-top: 12px; }
+.pick { display: none; }
 .pick { position: relative; }
 .pick::after { content: ""; position: absolute; right: 12px; top: 50%; width: 10px; height: 6px; margin-top: -3px; background: currentColor; clip-path: polygon(0 0, 20% 0, 20% 33%, 40% 33%, 40% 66%, 60% 66%, 60% 33%, 80% 33%, 80% 0, 100% 0, 100% 33%, 80% 33%, 80% 66%, 60% 66%, 60% 100%, 40% 100%, 40% 66%, 20% 66%, 20% 33%, 0 33%); pointer-events: none; }
 .pick select { width: 100%; height: 40px; padding: 0 30px 0 12px; font-family: var(--font-cjk); font-size: 1rem; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-card); appearance: none; text-overflow: ellipsis; cursor: pointer; }
@@ -804,7 +803,6 @@ body::before {
   .pick select { padding: 0 24px 0 10px; }
   .pick::after { right: 10px; }
   .pick[hidden] { display: none; }
-  .view__cap { display: block; margin-top: 12px; }   /* before / after caption goes under its picture */
 }
 .phones { display: flex; justify-content: center; gap: 24px; padding: 24px; border: 2px solid var(--line); border-radius: var(--radius-card); }
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 44px; margin: 0; padding: 0; list-style: none; }
