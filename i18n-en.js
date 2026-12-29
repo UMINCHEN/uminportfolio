@@ -258,7 +258,7 @@ window.UMIN_EN = {
   "後台": "Admin",
   "列表": "List",
   "新增": "Add",
-  "權限設定": "Permission settings",
+  "權限設定": "Settings",
   "色票語意化": "Semantic color tokens",
   "2 次點擊": "2 clicks",
   "，並依據各平台特性調整互動設計。": " and adapting the interaction design to each platform.",

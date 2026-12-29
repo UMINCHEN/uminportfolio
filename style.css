@@ -790,14 +790,19 @@ body::before {
 .pinlist li { display: flex; align-items: center; gap: 12px; line-height: var(--lh-text); color: var(--ink); }
 .view > .ph[hidden] { display: none; }
 @media (max-width: 960px) {
-  /* phones: the feature tabs become a dropdown (U, 2026-12-27) */
+  /* phones: the feature tabs become a dropdown (U, 2026-12-27), on one row with the tabs for its screens (U, 2026-12-29) */
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 12px; }
+  .stage .views:not([hidden]) { display: contents; }
+  .stage .view { grid-column: 1 / -1; }
   .seg--feat { display: none; }
   .feat__body { padding: 12px 0 0; }
-  .slide--menu .views__bar { gap: 10px; margin: 0 0 12px; }
+  .slide--menu .views__bar { grid-area: 1 / 2; margin: 0 0 0 8px; }
   .slide--menu .seg { flex: none; border-radius: var(--radius-card); }
-  .slide--menu .seg button { padding: 6px 14px; }
+  .slide--menu .seg button { padding: 6px clamp(8px, 2.2vw, 14px); font-size: clamp(0.85rem, 3.7vw, 0.95rem); }
   .slide--menu .view .ph--wide { border-top-left-radius: var(--radius-card); }
-  .pick { display: block; flex: 1; min-width: 0; }
+  .pick { display: block; grid-area: 1 / 1; min-width: 0; }
+  .pick select { padding: 0 24px 0 10px; }
+  .pick::after { right: 10px; }
   .pick[hidden] { display: none; }
   .view__cap { display: block; margin-top: 12px; }   /* before / after caption goes under its picture */
 }
