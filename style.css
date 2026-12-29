@@ -456,7 +456,7 @@ body::before {
 }
 .slide--cover .modal__title { font-weight: 400; text-shadow: 2px 2px 0 var(--accent-deep); }   /* pixel type, never bold; gold shadow is 2px on covers, 1.5px on smaller titles (U, 2026-12-26) */
 .modal__sub { font-family: var(--font-pixel-cjk); text-shadow: none; display: block; margin-top: 0.4em; font-size: 0.5em; font-weight: 400; color: var(--ink-dim); }
-.modal__title-year { margin-left: 0.7em; white-space: nowrap; font-family: var(--font-pixel); font-size: 0.74em; }   /* on the subtitle line, same grey (U, 2026-12-26) */
+.modal__title-year { position: relative; top: 0.18em; margin-left: 0.7em; white-space: nowrap; font-family: var(--font-pixel); font-size: 0.74em; }   /* on the subtitle line, same grey (U, 2026-12-26); this font sits high, so it is nudged down to line up */
 .case__h { font-family: var(--font-cjk); font-size: clamp(1.35rem, 2.1vw, 1.9rem); font-weight: 700; line-height: 1.45; color: var(--ink); padding-left: 14px; border-left: 4px solid var(--accent); }
 .case__p { color: var(--ink); font-size: 1em; line-height: var(--lh-text); margin-bottom: 8px; }
 .case__p strong { color: var(--accent); font-weight: 900; }
@@ -623,7 +623,7 @@ body::before {
   .roles-box .roles :is(th, td) { vertical-align: middle; }
   /* first page: the year sits in the bottom left corner, level with the picture (U, 2026-12-26) */
   .modal--deck:not(#m-bio) .slide--cover .slide__text { position: relative; align-self: stretch; }
-  .modal--deck:not(#m-bio) .modal__title-year { position: absolute; left: 0; bottom: 0; margin: 0; line-height: 1; }
+  .modal--deck:not(#m-bio) .modal__title-year { position: absolute; left: 0; top: auto; bottom: -0.125em; margin: 0; line-height: 1; }
   /* last page: the next project's card fills the same area as the pictures */
   .slide--end > .slide__next { align-self: stretch; }
   .slide--end > .slide__next .ph { flex: 1; aspect-ratio: auto; max-height: none; min-height: 180px; }
