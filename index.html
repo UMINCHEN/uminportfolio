@@ -94,7 +94,7 @@
         <button type="button" class="btn btn--sq" id="langToggle" aria-label="Switch to English" data-tip="Switch to English"><svg class="ico ico--lang ico--to-en" aria-hidden="true"><use href="#i-en"/></svg><svg class="ico ico--lang ico--to-zh" aria-hidden="true"><use href="#i-zh"/></svg></button>
         <a class="btn btn--sq" href="https://www.linkedin.com/in/uminchen/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn"><svg class="ico ico--in" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
         <button type="button" class="btn btn--sq" data-modal="m-mail" aria-label="Email" data-tip="Email"><svg class="ico ico--mail" aria-hidden="true"><use href="#i-mail"/></svg></button>
-        <a class="btn btn--sq" href="https://drive.google.com/file/d/1GXfioWyQ6EBkZTVLCT1Z5Gu1c9mbMaPH/view?usp=drive_link" target="_blank" rel="noopener" aria-label="下載履歷 CV" data-tip="下載履歷"><svg class="ico ico--doc" aria-hidden="true"><use href="#i-doc"/></svg></a>
+        <a class="btn btn--sq" href="https://drive.google.com/file/d/1Q_TpeZ9gcHv9qalKmh5Cq-OlqpNPk4ry/view?usp=drive_link" data-resume="href" target="_blank" rel="noopener" aria-label="下載履歷 CV" data-tip="下載履歷"><svg class="ico ico--doc" aria-hidden="true"><use href="#i-doc"/></svg></a>
       </div>
     </div>
   </header>
@@ -385,7 +385,7 @@
                   <div class="chat__acts">
                     <button type="button" class="btn btn--sq" data-modal="m-mail" aria-label="寫信給我" data-tip="寫信給我"><svg class="ico ico--mail" aria-hidden="true"><use href="#i-mail"/></svg></button>
                     <button type="button" class="btn btn--sq" data-confirm-external="https://www.linkedin.com/in/uminchen/" aria-label="LinkedIn" data-tip="LinkedIn"><svg class="ico ico--in" aria-hidden="true"><use href="#i-linkedin"/></svg></button>
-                    <button type="button" class="btn btn--sq" data-confirm-external="https://drive.google.com/file/d/1GXfioWyQ6EBkZTVLCT1Z5Gu1c9mbMaPH/view?usp=drive_link" aria-label="看履歷" data-tip="看履歷"><svg class="ico ico--doc" aria-hidden="true"><use href="#i-doc"/></svg></button>
+                    <button type="button" class="btn btn--sq" data-confirm-external="https://drive.google.com/file/d/1Q_TpeZ9gcHv9qalKmh5Cq-OlqpNPk4ry/view?usp=drive_link" data-resume="data-confirm-external" aria-label="看履歷" data-tip="看履歷"><svg class="ico ico--doc" aria-hidden="true"><use href="#i-doc"/></svg></button>
                   </div>
                 </div>
               </div>
@@ -1325,12 +1325,20 @@
         });
       }
       var langBtn = document.getElementById('langToggle');
+      var RESUME = {
+        zh: 'https://drive.google.com/file/d/1Q_TpeZ9gcHv9qalKmh5Cq-OlqpNPk4ry/view?usp=drive_link',
+        en: 'https://drive.google.com/file/d/1GXfioWyQ6EBkZTVLCT1Z5Gu1c9mbMaPH/view?usp=drive_link'
+      };
       function setLang(next) {
         lang = next;
         var en = lang === 'en';
         document.documentElement.lang = en ? 'en' : 'zh-Hant';
         translate(document.body);
         renderHeads();
+        // 履歷：中文版開中文履歷，英文版開英文履歷（data-resume 寫連結放在哪個屬性）
+        Array.prototype.forEach.call(document.querySelectorAll('[data-resume]'), function (el) {
+          el.setAttribute(el.getAttribute('data-resume'), en ? RESUME.en : RESUME.zh);
+        });
         document.title = en ? window.UMIN_EN_META.title : zhTitle;
         desc.content = en ? window.UMIN_EN_META.description.replace('{years}', years) : zhDesc;
         var label = en ? '切換中文' : 'Switch to English';
