@@ -210,7 +210,7 @@ window.UMIN_EN = {
   "建立並維護跨產品的設計系統，優化並整併既有產品進入生態系，讓介面更一致，開發也更有效率。": "Built and maintained a cross-product design system, and refined existing products and merged them into the ecosystem, making interfaces more consistent and development faster.",
   "梳理流程與文件，建立跨平台工作流程": "Sorted out flows and documentation, and set up a cross-platform workflow",
   "整合既有產品與競品的操作流程，設計 AIoT 跨平台產品，並在交付時建立團隊的工作流程。": "Combined flows from existing and competing products to design the AIoT cross-platform products, and set up a team workflow at handoff.",
-  "成果｜建立協作機制": "Results｜Setting up how we work together",
+  "成果｜建立部門協作機制": "Results｜Setting up how teams work together",
   "以競品確認各產品定位、功能。": "Use competitors to confirm each product's positioning and features.",
   "確認欄位/可行性。": "Confirm data fields / feasibility.",
   "資料與互動邏輯。": "Data and interaction logic.",
