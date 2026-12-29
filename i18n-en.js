@@ -193,7 +193,7 @@ window.UMIN_EN = {
   "規格": "Platforms",
   "語系": "Languages",
   "我的角色": "My role",
-  "我負責規劃安防監控生態系，整合 B2B 桌面端與 B2C 行動 App，涵蓋多平台即時監控、事件處理、設備與權限管理等核心功能，主要應用於智慧工地場景，滿足不同使用角色的監控與管理需求。": "I planned a security monitoring ecosystem that joins a B2B desktop system and a B2C mobile app. It covers live monitoring, events, devices and permissions across platforms, mainly for smart construction sites, and meets the needs of each role.",
+  "我主責規劃涵蓋6個產品的安防監控生態系，整合 B2B 桌面端與 B2C 行動 App，涵蓋多平台即時監控、事件處理、設備與權限管理等核心功能，主要應用於智慧工地場景，滿足不同使用角色的監控與管理需求。": "I led planning for a 6-product security ecosystem that joins B2B desktop and B2C mobile. It covers live monitoring, events, devices and permissions across platforms, mainly for smart construction sites, and meets each role's needs.",
   "中 / 英 / 日": "Chinese / English / Japanese",
   "功能規劃": "Feature planning",
   "UI/UX設計": "UI/UX design",
