@@ -209,7 +209,7 @@ window.UMIN_EN = {
   "梳理流程與文件，建立跨平台工作流程": "Sorted out flows and documentation, and set up a cross-platform workflow",
   "整合既有產品與競品的操作流程，設計 AIoT 跨平台產品，並在交付時建立團隊的工作流程。": "Combined flows from existing and competing products to design the AIoT cross-platform products, and set up a team workflow at handoff.",
   "成果｜建立部門協作機制": "Results｜Setting up how teams work together",
-  "以下是我如何與團隊中各成員協作。": "How I work with each teammate.",
+  "經過完整的0-1流程，以下是我如何與團隊中各成員協作。": "How I worked with the team, 0 to 1.",
   "盤點既有產品與競品，釐清各產品定位與資訊架構。": "Reviewed our products and competitors to clarify positioning and information architecture.",
   "確認必要欄位與開發可行性，減少後續來回修改。": "Confirmed required fields and feasibility to cut rework.",
   "協作將設計系統落地為跨產品共用，確認資料流向與畫面狀態。": "Built the design system for use across products; confirmed data flow and screen states.",
