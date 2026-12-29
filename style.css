@@ -443,7 +443,7 @@ body::before {
   background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(6px);
 }
 .modal__name { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.modal__ico { flex: none; width: 16px; height: 16px; fill: var(--accent); }   /* 8 x 8 grid, 2px per pixel, as tall as the title text */
+.modal__ico { flex: none; width: 16px; height: 16px; fill: var(--ink-dim); }   /* 8 x 8 grid, 2px per pixel, as tall as the title text */
 [data-theme="win95"] .modal__ico { fill: #FFFFFF; }
 @media (max-width: 960px) { .modal--deck .modal__ico { width: 12px; height: 12px; } }
 .modal__kicker { font-family: var(--font-pixel-cjk); font-size: 0.72rem; color: var(--ink); letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 12px; }
