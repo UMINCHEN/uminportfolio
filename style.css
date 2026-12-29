@@ -687,7 +687,7 @@ body::before {
 .sums__h { margin: 0; font-size: 0.9em; font-weight: 700; line-height: 1.4; color: var(--ink-dim); }
 .sums .checklist { margin: 10px 0 24px; }
 .sums .checklist:last-child { margin-bottom: 0; }
-@media (min-width: 961px) and (max-height: 760px) { .sums .checklist { margin: 6px 0 14px; } .sums .checklist li { font-size: 0.94em; line-height: 1.5; } .measure tbody th { width: 11.5em; } }
+@media (min-width: 961px) and (max-height: 760px) { .sums .checklist { margin: 4px 0 12px; } .sums .checklist li { font-size: 0.94em; line-height: 1.5; } .measure tbody th { width: 11.5em; } }
 @media (min-width: 961px) {
   .measure { grid-template-rows: auto 1fr; }
   .measure .roles { height: 100%; }        /* 各列平均撐滿，跟其他頁的圖片一樣高 */
