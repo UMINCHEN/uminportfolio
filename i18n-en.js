@@ -200,7 +200,7 @@ window.UMIN_EN = {
   "挑戰｜挑戰與核心決策": "Challenge｜Challenges and key decisions",
   "核心決策": "Key decisions",
   "沒有PM，規格書與文件不足，需求也模糊，專案啟動成本極高。": "No PM, few specs or documents and vague requirements made it very costly to get started.",
-  "既有產品之間的操作方式不一致，且多處違反易用性原則。": "Existing products worked in inconsistent ways and broke usability principles in many places.",
+  "既有產品外觀與操作方式不一致，且多處違反易用性原則。": "Existing products looked and worked differently, and broke usability principles in many places.",
   "網頁、APP與桌面應用程式等多個產品必須同時啟動。": " so web, app and desktop products all had to start at the same time.",
   "。": ".",
   "老闆馬上就要，": "The boss wanted them right now,",
