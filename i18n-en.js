@@ -263,7 +263,7 @@ window.UMIN_EN = {
   "2 次點擊": "2 clicks",
   "，並依據各平台特性調整互動設計。": " and adapting the interaction design to each platform.",
   "監控主視窗：桌面": "Main monitoring window: desktop",
-  "監控主窗格: 參考Figma的版面，將中央定義為主瀏覽區，右鍵或搭配底部小工具列可針對影像作進階操作。": "Main monitoring pane: modelled on Figma's layout, with the centre as the main viewing area. Right-click or use the small bottom toolbar for advanced actions on the video.",
+  "監控主視窗: 參考Figma的版面，將中央定義為主瀏覽區，右鍵或搭配底部小工具列可針對影像作進階操作。": "Main monitoring window: modelled on Figma's layout, with the centre as the main viewing area. Right-click or use the small bottom toolbar for advanced actions on the video.",
   "左側為設備清單，會顯示出當前窗格中監控的影像對應設備。": "The device list on the left shows which device each video in the current pane comes from.",
   "右側為事件列表與操作區，可移動攝影機、備份以及對彈出的事件作應對處理。": "Events and controls sit on the right: move the camera, back up footage and respond to events as they pop up.",
   "IP輸入": "IP entry",
