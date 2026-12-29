@@ -338,6 +338,8 @@ body::before {
 .tile__cap { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 20px; border-top: 2px solid var(--line); font-family: var(--font-pixel-cjk); font-size: var(--cap-size); line-height: 1.4; word-break: keep-all; }
 .tile__title { text-shadow: 1.5px 1.5px 0 var(--accent-shade); }
 .tile__name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tile__name--run { display: block; }   /* NFT: the subtitle runs on right after the title (U, 2026-12-29) */
+.tile__name--run .tile__sub { white-space: nowrap; }
 .tile__sub { font-size: 0.95rem; color: var(--ink-dim); }
 .tile--sm .tile__cap { gap: 6px; min-height: calc(var(--cap-size) * 2.8 + 22px); padding-left: 8px; padding-right: 4px; letter-spacing: 0; }
 /* the three small tiles share their rows, so images and captions stay level even if one title wraps */
