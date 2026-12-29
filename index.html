@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=206" />
+  <link rel="stylesheet" href="style.css?v=207" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -770,7 +770,7 @@
             <div class="feats">
               <div class="feat is-on">
                 <div class="feat__body">
-                  <div class="view__note"><ol class="pinlist"><li><span class="pin" aria-hidden="true">1</span><span>監控主視窗: 參考Figma的版面，將中央定義為主瀏覽區，右鍵或搭配底部小工具列可針對影像作進階操作。</span></li><li><span class="pin" aria-hidden="true">2</span><span>左側為設備清單，會顯示出當前窗格中監控的影像對應設備。</span></li><li><span class="pin" aria-hidden="true">3</span><span>右側為事件列表與操作區，可移動攝影機、備份以及對彈出的事件作應對處理。</span></li></ol></div>
+                  <div class="view__note"><ol class="pinlist"><li><span class="pin" aria-hidden="true">1</span><span>監控主視窗: 從Figma的版面布局獲取靈感，將中央定義為主瀏覽區，右鍵或搭配底部小工具列可針對影像作進階操作。</span></li><li><span class="pin" aria-hidden="true">2</span><span>左側為設備清單，透過與設備名稱不對齊的勾勾與色底讓使用者清楚辨識設備狀態與對應窗格。</span></li><li><span class="pin" aria-hidden="true">3</span><span>右側為事件列表與操作區，可移動攝影機、備份以及對彈出的事件作應對處理。</span></li></ol></div>
                   <div class="view__note" hidden><ol class="pinlist"><li><span class="pin" aria-hidden="true">1</span><span>IP輸入</span></li><li><span class="pin" aria-hidden="true">2</span><span>卡片式顯示設備(icon)</span></li><li><span class="pin" aria-hidden="true">3</span><span>警報設定</span></li></ol></div>
                 </div>
               </div>
@@ -1204,7 +1204,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=119"></script>
+  <script src="i18n-en.js?v=120"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1724,8 +1724,8 @@
             btn.appendChild(letter);
           }
           btn.appendChild(document.createElement('span')).textContent = name;
-          btn.addEventListener('click', function () {
-            if (menu && menu.btn === btn) setMenu(menu.hidden);   // 有小目錄的段落：先選要看哪一頁
+          btn.addEventListener('click', function (e) {
+            if (menu && menu.btn === btn) setMenu(menu.hidden || (menu.hover && e.detail > 0));   // 有小目錄的段落：先選要看哪一頁
             else go(i);
           });
           if (slide.dataset.nav) addMenu(btn, name);
@@ -1768,6 +1768,18 @@
           hold.append(btn, menu);
           toc.appendChild(hold);
           m.addEventListener('pointerdown', function (e) { if (!hold.contains(e.target)) setMenu(false); }, true);
+          // 滑鼠移上去就展開、離開就收起（2026-12-29 指定）；觸控與鍵盤維持按一下展開
+          hold.addEventListener('pointerenter', function (e) {
+            if (e.pointerType !== 'mouse') return;
+            window.clearTimeout(menu.timer);
+            menu.hover = true;
+            setMenu(true);
+          });
+          hold.addEventListener('pointerleave', function (e) {
+            if (e.pointerType !== 'mouse') return;
+            menu.hover = false;
+            menu.timer = window.setTimeout(function () { setMenu(false); }, 200);
+          });
         }
         function setMenu(on) {
           if (!menu) return;

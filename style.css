@@ -865,6 +865,7 @@ body::before {
 @media (min-width: 961px) {
   .deck__caret { transform: rotate(-90deg); }
   .deck__menu { bottom: calc(100% + 10px); left: 0; width: max-content; }
+  .deck__menu::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; }   /* the mouse can cross the gap without closing it */
 }
 @media (max-width: 960px) {
   .modal--deck .modal__bar { position: relative; z-index: 5; }
