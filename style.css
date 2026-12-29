@@ -669,7 +669,8 @@ body::before {
 }
 .team > div { padding: 12px 0; border-bottom: 2px solid var(--line-soft); }
 .team > div:first-child { padding-top: 0; }
-.team dt { font-weight: 700; color: var(--accent); line-height: 1.6; }
+.team dt { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--accent); line-height: 1.6; }
+.team .ico { flex: none; width: 24px; height: 24px; color: var(--ink-dim); }   /* grey green like the project overview icons */
 .team dd { margin: 0; line-height: var(--lh-text); }
 .roles { width: 100%; border-collapse: collapse; text-align: left; }
 .roles :is(th, td) { padding: 18px 24px 18px 0; border-bottom: 2px solid var(--line-soft); line-height: 1.6; vertical-align: top; }

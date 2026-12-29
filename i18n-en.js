@@ -324,7 +324,7 @@ window.UMIN_EN = {
   "權限規劃文件": "Permission planning document",
   "跨平台產品畫面總覽": "Overview of screens across platforms",
   "權限設定畫面": "Permission settings",
-  "成果｜推動產品上線並整合生態系": "Results｜Shipping products into one ecosystem",
+  "成果｜成果總結": "Results｜Results summary",
   "推行6項產品上線。": "Drove 6 products to launch.",
   "優化2項既有產品，並整合入生態系。": "Improved 2 existing products and brought them into the ecosystem.",
   "產品涵蓋網頁、APP與桌面應用程式，支援中、英、日三種語系。": "Covered web, mobile and desktop, in Chinese, English and Japanese.",
@@ -342,7 +342,7 @@ window.UMIN_EN = {
   "請 FAE 與管理者實際操作核心任務，記錄完成率與錯誤次數": "Have FAEs and admins carry out core tasks, and record completion rates and errors",
   "操作後填寫易用性量表 (SUS) 與簡短訪談，比較新舊版的分數": "Run a usability scale (SUS) and a short interview after each session, and compare scores for the old and new versions",
   "記錄語音指令的成功率，以及中途改回手動操作的比例": "Record how often voice commands succeed, and how often users switch back to manual steps",
-  "追蹤元件複用率，以及新頁面的設計與開發工時": "Track how often components are reused, and the design and development hours per new page",
+  "追蹤元件複用率，以及新頁面設計與開發節省的工時": "Track how often components are reused, and the design and development hours saved on new pages",
   "成果｜從單一介面延伸為產品系統": "Results｜From single screens to a product system",
   "跨產品設計系統 / 元件一覽": "Design system / component overview",
 
