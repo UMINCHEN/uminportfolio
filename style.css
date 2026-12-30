@@ -29,7 +29,7 @@
   --detect: #39FF14;   /* detection box drawn on U's photos */
   --accent:      #FFB62E;
   --accent-hi:   #FFD07A;   /* hover */
-  --accent-link: #F46EE0;   /* words that open a tip or an outside document */
+  --accent-link: #F46EE0;   /* words that open a tip or an outside document, and the map pins */
   --accent-shade: #B87000;  /* text shadow on the smaller pixel titles: brighter, so it reads at 1.5px */
   --accent-deep: #8F5600;   /* pressed / hard shadow / emboss */
   --on-accent:   #1A1400;   /* dark text on gold */
@@ -812,11 +812,11 @@ body::before {
 @media (min-width: 961px) and (max-width: 1279px) { .stage .seg--feat { margin-bottom: 10px; border-radius: var(--radius-card); } .stage .views__bar { position: static; } }
 @media (min-width: 961px) { :root[lang="en"] .stage .seg--feat { margin-bottom: 10px; border-radius: var(--radius-card); } :root[lang="en"] .stage .views__bar { position: static; } :root[lang="en"] .seg--feat button { padding-inline: 10px; font-size: 0.85rem; } }
 /* numbered pixel map pins whose tip marks the spot (U, 2026-12-30), on the picture, the same numbers explained under the title (U, 2026-12-28) */
-.pin { position: relative; z-index: 0; flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0 0 7px 2px; font-family: var(--font-pixel); font-size: 0.7rem; line-height: 1; color: var(--on-accent); background: var(--accent); --gem: polygon(77.78% 0%, 77.78% 11.11%, 88.89% 11.11%, 88.89% 22.22%, 88.89% 22.22%, 88.89% 33.33%, 88.89% 33.33%, 88.89% 44.44%, 88.89% 44.44%, 88.89% 55.56%, 88.89% 55.56%, 88.89% 66.67%, 77.78% 66.67%, 77.78% 77.78%, 66.67% 77.78%, 66.67% 88.89%, 55.56% 88.89%, 55.56% 100%, 44.44% 100%, 44.44% 88.89%, 33.33% 88.89%, 33.33% 77.78%, 22.22% 77.78%, 22.22% 66.67%, 11.11% 66.67%, 11.11% 55.56%, 11.11% 55.56%, 11.11% 44.44%, 11.11% 44.44%, 11.11% 33.33%, 11.11% 33.33%, 11.11% 22.22%, 11.11% 22.22%, 11.11% 11.11%, 22.22% 11.11%, 22.22% 0%); clip-path: var(--gem); }
+.pin { position: relative; z-index: 0; flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0 0 7px 2px; font-family: var(--font-pixel); font-size: 0.7rem; line-height: 1; color: var(--on-accent); background: var(--accent-link); --gem: polygon(77.78% 0%, 77.78% 11.11%, 88.89% 11.11%, 88.89% 22.22%, 88.89% 22.22%, 88.89% 33.33%, 88.89% 33.33%, 88.89% 44.44%, 88.89% 44.44%, 88.89% 55.56%, 88.89% 55.56%, 88.89% 66.67%, 77.78% 66.67%, 77.78% 77.78%, 66.67% 77.78%, 66.67% 88.89%, 55.56% 88.89%, 55.56% 100%, 44.44% 100%, 44.44% 88.89%, 33.33% 88.89%, 33.33% 77.78%, 22.22% 77.78%, 22.22% 66.67%, 11.11% 66.67%, 11.11% 55.56%, 11.11% 55.56%, 11.11% 44.44%, 11.11% 44.44%, 11.11% 33.33%, 11.11% 33.33%, 11.11% 22.22%, 11.11% 22.22%, 11.11% 11.11%, 22.22% 11.11%, 22.22% 0%); clip-path: var(--gem); }
 .pins { position: absolute; inset: 0; container-type: size; pointer-events: none; }
 .pins__in { position: absolute; inset: 0; margin: auto; width: min(100cqw, 100cqh * var(--r, 100)); height: min(100cqh, 100cqw / var(--r, 0.01)); }
 .pins .pin { position: absolute; width: 45px; height: 45px; margin: -40px 0 0 -22px; background: var(--bg); }   /* dark rim, so a number stands out on any screenshot */
-.pins .pin::before { content: ""; position: absolute; inset: 4.5px; z-index: -1; background: var(--accent); clip-path: var(--gem); }
+.pins .pin::before { content: ""; position: absolute; inset: 4.5px; z-index: -1; background: var(--accent-link); clip-path: var(--gem); }
 [data-theme="win95"] .pins .pin { background: #FFFFFF; }
 .feat .view__note { margin-top: 0; }
 .is-zoomed .pins { display: none; }
