@@ -95,13 +95,13 @@ body::before {
   background: url('images/bg-floor.png?v=1') center bottom / 3840px 360px no-repeat;
 }
 @media (max-width: 960px) { body::before { background-size: 1920px 180px; } }
-@media (min-width: 961px) { body::before { background: url('images/bg-top-globe.png?v=2') center top 1px / 720px 78px no-repeat, url('images/bg-floor.png?v=1') center bottom / 3840px 360px no-repeat, url('images/bg-stars.png?v=1') center top / 960px 720px; } }
+@media (min-width: 961px) { body::before { background: url('images/bg-top-globe.png?v=3') center top 1px / 720px 78px no-repeat, url('images/bg-floor.png?v=1') center bottom / 3840px 360px no-repeat, url('images/bg-stars.png?v=1') center top / 960px 720px; } }
 @media (min-width: 1860px) {
   body::before {
     background:
-      url('images/bg-left.png?v=2') left calc(25vw - 454px) top / 216px 600px no-repeat,
-      url('images/bg-right.png?v=2') right calc(25vw - 454px) top / 216px 600px no-repeat,
-      url('images/bg-top.png?v=2') center top 1px / 720px 78px no-repeat,
+      url('images/bg-left.png?v=3') left calc(25vw - 454px) top / 216px 600px no-repeat,
+      url('images/bg-right.png?v=3') right calc(25vw - 454px) top / 216px 600px no-repeat,
+      url('images/bg-top.png?v=3') center top 1px / 720px 78px no-repeat,
       url('images/bg-floor.png?v=1') center bottom / 3840px 360px no-repeat,
       url('images/bg-stars.png?v=1') center top / 960px 720px;
   }
