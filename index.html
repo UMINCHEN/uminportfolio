@@ -765,12 +765,12 @@
         </section>
 
         <section class="slide slide--stage slide--menu" data-nav="設計亮點" hidden>
-          <h3 class="case__h">設計｜設計亮點</h3>
+          <h3 class="case__h">設計｜設計亮點：<wbr>監控主視窗</h3>
           <div class="slide__text">
             <div class="feats">
               <div class="feat is-on">
                 <div class="feat__body">
-                  <div class="view__note"><ol class="pinlist"><li><span class="pin" aria-hidden="true">1</span><span>監控主視窗: 從Figma的版面布局獲取靈感，將中央定義為主瀏覽區，右鍵或搭配底部小工具列可針對影像作進階操作。</span></li><li><span class="pin" aria-hidden="true">2</span><span>左側為設備清單，透過與設備名稱不對齊的勾勾與色底讓使用者清楚辨識設備狀態與對應窗格。</span></li><li><span class="pin" aria-hidden="true">3</span><span>右側為事件列表與操作區，可移動攝影機、備份以及對彈出的事件作應對處理。</span></li></ol></div>
+                  <div class="view__note"><ol class="pinlist"><li><span class="pin" aria-hidden="true">1</span><span>從Figma的版面布局獲取靈感，將中央定義為主瀏覽區，右鍵或搭配底部小工具列可針對影像作進階操作。</span></li><li><span class="pin" aria-hidden="true">2</span><span>左側為設備清單，透過與設備名稱不對齊的勾勾與色底讓使用者清楚辨識設備狀態與對應窗格。</span></li><li><span class="pin" aria-hidden="true">3</span><span>右側為事件列表與操作區，可移動攝影機、備份以及對彈出的事件作應對處理。</span></li></ol></div>
                   <div class="view__note" hidden><ol class="pinlist"><li><span class="pin" aria-hidden="true">1</span><span>IP輸入</span></li><li><span class="pin" aria-hidden="true">2</span><span>卡片式顯示設備(icon)</span></li><li><span class="pin" aria-hidden="true">3</span><span>警報設定</span></li></ol></div>
                 </div>
               </div>
@@ -1208,7 +1208,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=125"></script>
+  <script src="i18n-en.js?v=126"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1927,7 +1927,7 @@
       });
       // 設計亮點：圖片上方的分頁選功能，左欄換成它的說明、右邊換成它的畫面；手機用下拉選單選
       Array.prototype.forEach.call(document.querySelectorAll('.slide--menu'), function (slide) {
-        var tabs = slide.querySelectorAll('.seg--feat button'), feats = slide.querySelectorAll('.feat'), boxes = slide.querySelectorAll('.views'), pick = slide.querySelector('.pick--feat select');
+        var tabs = slide.querySelectorAll('.seg--feat button'), feats = slide.querySelectorAll('.feat'), boxes = slide.querySelectorAll('.views'), pick = slide.querySelector('.pick--feat select'), head = slide.querySelector('.case__h');
         function show(i) {
           Array.prototype.forEach.call(tabs, function (t, n) {
             t.setAttribute('aria-pressed', String(n === i));
@@ -1935,6 +1935,10 @@
             boxes[n].hidden = n !== i;
           });
           pick.selectedIndex = i;
+          var name = originalText(tabs[i].firstChild).trim();   // 標題「設計亮點：目前的功能」跟著換（2026-12-30 指定）
+          head.dataset.zh = '設計｜設計亮點：' + name;
+          phrases.set(head, ['設計｜設計亮點：', name]);
+          renderHeads();
         }
         Array.prototype.forEach.call(tabs, function (t, i) { t.addEventListener('click', function () { show(i); }); });
         pick.addEventListener('change', function () { show(pick.selectedIndex); });
