@@ -765,7 +765,7 @@ body::before {
 .peek:hover { color: var(--ink); }
 /* what follows the word tells what it does, no underline (U, 2026-12-30): an arrow opens a document, a question mark shows a tip */
 .peek__out { display: inline-block; width: 7px; height: 7px; margin: 0 4px 0 3px; vertical-align: 0.32em; }   /* one pixel per cell; sits high like a superscript */
-.peek__q { display: inline-block; width: 9px; height: 9px; margin: 0 4px 0 3px; vertical-align: 0.28em; }
+.peek__star { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 3px; vertical-align: 0.3em; }   /* 2px per cell so the * reads at a glance */
 :root[lang="en"] .peek > .ico { margin-right: 0; }   /* English already has a space after the word */
 .views { display: flex; flex-direction: column; min-width: 0; }
 /* the view switch is a tab sitting on the picture's top left corner (U, 2026-12-26) */
