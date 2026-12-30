@@ -819,6 +819,7 @@ body::before {
 .pins .pin::before { content: ""; position: absolute; inset: 4.5px; z-index: -1; background: var(--accent-link); clip-path: var(--gem); }
 [data-theme="win95"] .pins .pin { background: #FFFFFF; }
 .feat .view__note { margin-top: 0; }
+.feat__body .checklist { margin: 0 0 8px; }
 .is-zoomed .pins { display: none; }
 .pinlist { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .pinlist li { display: flex; align-items: flex-start; gap: 12px; line-height: var(--lh-text); color: var(--ink); }
