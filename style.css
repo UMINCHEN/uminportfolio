@@ -925,7 +925,8 @@ body::before {
 .job::before { content: ""; position: absolute; left: 0; top: 0.5em; z-index: 1; width: 12px; height: 12px; background: var(--accent); box-shadow: 1px 1px 0 var(--accent-deep), 2px 2px 0 var(--accent-deep); }
 .job:not(:last-child)::after { content: ""; position: absolute; left: 5px; top: 0.5em; bottom: -0.5em; width: 2px; background: var(--line); }
 .job:last-child { padding-bottom: 0; }
-.job__date { grid-column: 1; font-size: 0.7rem; line-height: 1.8; color: var(--ink-dim); word-spacing: -0.4em; }
+.job__date { grid-column: 1; font-size: 1rem; line-height: 1.6; color: var(--ink-dim); }
+.job__date, .axis__year, .axis__date { font-family: var(--font-pixel-cjk); }   /* small digits in Zpix: thinner strokes and open counters read more clearly than Press Start 2P (U, 2026-12-30) */
 .job__h { grid-column: 1; display: flex; flex-direction: column; gap: 4px; font-family: var(--font-pixel-cjk); font-size: 1.35rem; font-weight: 400; line-height: 1.4; }
 .job__h { font-family: var(--font-cjk); font-weight: 700; }   /* names and roles in sans, here and in the project list */
 :is(.job__h, .proj__name) > .job__role { font-weight: 400; }
@@ -968,28 +969,28 @@ body::before {
 .axis__heads { --axis-gap: 18px; margin-bottom: var(--axis-gap); font-family: var(--font-cjk); font-size: 1rem; line-height: 1.4; color: var(--ink-mid); }
 .axis__heads > :first-child { text-align: right; }
 .axis__heads > :last-child { grid-column: 3; }
-.axis__year { position: relative; grid-column: 2; grid-row: 1; justify-self: center; align-self: start; padding: 8px 0; font-size: 0.7rem; color: var(--accent); background: var(--axis-bg); }
-.axis__item { grid-row: 1; min-width: 0; margin-top: -2px; }   /* the pixel digits sit high in their box: lift the names level with them */
+.axis__year { position: relative; grid-column: 2; grid-row: 1; justify-self: center; align-self: start; padding: 0; font-size: 1.15rem; line-height: 1.5; color: var(--accent); background: var(--axis-bg); }
+.axis__item { grid-row: 1; min-width: 0; }
 .axis__item--l { grid-column: 1; text-align: right; }
 .axis__item--r { grid-column: 3; }
 .axis__name { font-family: var(--font-cjk); font-size: 1.15rem; font-weight: 700; line-height: 1.5; }
 .axis__link { padding: 0; font: inherit; letter-spacing: inherit; color: inherit; text-align: inherit; background: none; border: 0; cursor: pointer; }   /* opens the official site; looks like plain text (U, 2026-12-26) */
 .axis__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; line-height: 1.5; }
 .axis__item--l .axis__meta { flex-direction: row-reverse; }   /* mirrored: the role stays next to the axis side */
-.axis__date { font-size: 0.65rem; line-height: 1.8; color: var(--ink-dim); word-spacing: -0.4em; }
+.axis__date { font-size: 1rem; line-height: 1.5; color: var(--ink-dim); }
 [data-theme="win95"] .axis { --axis-bg: #FFFFFF; }
 #m-bio .slide--axis .slide__text { align-self: center; }
 @media (max-width: 640px) {   /* phones keep both sides, with smaller type */
   .axis__heads, .axis__row { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); column-gap: 8px; }
-  .axis { --axis-gap: 22px; }
-  .axis__item { margin-top: -4px; }   /* sits on the same baseline as the small year digits */
+  .axis { --axis-gap: 14px; }
   .axis__heads { font-size: 0.9rem; }
   .axis__name { font-size: 1rem; }
-  .axis__year { padding: 8px 0 6px; font-size: 0.55rem; }
+  .axis__year { font-size: 1rem; }
   .axis__meta { flex-direction: column; align-items: flex-start; }
   .axis__item--l .axis__meta { flex-direction: column; align-items: flex-end; }
   .axis__meta .job__role { font-size: 0.9rem; line-height: 1.45; }
-  .axis__date { font-size: 0.5rem; }
+  .axis__date { font-size: 0.9rem; line-height: 1.3; white-space: nowrap; }
+  :root[lang="en"] .axis__date { font-size: 0.78rem; }   /* month names are longer: keep them on one line */
 }
 
 /* ---- skills page (About): three groups stacked, four boxes in a row each ---- */
