@@ -92,7 +92,7 @@ body::before {
   position: fixed; inset: 0;
   pointer-events: none; z-index: 0;
   image-rendering: pixelated;
-  background: url('images/bg-floor.png?v=1') center bottom / 3840px 360px no-repeat;
+  background: url('images/bg-floor.png?v=2') center bottom / 3840px 360px no-repeat;
 }
 @media (max-width: 960px) { body::before { background-size: 1920px 180px; } }
 /* laptops: no globes (U, 2026-12-30), just five stars spread evenly from the logo to the buttons.
@@ -108,7 +108,7 @@ body::before {
       url('images/bg-star-white.png?v=1') calc(var(--l) + (var(--r) - var(--l)) * 0.5 - 15px) 17px / 30px 30px no-repeat,
       url('images/bg-star-green.png?v=1') calc(var(--l) + (var(--r) - var(--l)) * 0.75 - 15px) 35px / 30px 30px no-repeat,
       url('images/bg-star-gold.png?v=1') calc(var(--l) + (var(--r) - var(--l)) * 1 - 15px) 19px / 30px 30px no-repeat,
-      url('images/bg-floor.png?v=1') center bottom / 3840px 360px no-repeat,
+      url('images/bg-floor.png?v=2') center bottom / 3840px 360px no-repeat,
       url('images/bg-stars.png?v=1') center top / 960px 720px;
   }
 }
@@ -124,7 +124,7 @@ body::before {
       url('images/bg-star-dot.png?v=1') calc(50vw - 22px) 24px / 45px 45px no-repeat,
       url('images/bg-star-green.png?v=1') calc(50vw - 22px + 1 * min(9vw, 172px)) 28px / 45px 45px no-repeat,
       url('images/bg-star-gold.png?v=1') calc(50vw - 22px + 2 * min(9vw, 172px)) 10px / 45px 45px no-repeat,
-      url('images/bg-floor.png?v=1') center bottom / 3840px 360px no-repeat,
+      url('images/bg-floor.png?v=2') center bottom / 3840px 360px no-repeat,
       url('images/bg-stars.png?v=1') center top / 960px 720px;
   }
 }
