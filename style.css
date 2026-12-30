@@ -751,10 +751,12 @@ body::before {
 .slide--stage .checklist { margin: 18px 0 0; }
 .slide--stage .slide__text > .checklist:first-child { margin-top: 0; }
 /* words with a tip: the same pink purple as document links, everywhere (U, 2026-12-30) */
-.peek { padding: 0; font: inherit; line-height: inherit; color: var(--accent-link); text-align: inherit; background: none; border: 0; border-bottom: 2px solid currentColor; cursor: pointer; }
+.peek { padding: 0; font: inherit; line-height: inherit; color: var(--accent-link); text-align: inherit; background: none; border: 0; white-space: nowrap; cursor: pointer; }
 .peek:hover { color: var(--ink); }
-.peek[data-confirm-external] { border-bottom: 0; white-space: nowrap; }   /* opens a document, not a tip: an arrow instead of the underline (U, 2026-12-30) */
+/* what follows the word tells what it does, no underline (U, 2026-12-30): an arrow opens a document, a question mark shows a tip */
 .peek__out { display: inline-block; width: 7px; height: 7px; margin: 0 4px 0 3px; vertical-align: 0.32em; }   /* one pixel per cell; sits high like a superscript */
+.peek__q { display: inline-block; width: 9px; height: 9px; margin: 0 4px 0 3px; vertical-align: 0.28em; }
+:root[lang="en"] .peek > .ico { margin-right: 0; }   /* English already has a space after the word */
 .views { display: flex; flex-direction: column; min-width: 0; }
 /* the view switch is a tab sitting on the picture's top left corner (U, 2026-12-26) */
 .views__bar { display: flex; margin-bottom: -2px; }
