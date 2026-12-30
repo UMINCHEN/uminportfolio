@@ -255,6 +255,7 @@ window.UMIN_EN = {
   "淺色": "Light",
   "桌面": "Desktop",
   "手機": "Mobile",
+  "網頁": "Web",
   "電視牆": "Video wall",
   "後台": "Admin",
   "列表": "List",
