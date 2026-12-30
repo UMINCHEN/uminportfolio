@@ -29,7 +29,7 @@
   --detect: #39FF14;   /* detection box drawn on U's photos */
   --accent:      #FFB62E;
   --accent-hi:   #FFD07A;   /* hover */
-  --accent-link: #F46EE0;   /* words that open an outside document */
+  --accent-link: #F46EE0;   /* words that open a tip or an outside document */
   --accent-shade: #B87000;  /* text shadow on the smaller pixel titles: brighter, so it reads at 1.5px */
   --accent-deep: #8F5600;   /* pressed / hard shadow / emboss */
   --on-accent:   #1A1400;   /* dark text on gold */
@@ -750,12 +750,11 @@ body::before {
 /* ---- design pages from U's sketch (2026-12-26): a sentence, a view switch, then the picture takes the rest ---- */
 .slide--stage .checklist { margin: 18px 0 0; }
 .slide--stage .slide__text > .checklist:first-child { margin-top: 0; }
-/* words with a tip: bold white over a gold line, everywhere (U, 2026-12-28) */
-.peek { padding: 0; font: inherit; line-height: inherit; color: var(--accent); text-align: inherit; background: none; border: 0; border-bottom: 2px solid currentColor; cursor: pointer; }
-.peek:hover { color: var(--accent-hi); }
-.peek[data-confirm-external] { color: var(--accent-link); border-bottom: 0; white-space: nowrap; }   /* opens a document, not a tip: pink with an arrow, no underline (U, 2026-12-30) */
+/* words with a tip: the same pink purple as document links, everywhere (U, 2026-12-30) */
+.peek { padding: 0; font: inherit; line-height: inherit; color: var(--accent-link); text-align: inherit; background: none; border: 0; border-bottom: 2px solid currentColor; cursor: pointer; }
+.peek:hover { color: var(--ink); }
+.peek[data-confirm-external] { border-bottom: 0; white-space: nowrap; }   /* opens a document, not a tip: an arrow instead of the underline (U, 2026-12-30) */
 .peek__out { display: inline-block; width: 7px; height: 7px; margin: 0 4px 0 3px; vertical-align: 0.32em; }   /* one pixel per cell; sits high like a superscript */
-.peek[data-confirm-external]:hover { color: var(--ink); }
 .views { display: flex; flex-direction: column; min-width: 0; }
 /* the view switch is a tab sitting on the picture's top left corner (U, 2026-12-26) */
 .views__bar { display: flex; margin-bottom: -2px; }
