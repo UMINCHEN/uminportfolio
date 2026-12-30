@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=216" />
+  <link rel="stylesheet" href="style.css?v=217" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -794,14 +794,14 @@
                 <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">桌面</button><button type="button" aria-pressed="false">APP</button></div>
               </div>
               <div class="view">
-                <!-- 菱形數字的位置是圖片的百分比（left / top），換上圖片後在這裡調 -->
+                <!-- 圖釘尖端指的位置是圖片的百分比（left / top），換上圖片後在這裡調 -->
                 <figure class="ph ph--wide" data-name="work-aiot-monitor-desktop.jpg"><figcaption class="ph__name">work-aiot-monitor-desktop.jpg</figcaption><span class="ph__desc">監控主視窗：桌面</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: 50%; top: 28%">1</span><span class="pin" style="left: 12%; top: 28%">2</span><span class="pin" style="left: 88%; top: 28%">3</span></span></span></figure>
               </div>
               <div class="view" hidden>
                 <div class="phones">
-                  <figure class="ph ph--wide" data-name="work-aiot-monitor-app-ip.jpg"><figcaption class="ph__name">work-aiot-monitor-app-ip.jpg</figcaption><span class="ph__desc">IP輸入</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: 14%; top: 8%">1</span></span></span></figure>
-                  <figure class="ph ph--wide" data-name="work-aiot-monitor-app-cards.jpg"><figcaption class="ph__name">work-aiot-monitor-app-cards.jpg</figcaption><span class="ph__desc">卡片式顯示設備(icon)</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: 14%; top: 8%">2</span></span></span></figure>
-                  <figure class="ph ph--wide" data-name="work-aiot-monitor-app-alarm.jpg"><figcaption class="ph__name">work-aiot-monitor-app-alarm.jpg</figcaption><span class="ph__desc">警報設定</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: 14%; top: 8%">3</span></span></span></figure>
+                  <figure class="ph ph--wide" data-name="work-aiot-monitor-app-ip.jpg"><figcaption class="ph__name">work-aiot-monitor-app-ip.jpg</figcaption><span class="ph__desc">IP輸入</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">1</span></span></span></figure>
+                  <figure class="ph ph--wide" data-name="work-aiot-monitor-app-cards.jpg"><figcaption class="ph__name">work-aiot-monitor-app-cards.jpg</figcaption><span class="ph__desc">卡片式顯示設備(icon)</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">2</span></span></span></figure>
+                  <figure class="ph ph--wide" data-name="work-aiot-monitor-app-alarm.jpg"><figcaption class="ph__name">work-aiot-monitor-app-alarm.jpg</figcaption><span class="ph__desc">警報設定</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">3</span></span></span></figure>
                 </div>
               </div>
             </div>
@@ -1534,7 +1534,7 @@
         label(false);
         img.draggable = false;
         ph.classList.add('can-zoom');
-        var pins = ph.querySelector('.pins');   // 菱形數字貼著圖片走，不是貼著外框
+        var pins = ph.querySelector('.pins');   // 圖釘數字貼著圖片走，不是貼著外框
         if (pins) pins.style.setProperty('--r', img.naturalWidth / img.naturalHeight);
         ph.appendChild(btn);
         ph.addEventListener('click', function (e) {
