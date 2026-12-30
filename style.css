@@ -95,13 +95,31 @@ body::before {
   background: url('images/bg-floor.png?v=1') center bottom / 3840px 360px no-repeat;
 }
 @media (max-width: 960px) { body::before { background-size: 1920px 180px; } }
-@media (min-width: 961px) { body::before { background: url('images/bg-top-globe.png?v=3') center top 1px / 720px 78px no-repeat, url('images/bg-floor.png?v=1') center bottom / 3840px 360px no-repeat, url('images/bg-stars.png?v=1') center top / 960px 720px; } }
+/* header stars sit 9vw apart so they never bunch up in the middle (U, 2026-12-30) */
+@media (min-width: 961px) {
+  body::before {
+    background:
+      url('images/bg-star-gold.png?v=1') calc(50vw - 22px - 3 * min(9vw, 172px)) 14px / 45px 45px no-repeat,
+      url('images/bg-star-dot.png?v=1') calc(50vw - 22px - 2 * min(9vw, 172px)) 30px / 45px 45px no-repeat,
+      url('images/bg-star-white.png?v=1') calc(50vw - 22px - 1 * min(9vw, 172px)) 8px / 45px 45px no-repeat,
+      url('images/bg-globe.png?v=1') calc(50vw - 45px) 1px / 90px 78px no-repeat,
+      url('images/bg-star-green.png?v=1') calc(50vw - 22px + 1 * min(9vw, 172px)) 28px / 45px 45px no-repeat,
+      url('images/bg-star-gold.png?v=1') calc(50vw - 22px + 2 * min(9vw, 172px)) 10px / 45px 45px no-repeat,
+      url('images/bg-floor.png?v=1') center bottom / 3840px 360px no-repeat,
+      url('images/bg-stars.png?v=1') center top / 960px 720px;
+  }
+}
 @media (min-width: 1860px) {
   body::before {
     background:
-      url('images/bg-left.png?v=3') left calc(25vw - 454px) top / 216px 600px no-repeat,
-      url('images/bg-right.png?v=3') right calc(25vw - 454px) top / 216px 600px no-repeat,
-      url('images/bg-top.png?v=3') center top 1px / 720px 78px no-repeat,
+      url('images/bg-left.png?v=4') left calc(25vw - 454px) top / 216px 600px no-repeat,
+      url('images/bg-right.png?v=4') right calc(25vw - 454px) top / 216px 600px no-repeat,
+      url('images/bg-star-gold.png?v=1') calc(50vw - 22px - 3 * min(9vw, 172px)) 14px / 45px 45px no-repeat,
+      url('images/bg-star-dot.png?v=1') calc(50vw - 22px - 2 * min(9vw, 172px)) 30px / 45px 45px no-repeat,
+      url('images/bg-star-white.png?v=1') calc(50vw - 22px - 1 * min(9vw, 172px)) 8px / 45px 45px no-repeat,
+      url('images/bg-star-dot.png?v=1') calc(50vw - 22px) 24px / 45px 45px no-repeat,
+      url('images/bg-star-green.png?v=1') calc(50vw - 22px + 1 * min(9vw, 172px)) 28px / 45px 45px no-repeat,
+      url('images/bg-star-gold.png?v=1') calc(50vw - 22px + 2 * min(9vw, 172px)) 10px / 45px 45px no-repeat,
       url('images/bg-floor.png?v=1') center bottom / 3840px 360px no-repeat,
       url('images/bg-stars.png?v=1') center top / 960px 720px;
   }
