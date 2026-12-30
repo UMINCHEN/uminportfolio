@@ -333,7 +333,7 @@ window.UMIN_EN = {
   "優化 2 項既有產品，並整合入生態系。": "Improved 2 existing products and brought them into the ecosystem.",
   "建立跨平台設計系統，將色票語意化、深淺模式與共用元件庫，提升約": "Built a cross-platform design system (semantic colours, light / dark, shared components) for about a",
   "在APP中整合LLM。": "Integrated an LLM into the app.",
-  "設計多設備、多層級權限與即時監控儀表板，多設備操作，並複用到其他專案中。": "Designed multi-device, multi-level permissions and a live monitoring dashboard, reused in other projects.",
+  "設計多設備、多層級權限與即時監控儀表板，並複用到其他專案中。": "Designed multi-device, multi-level permissions and a live monitoring dashboard, reused in other projects.",
   "項產品上線": "products launched",
   "項既有產品優化": "existing products improved",
   "開發效率提升": "higher development efficiency",
