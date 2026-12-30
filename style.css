@@ -1054,13 +1054,14 @@ body::before {
 .slide--text.slide--how .slide__text { align-self: center; display: grid; gap: clamp(28px, 6.5vh, 60px); font-size: clamp(1rem, 1.4vw, 1.25rem); }
 .how { display: grid; gap: clamp(12px, 2.4vh, 20px); }
 .slide--text.slide--how .slide__text:has(.how--loop, .how--shots, .how--chat) { align-self: stretch; }   /* text right under the title, the drawing centred in the rest */
-.how--loop { grid-template-rows: auto 1fr; }
+.how--loop { grid-template-rows: 1fr; }
+.how--loop .say { margin-bottom: clamp(12px, 2.4vh, 20px); }   /* the tabs come first, then the logo and its bubble (U, 2026-12-30) */
 .how--loop .views__bar { margin: 0 0 clamp(12px, 2.4vh, 20px); }   /* two tabs on their own, no line across the page (U, 2026-12-27) */
 .how--loop .seg { border-radius: var(--radius-card); }
 .how--loop .view { gap: clamp(12px, 2.4vh, 20px); }
 .how--loop .view > :is(.loop, .workflow) { margin-block: auto; }
 .how p { margin: 0; color: var(--ink); line-height: var(--lh-text); }
-@media (max-width: 640px) { .slide--text.slide--how .slide__text { gap: 32px; } .how--loop { gap: 36px; } }
+@media (max-width: 640px) { .slide--text.slide--how .slide__text { gap: 32px; } .how--loop :is(.views__bar, .say) { margin-bottom: 24px; } }
 
 /* photos with captions: three across; stacked at full width on phones, caption under the photo */
 .how--shots { grid-template-rows: auto 1fr; gap: clamp(24px, 5vh, 48px); }
