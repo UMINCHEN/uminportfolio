@@ -92,6 +92,7 @@ body::before {
   position: fixed; inset: 0;
   pointer-events: none; z-index: 0;
   image-rendering: pixelated;
+  opacity: .5;   /* U wants the whole backdrop faint (2026-12-30) */
   background: url('images/bg-floor.png?v=2') center bottom / 3840px 360px no-repeat;
 }
 @media (max-width: 960px) { body::before { background-size: 1920px 180px; } }
