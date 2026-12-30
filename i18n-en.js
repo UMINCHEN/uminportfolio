@@ -278,7 +278,7 @@ window.UMIN_EN = {
   "工地儀表板：電視牆 V1": "Site dashboard: video wall V1",
   "工地儀表板：電視牆 V2": "Site dashboard: video wall V2",
   "統整分散的工地檢測數據，協助客戶追蹤現場狀況。": "Brought scattered site readings together so clients can keep track of conditions on site.",
-  "V1客戶回饋以及我現場發現:": "From client feedback on V1 and what I saw on site:",
+  "結合V1客戶回饋以及工地現場發現:": "Combining client feedback on V1 with findings on site:",
   "對比度不足。": "Not enough contrast.",
   "視覺層級沒有考慮到資訊優先度。": "The visual hierarchy did not reflect which information matters most.",
   "因此V2針對以上問題進行修改並獲得肯定。": "V2 fixed these issues and was well received.",
