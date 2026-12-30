@@ -95,18 +95,19 @@ body::before {
   background: url('images/bg-floor.png?v=1') center bottom / 3840px 360px no-repeat;
 }
 @media (max-width: 960px) { body::before { background-size: 1920px 180px; } }
-/* laptops: no globes (U, 2026-12-30), just five stars spread evenly from the logo to the buttons */
+/* laptops: no globes (U, 2026-12-30), just five stars spread evenly from the logo to the buttons.
+   One dot is 2px here: U found the 3px stars too big on a laptop */
 @media (min-width: 961px) {
   body::before {
     --in: max(28px, 50vw - 692px);   /* where the page column starts */
     --l: calc(var(--in) + 200px);
     --r: calc(100vw - var(--in) - 305px);
     background:
-      url('images/bg-star-gold.png?v=1') calc(var(--l) + (var(--r) - var(--l)) * 0 - 22px) 14px / 45px 45px no-repeat,
-      url('images/bg-star-dot.png?v=1') calc(var(--l) + (var(--r) - var(--l)) * 0.25 - 22px) 30px / 45px 45px no-repeat,
-      url('images/bg-star-white.png?v=1') calc(var(--l) + (var(--r) - var(--l)) * 0.5 - 22px) 10px / 45px 45px no-repeat,
-      url('images/bg-star-green.png?v=1') calc(var(--l) + (var(--r) - var(--l)) * 0.75 - 22px) 28px / 45px 45px no-repeat,
-      url('images/bg-star-gold.png?v=1') calc(var(--l) + (var(--r) - var(--l)) * 1 - 22px) 12px / 45px 45px no-repeat,
+      url('images/bg-star-gold.png?v=1') calc(var(--l) + (var(--r) - var(--l)) * 0 - 15px) 21px / 30px 30px no-repeat,
+      url('images/bg-star-dot.png?v=1') calc(var(--l) + (var(--r) - var(--l)) * 0.25 - 15px) 37px / 30px 30px no-repeat,
+      url('images/bg-star-white.png?v=1') calc(var(--l) + (var(--r) - var(--l)) * 0.5 - 15px) 17px / 30px 30px no-repeat,
+      url('images/bg-star-green.png?v=1') calc(var(--l) + (var(--r) - var(--l)) * 0.75 - 15px) 35px / 30px 30px no-repeat,
+      url('images/bg-star-gold.png?v=1') calc(var(--l) + (var(--r) - var(--l)) * 1 - 15px) 19px / 30px 30px no-repeat,
       url('images/bg-floor.png?v=1') center bottom / 3840px 360px no-repeat,
       url('images/bg-stars.png?v=1') center top / 960px 720px;
   }
