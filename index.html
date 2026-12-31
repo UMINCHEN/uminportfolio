@@ -1783,18 +1783,26 @@
       }
 
       // 簡報式內頁：一個 .slide 一頁；目錄取自各頁 h3「｜」前的段落名，data-star 會加上 S / T / A / R
-      // 第一次打開內頁時，在手機畫面下方用左右滑動的像素手指提示可以換頁；看過就不再出現
-      var swipeHint = null;
-      function hideSwipeHint() { if (swipeHint) { swipeHint.remove(); swipeHint = null; } }
-      function showSwipeHint(foot) {
-        try { if (localStorage.getItem('umin-swipe-hint-2')) return; localStorage.setItem('umin-swipe-hint-2', '1'); } catch (e) { return; }
+      // 第一次打開內頁時，在手機畫面下方用左右滑動的像素手指提示可以換頁；專案和關於我各提示一次，看過就不再出現
+      var swipeHint = null, swipeKey = '', swipeAt = 0, swipeTimer = 0;
+      function hideSwipeHint() {
+        if (!swipeHint) return;
+        clearTimeout(swipeTimer);
+        swipeHint.remove(); swipeHint = null;
+        if (Date.now() - swipeAt > 500) try { localStorage.setItem(swipeKey, '1'); } catch (e) {}   // 一閃就被收掉的不算看過
+      }
+      function showSwipeHint(foot, about) {
+        hideSwipeHint();
+        swipeKey = about ? 'umin-swipe-hint-about' : 'umin-swipe-hint-3';
+        try { if (localStorage.getItem(swipeKey)) return; } catch (e) { return; }
+        swipeAt = Date.now();
         swipeHint = document.createElement('p');
         swipeHint.className = 'deck__hint';
         swipeHint.setAttribute('role', 'status');
         swipeHint.innerHTML = '<span class="deck__swipe" aria-hidden="true"><svg class="ico"><use href="#i-swipe" /></svg></span><span>左右滑可以換頁</span>';
         translate(swipeHint);
         foot.parentNode.insertBefore(swipeHint, foot);
-        setTimeout(hideSwipeHint, 6000);
+        swipeTimer = setTimeout(hideSwipeHint, 7000);
       }
       function setupDeck(m) {
         var slides = Array.prototype.slice.call(m.querySelectorAll('.slide'));
@@ -1975,7 +1983,7 @@
             next.hidden = slides.length === 1;
             go(back ? slides.length - 1 : 0);
             (foot.hidden ? m.querySelector('.modal__close') : next.hidden ? prev : next).focus();
-            if (!wide.matches && slides.length > 1) showSwipeHint(foot);
+            if (!wide.matches && slides.length > 1) showSwipeHint(foot, m.id === 'm-bio');
           },
           // Esc 先收起小目錄，再按一次才關頁面
           closeMenu: function () {
