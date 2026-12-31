@@ -619,6 +619,7 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
     clip-path: polygon(0 0, 100% 0, 100% 33.4%, 80% 33.4%, 80% 66.7%, 60% 66.7%, 60% 100%, 40% 100%, 40% 66.7%, 20% 66.7%, 20% 33.4%, 0 33.4%);
   }
 }
+@media (min-width: 961px) { .proof[data-narrow] { width: 380px; } .proof[data-narrow] .proof__nums { flex-wrap: nowrap; gap: 14px; } }   /* AIoT has long lines (U, 2026-12-31) */
 .proof__h { margin: 0; font-size: 0.85rem; line-height: 1.4; color: #C9C9C9; }
 .proof__nums { display: flex; gap: 28px; margin: 12px 0 16px; padding: 0; list-style: none; }
 .proof__nums li { max-width: 160px; line-height: 1.45; text-wrap: balance; }
@@ -917,6 +918,18 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
   .steps .steps__arrow, .steps li:nth-child(2) .steps__arrow { display: block; top: calc(100% + 13px); left: calc((100% - 34px) * 0.275 - 10px); width: 20px; height: 20px; transform: rotate(90deg); }
 }
 
+/* phone screens with their own words: beside the picture on phones, under the title on wider screens (U, 2026-12-31) */
+.shot { display: contents; }
+.shot__cap { display: none; }
+@media (max-width: 640px) {
+  .phones { padding: 0; border: 0; }   /* no second frame around the screens */
+  .phones:has(.shot) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .shot { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); align-items: center; column-gap: 20px; }
+  .shot__cap { display: flex; align-items: flex-start; gap: 10px; margin: 0; line-height: var(--lh-text); color: var(--ink); }
+  .shot__cap > span:not(.pin) { padding-top: 4px; }
+  .shot .pins, .view__note--shots { display: none; }   /* the words sit right there, no need to point or to repeat them */
+}
+
 /* the A tab opens a small menu of its pages */
 .deck__caret { width: 0.75em; height: 0.75em; transform: rotate(90deg); }
 .deck__menu { position: absolute; z-index: 30; display: grid; grid-template-rows: repeat(var(--rows), auto); grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 8px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow); }
@@ -937,6 +950,7 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
 /* tip on an underlined word: above it, on hover or tap; not a popup window (U, 2026-12-27) */
 .tip { position: fixed; z-index: 200; width: max-content; max-width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 14px 16px; overflow-y: auto; font-size: 0.95rem; line-height: 1.6; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-card); }
 .tip[hidden] { display: none; }
+.tip:not(.tip--pic, .tip--job) { max-width: min(380px, calc(100vw - 24px)); }   /* narrower text tips (U, 2026-12-31) */
 .tip--job { max-width: min(440px, calc(100vw - 24px)); }
 .tip__h { margin-bottom: 10px; font-weight: 700; }
 .tip__h::first-letter { text-transform: uppercase; }
@@ -947,7 +961,7 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
 .tip--sketch .ph--wide { width: min(600px, calc(100vw - 60px)); aspect-ratio: 1488 / 1100; }   /* U's hand sketch, in its own shape */
 .tip .flows { margin: 0; gap: 14px; }
 @media (min-width: 961px) {   /* the two flows as two rows, low enough to sit above the word */
-  .tip:has(.flows) { max-width: min(720px, calc(100vw - 24px)); padding-block: 9px 10px; }
+  .tip:has(.flows):not(.tip--pic, .tip--job) { max-width: min(720px, calc(100vw - 24px)); padding-block: 9px 10px; }
   .tip:has(.flows) .tip__h { margin-bottom: 4px; }
   .tip .flows { grid-template-columns: 52px repeat(5, auto); gap: 6px 22px; }   /* same columns in both rows: each step sits under its old one */
   .tip :is(.flow, .flow ol) { display: grid; grid-template-columns: subgrid; align-items: center; }
