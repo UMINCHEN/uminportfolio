@@ -340,6 +340,8 @@ window.UMIN_EN = {
   "產品涵蓋網頁、APP與桌面應用程式，支援中、英、日三種語系。": "Covered web, mobile and desktop, in Chinese, English and Japanese.",
   "推行": "Launched ",
   "6 項產品": "6 products",
+  "協助溝通的文件": "Documents for the team",
+  "產品定位、產品規劃、教學文件、權限規劃文件。": "Product positioning, product planning, guides and the permission planning document.",
   "推行上線的產品": "Products launched",
   "WEB、VMS、APP、IPfinder、NVR、IPC。": "WEB, VMS, APP, IPfinder, NVR and IPC.",
   "上線，產品涵蓋網頁、APP與桌面應用程式，支援中、英、日三種語系。": " across web, mobile and desktop, in Chinese, English and Japanese.",
