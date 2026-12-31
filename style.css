@@ -922,6 +922,7 @@ body::before {
 /* tip on an underlined word: above it, on hover or tap; not a popup window (U, 2026-12-27) */
 .tip { position: fixed; z-index: 200; width: max-content; max-width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 14px 16px; overflow-y: auto; font-size: 0.95rem; line-height: 1.6; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-card); }
 .tip[hidden] { display: none; }
+.tip--job { max-width: min(440px, calc(100vw - 24px)); }
 .tip__h { margin-bottom: 10px; font-weight: 700; }
 .tip__h::first-letter { text-transform: uppercase; }
 .tip--pic > p:not(.tip__h) { margin: -6px 0 10px; }
@@ -989,6 +990,7 @@ body::before {
 .proj--open { box-shadow: var(--shadow); cursor: pointer; transition: transform 0.08s var(--ease), filter 0.15s var(--ease); }
 .proj--open:hover { transform: translate(1px, 1px); filter: brightness(1.12); }
 .proj--open:active { transform: translate(3px, 3px); }
+.proj__out { width: 14px; height: 14px; }   /* leaves the site: same arrow as document links, 2px per cell */
 .proj__year { font-size: 0.85rem; color: var(--ink-mid); }
 .proj__name { display: flex; flex-direction: column; gap: 2px; font-family: var(--font-cjk); font-size: 1.25rem; font-weight: 700; line-height: 1.5; }
 
@@ -1012,6 +1014,8 @@ body::before {
 .axis__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; line-height: 1.5; }
 .axis__item--l .axis__meta { flex-direction: row-reverse; }   /* mirrored: the role stays next to the axis side */
 .axis__date { font-size: 1rem; line-height: 1.5; color: var(--ink-dim); }
+.axis__meta .peek { color: var(--accent-link); white-space: normal; }
+.axis__meta .peek:hover { color: var(--ink); }
 [data-theme="win95"] .axis { --axis-bg: #FFFFFF; }
 #m-bio .slide--axis .slide__text { align-self: center; }
 @media (max-width: 640px) {   /* phones keep both sides, with smaller type */

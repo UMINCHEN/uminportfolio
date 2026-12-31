@@ -84,7 +84,7 @@ window.UMIN_EN = {
   "台語": "Taiwanese",
   "日語": "Japanese",
   "解決問題": "Problem solving",
-  "樂於嘗試新工具與新工作流程，保持良好的自學精進能力>\u2060﹏\u2060<": "I enjoy trying new tools and new ways of working, and I keep learning on my own >\u2060﹏\u2060<",
+  "樂於嘗試新工具與新工作流程，保持良好的自學精進能力(*\u2060‘\u2060\u00a0v`*)": "I enjoy trying new tools and new ways of working, and I keep learning on my own (*\u2060‘\u2060\u00a0v`*)",
   "我認為AI 時代下，定義問題與驗證能力比產出更重要": "In the age of AI, I believe defining problems and validating solutions matter more than output",
   "定義問題": "Define the problem",
   "實現設計": "Design",
