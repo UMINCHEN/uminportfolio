@@ -29,7 +29,7 @@
   --detect: #39FF14;   /* detection box drawn on U's photos */
   --accent:      #FFB62E;
   --accent-hi:   #FFD07A;   /* hover */
-  --accent-link: #F46EE0;   /* words that open a tip or an outside document, and the map pins */
+  --accent-link: #FAB2F1;   /* words that open a tip or an outside document, and the map pins */
   --accent-shade: #B87000;  /* text shadow on the smaller pixel titles: brighter, so it reads at 1.5px */
   --accent-deep: #8F5600;   /* pressed / hard shadow / emboss */
   --on-accent:   #1A1400;   /* dark text on gold */
