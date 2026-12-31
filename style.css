@@ -1273,8 +1273,8 @@ body::before {
 }
 .confirm-box::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: var(--corner-studs); }
 .modal--confirm.is-open .confirm-box { opacity: 1; transform: none; }
-.confirm-box--pic { width: min(960px, 100%); max-width: none; }   /* a photo to read, e.g. the sketches */
-.confirm-box--pic .ph--wide { width: 100%; max-height: calc(100dvh - 220px); margin: 0 0 20px; }
+.confirm-box--pic { width: min(960px, 100%, (100dvh - 220px) * 1.353 + 56px); max-width: none; }   /* a photo to read (the sketches); the box follows its shape */
+.confirm-box--pic .ph--wide { width: 100%; aspect-ratio: 1488 / 1100; margin: 0 0 20px; }
 .confirm-box__title { font-family: var(--font-pixel-cjk); font-size: 1.1rem; font-weight: 400; color: var(--ink); margin-bottom: 14px; }
 .confirm-box__desc { color: var(--ink-mid); font-size: 0.95rem; line-height: var(--lh-text); margin-bottom: 26px; }
 .confirm-box__url { display: inline-block; margin-top: 4px; color: var(--accent); font-weight: 700; word-break: break-all; }
