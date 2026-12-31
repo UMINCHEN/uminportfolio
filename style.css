@@ -1,6 +1,6 @@
 /* ============================================================
    UMIN Portfolio - pixel / retro
-   Base: dark GREEN. Accent (主色): bright ORANGE.
+   Base: dark GREEN. Accent (主色): honey GOLD.
    Fewer tonal layers, reduced surface fills, minimal motion.
    Tokens documented in design.md.
 ============================================================ */
@@ -618,7 +618,7 @@ body::before {
 .proof__h { margin: 0; font-size: 0.85rem; line-height: 1.4; color: #C9C9C9; }
 .proof__nums { display: flex; gap: 28px; margin: 12px 0 16px; padding: 0; list-style: none; }
 .proof__nums li { max-width: 160px; line-height: 1.45; text-wrap: balance; }
-.proof__nums strong { display: block; margin-bottom: 8px; font-family: var(--font-pixel); font-size: 1.15rem; font-weight: 400; line-height: 1; color: var(--accent-hi); }
+.proof__nums strong { display: block; margin-bottom: 8px; font-family: var(--font-pixel); font-size: 1.15rem; font-weight: 400; line-height: 1; color: var(--accent); }
 .proof__soft { position: relative; margin: 6px 0 0; padding-left: 20px; }
 /* the same card beside a home page project card */
 .proof.proof--card { position: fixed; display: block; z-index: 90; bottom: auto; box-sizing: border-box; min-width: 0; }
