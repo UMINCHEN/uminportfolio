@@ -360,7 +360,7 @@ window.UMIN_EN = {
   "易用性": "Usability",
   "比較改版前後，各角色的核心功能任務完成率、節省的時間和點擊次數": "Compare each role's task completion rate, time saved and clicks for core features, before and after the redesign",
   "操作後填寫易用性量表(SUS)比較分數差距；追蹤與競品差異化的設計有沒有成功提升使用分數": "Fill in a usability questionnaire (SUS) after use and compare the score gap; track whether the designs that set us apart from competitors raise the score",
-  "設計稿完成後，開發人員反應了不少效能問題，以及設計與韌體底層邏輯不符的問題。我在一次次的討論中調整機制，在限制與設計之間取得平衡點。": "After the designs were done, developers raised a number of performance issues and places where the design did not match the firmware logic. Through round after round of discussion, I adjusted the mechanisms to balance the constraints and the design.",
+  "設計稿完成後，開發人員反應了效能上可能會有的瓶頸，以及設計與韌體底層邏輯不符的問題。我在一次次的討論中調整機制，在限制與設計之間取得平衡點。": "After the designs were done, developers raised possible performance bottlenecks and places where the design did not match the firmware logic. Through round after round of discussion, I adjusted the mechanisms to balance the constraints and the design.",
   "如何衡量設計成效?": "How do I measure the design?",
   "項目": "Item",
   "做法": "Method",
