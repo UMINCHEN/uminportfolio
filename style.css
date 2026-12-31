@@ -29,7 +29,7 @@
   --detect: #39FF14;   /* detection box drawn on U's photos */
   --accent:      #FFB62E;
   --accent-hi:   #FFD07A;   /* hover */
-  --accent-link: #FAB2F1;   /* words that open a tip or an outside document, and the map pins */
+  --accent-link: #FBC4F4;   /* words that open a tip or an outside document, and the map pins */
   --accent-shade: #B87000;  /* text shadow on the smaller pixel titles: brighter, so it reads at 1.5px */
   --accent-deep: #8F5600;   /* pressed / hard shadow / emboss */
   --on-accent:   #1A1400;   /* dark text on gold */
@@ -794,7 +794,7 @@ body::before {
 .peek:hover { color: var(--ink); }
 /* what follows the word tells what it does, no underline (U, 2026-12-30): an arrow opens a document, a question mark shows a tip */
 .peek__out { display: inline-block; width: 7px; height: 7px; margin: 0 4px 0 3px; vertical-align: 0.32em; }   /* one pixel per cell; sits high like a superscript */
-.peek__star { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 3px; vertical-align: 0.3em; }   /* 2px per cell so the * reads at a glance */
+.peek__star { display: inline-block; width: 7px; height: 7px; margin: 0 4px 0 3px; vertical-align: 0.32em; }   /* same size and height as the arrow (U asked for a smaller *, 2026-12-31) */
 :root[lang="en"] .peek > .ico { margin-right: 0; }   /* English already has a space after the word */
 .views { display: flex; flex-direction: column; min-width: 0; }
 /* the view switch is a tab sitting on the picture's top left corner (U, 2026-12-26) */
