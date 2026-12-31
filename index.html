@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=254" />
+  <link rel="stylesheet" href="style.css?v=255" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -1310,7 +1310,7 @@
         var end = document.createElement('section');
         end.className = 'slide slide--cover slide--end';
         end.hidden = true;
-        end.innerHTML = '<div class="slide__text"><p class="modal__title">感謝閱讀!</p><p class="slide__hint">看看更多專案吧 <span class="kaomoji" aria-hidden="true">(๑˃ᴗ˂)ﻭ</span></p></div>';
+        end.innerHTML = '<div class="slide__text"><p class="modal__title">感謝閱讀!</p><p class="slide__hint">看看更多專案吧 <svg class="kaomoji" viewBox="0 0 35 11" style="width:2.917em" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h1v1h-1zM1 1h1v1h-1zM1 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM0 7h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM2 10h1v1h-1zM5 4h3v1h-3zM4 5h1v1h-1zM8 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM4 7h1v1h-1zM6 7h2v1h-2zM4 8h1v1h-1zM5 9h3v1h-3zM10 3h1v1h-1zM11 4h2v1h-2zM13 5h1v1h-1zM11 6h2v1h-2zM10 7h1v1h-1zM15 6h1v1h-1zM19 6h1v1h-1zM15 7h1v1h-1zM19 7h1v1h-1zM16 8h3v1h-3zM24 3h1v1h-1zM22 4h2v1h-2zM21 5h1v1h-1zM22 6h2v1h-2zM24 7h1v1h-1zM26 0h1v1h-1zM27 1h1v1h-1zM27 2h1v1h-1zM28 3h1v1h-1zM28 4h1v1h-1zM28 5h1v1h-1zM28 6h1v1h-1zM28 7h1v1h-1zM27 8h1v1h-1zM27 9h1v1h-1zM26 10h1v1h-1zM32 4h2v1h-2zM31 5h1v1h-1zM34 5h1v1h-1zM31 6h1v1h-1zM34 6h1v1h-1zM32 7h3v1h-3zM34 8h1v1h-1zM33 9h1v1h-1zM30 10h3v1h-3z"/></svg></p></div>';   // (๑>ᴗ<)ﻭ：Zpix 缺字，照它的像素格畫
         end.appendChild(card);
         m.querySelector('.modal__scroll').appendChild(end);
       });
@@ -1792,17 +1792,16 @@
 
       // 簡報式內頁：一個 .slide 一頁；目錄取自各頁 h3「｜」前的段落名，data-star 會加上 S / T / A / R
       // 第一次打開內頁時，在手機畫面下方用左右滑動的像素手指提示可以換頁；專案和關於我各提示一次，看過就不再出現
-      var swipeHint = null, swipeKey = '', swipeAt = 0, swipeTimer = 0;
+      var swipeHint = null, SWIPE_KEY = 'umin-swipe-hint', swipeAt = 0, swipeTimer = 0;
       function hideSwipeHint() {
         if (!swipeHint) return;
         clearTimeout(swipeTimer);
         swipeHint.remove(); swipeHint = null;
-        if (Date.now() - swipeAt > 500) try { localStorage.setItem(swipeKey, '1'); } catch (e) {}   // 一閃就被收掉的不算看過
+        if (Date.now() - swipeAt > 500) try { localStorage.setItem(SWIPE_KEY, '1'); } catch (e) {}   // 一閃就被收掉的不算看過
       }
-      function showSwipeHint(foot, about) {
+      function showSwipeHint(foot) {   // 全站只在第一次點開的內頁出現一次，停滿 7 秒，翻頁也不收
         hideSwipeHint();
-        swipeKey = about ? 'umin-swipe-hint-about' : 'umin-swipe-hint-3';
-        try { if (localStorage.getItem(swipeKey)) return; } catch (e) { return; }
+        try { if (localStorage.getItem(SWIPE_KEY)) return; } catch (e) { return; }
         swipeAt = Date.now();
         swipeHint = document.createElement('p');
         swipeHint.className = 'deck__hint';
@@ -1978,10 +1977,8 @@
           var t = e.changedTouches[0], dx = t.clientX - from.x, dy = t.clientY - from.y, quick = Date.now() - from.at < 800;
           from = null;
           if (!quick || Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-          hideSwipeHint();
           if (dx < 0) forward(); else backward();
         });
-        foot.addEventListener('click', hideSwipeHint);
         translate(toc);
         translate(foot);
         m.deck = {
@@ -1991,7 +1988,7 @@
             next.hidden = slides.length === 1;
             go(back ? slides.length - 1 : 0);
             (foot.hidden ? m.querySelector('.modal__close') : next.hidden ? prev : next).focus();
-            if (!wide.matches && slides.length > 1) showSwipeHint(foot, m.id === 'm-bio');
+            if (!wide.matches && slides.length > 1) showSwipeHint(foot);
           },
           // Esc 先收起小目錄，再按一次才關頁面
           closeMenu: function () {
