@@ -853,6 +853,7 @@ body::before {
 .pinlist { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .pinlist li { display: flex; align-items: flex-start; gap: 12px; line-height: var(--lh-text); color: var(--ink); }
 .pinlist li > span:not(.pin) { padding-top: 1px; }   /* first line level with the number in the pin */
+.pinlist__h { display: block; font-weight: 700; }   /* each point has its own title (U, 2026-12-31) */
 .view > .ph[hidden] { display: none; }
 @media (max-width: 960px) {
   /* phones: the feature tabs become a dropdown (U, 2026-12-27), on one row with the tabs for its screens (U, 2026-12-29) */
