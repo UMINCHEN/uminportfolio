@@ -862,6 +862,7 @@ body::before {
   .stage .view { grid-column: 1 / -1; }
   .seg--feat { display: none; }
   .feat__body { padding: 12px 0 0; }
+  .slide--menu > .slide__text { order: 1; }   /* title, switches, picture, then the text (U, 2026-12-31) */
   .slide--menu .views__bar { grid-area: 1 / 2; margin: 0 0 0 8px; }
   .slide--menu .seg { flex: none; border-radius: var(--radius-card); }
   .slide--menu .seg button { padding: 6px clamp(8px, 2.2vw, 14px); font-size: clamp(0.85rem, 3.7vw, 0.95rem); }
