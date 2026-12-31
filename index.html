@@ -799,8 +799,8 @@
               <div class="feat is-on">
                 <div class="feat__body">
                   <div class="view__note"><ol class="pinlist"><li><span class="pin" aria-hidden="true">01</span><span>靈感來自Figma布局，中央主瀏覽區以右鍵或底部工具列進階操作影像。</span></li><li><span class="pin" aria-hidden="true">02</span><span>左側設備清單的勾勾與名稱錯開並搭配色底，清楚辨識狀態與對應窗格。</span></li><li><span class="pin" aria-hidden="true">03</span><span>右側為事件列表與操作區，可移動攝影機、備份與處理彈出的事件。</span></li></ol></div>
-                  <div class="view__note" hidden></div>
-                  <div class="view__note" hidden><ol class="pinlist"><li><span class="pin" aria-hidden="true">01</span><span>IP輸入</span></li><li><span class="pin" aria-hidden="true">02</span><span>卡片式顯示設備(icon)</span></li><li><span class="pin" aria-hidden="true">03</span><span>警報設定</span></li></ol></div>
+                  <div class="view__note" hidden><p class="case__p">考量到商業情境，管理系統以主機的版面為出發點，但預設為群組的檢視模式，同時也考慮到同設備重複推播事件時的瀏覽樣式。</p></div>
+                  <div class="view__note" hidden><ol class="pinlist"><li><span class="pin" aria-hidden="true">01</span><span>IP輸入</span></li><li><span class="pin" aria-hidden="true">02</span><span>卡片式顯示設備(icon)</span></li><li><span class="pin" aria-hidden="true">03</span><span>警報設定</span></li><li><span class="pin" aria-hidden="true">04</span><span>事件推播</span></li></ol></div>
                 </div>
               </div>
               <div class="feat">
@@ -839,6 +839,7 @@
                   <figure class="ph ph--wide" data-name="work-aiot-monitor-app-ip.jpg"><figcaption class="ph__name">work-aiot-monitor-app-ip.jpg</figcaption><span class="ph__desc">IP輸入</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">01</span></span></span></figure>
                   <figure class="ph ph--wide" data-name="work-aiot-monitor-app-cards.jpg"><figcaption class="ph__name">work-aiot-monitor-app-cards.jpg</figcaption><span class="ph__desc">卡片式顯示設備(icon)</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">02</span></span></span></figure>
                   <figure class="ph ph--wide" data-name="work-aiot-monitor-app-alarm.jpg"><figcaption class="ph__name">work-aiot-monitor-app-alarm.jpg</figcaption><span class="ph__desc">警報設定</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">03</span></span></span></figure>
+                  <figure class="ph ph--wide" data-name="work-aiot-monitor-app-push.jpg"><figcaption class="ph__name">work-aiot-monitor-app-push.jpg</figcaption><span class="ph__desc">事件推播</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">04</span></span></span></figure>
                 </div>
               </div>
             </div>
@@ -1283,7 +1284,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=146"></script>
+  <script src="i18n-en.js?v=147"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -2034,6 +2035,19 @@
         }
         Array.prototype.forEach.call(tabs, function (t, i) { t.addEventListener('click', function () { show(i); }); });
         pick.addEventListener('change', function () { show(pick.selectedIndex); });
+        // 主機 / 管理系統 / APP：前四個功能共用選到的平台，換分頁時停在同一個（2026-12-31 指定）
+        var plats = Array.prototype.map.call(boxes, function (b) { return b.querySelectorAll('.views__bar .seg button'); }).filter(function (s) { return s.length === 3; });
+        var syncing = false;
+        plats.forEach(function (seg) {
+          Array.prototype.forEach.call(seg, function (t, i) {
+            t.addEventListener('click', function () {
+              if (syncing) return;
+              syncing = true;
+              plats.forEach(function (other) { if (other !== seg) other[i].click(); });
+              syncing = false;
+            });
+          });
+        });
       });
       var leaving = 0;
       Array.prototype.forEach.call(document.querySelectorAll('[data-tip-for]'), function (b) {
