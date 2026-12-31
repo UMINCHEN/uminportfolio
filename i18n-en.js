@@ -265,7 +265,7 @@ window.UMIN_EN = {
   "，並依據各平台特性調整互動設計。": " and adapting the interaction design to each platform.",
   "監控主視窗：主機": "Main monitoring window: host",
   "監控主視窗：管理系統": "Main monitoring window: management system",
-  "考量到商業情境，管理系統以主機的版面為出發點，但預設為群組的檢視模式，同時也考慮到同設備重複推播事件時的瀏覽樣式。": "With the business context in mind, the management system starts from the host's layout but opens in group view by default. It also considers how repeated event alerts from the same device are browsed.",
+  "考量到商業情境，管理系統盡量複用主機的版面配置，以最大幅度減少學習與教學成本，但預設為群組的檢視模式，同時也考慮到同設備重複推播事件時的瀏覽樣式。": "With the business context in mind, the management system reuses as much of the host's layout as possible to keep learning and training costs to a minimum, but opens in group view by default. It also considers how repeated event alerts from the same device are browsed.",
   "監控窗格": "Viewing panes",
   "設備列表": "Device list",
   "事件列表與操作": "Event list and controls",
