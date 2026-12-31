@@ -1028,14 +1028,13 @@ body::before {
 .axis__year { position: relative; grid-column: 2; grid-row: 1; justify-self: center; align-self: start; padding: 0; font-size: 1.15rem; line-height: 1.5; color: var(--accent); background: var(--axis-bg); }
 .axis__item { grid-row: 1; min-width: 0; }
 .axis__item--l { grid-column: 1; text-align: right; }
-.axis__item--r { grid-column: 3; }
+.axis__item--r { grid-column: 3; justify-self: start; }   /* only as wide as its text: the whole block opens the job tip (U, 2026-12-31) */
 .axis__name { font-family: var(--font-cjk); font-size: 1.15rem; font-weight: 700; line-height: 1.5; }
 .axis__link { padding: 0; font: inherit; letter-spacing: inherit; color: inherit; text-align: inherit; background: none; border: 0; cursor: pointer; }   /* opens the official site; looks like plain text (U, 2026-12-26) */
 .axis__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; line-height: 1.5; }
 .axis__item--l .axis__meta { flex-direction: row-reverse; }   /* mirrored: the role stays next to the axis side */
 .axis__date { font-size: 1rem; line-height: 1.5; color: var(--ink-dim); }
-.axis__meta .peek { color: var(--accent-link); white-space: normal; }
-.axis__meta .peek:hover { color: var(--ink); }
+.axis__role { padding: 0; font: inherit; font-size: 1rem; line-height: inherit; text-align: left; background: none; border: 0; cursor: inherit; }   /* a button only for the keyboard; looks like plain text */
 [data-theme="win95"] .axis { --axis-bg: #FFFFFF; }
 #m-bio .slide--axis .slide__text { align-self: center; }
 @media (max-width: 640px) {   /* phones keep both sides, with smaller type */
@@ -1048,8 +1047,6 @@ body::before {
   .axis__item--l .axis__meta { flex-direction: column; align-items: flex-end; }
   .axis__meta .job__role { font-size: 0.9rem; line-height: 1.45; }
   .axis__date { font-size: 0.9rem; line-height: 1.3; white-space: nowrap; }
-  :root[lang="en"] .axis__meta .peek { font-size: 0.82rem; }   /* keeps the * on the same line as the title */
-  .axis__meta .peek__star { margin-right: 0; }
   :root[lang="en"] .axis__date { font-size: 0.78rem; }   /* month names are longer: keep them on one line */
 }
 
