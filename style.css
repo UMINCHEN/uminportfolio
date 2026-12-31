@@ -532,6 +532,8 @@ body::before {
 .slide .ph--wide { width: 100%; margin: 0; aspect-ratio: 3 / 2; max-height: max(200px, calc(100vh - 290px)); }
 .slide--cover { grid-template-rows: 1fr; }
 .slide--cover .case__p { margin-top: 28px; }
+.cover__acts { margin-top: 28px; }
+@media (max-width: 640px) { .slide--cover:has(.cover__acts) .case__p { margin-top: 20px; } .cover__acts { margin-top: 18px; } }
 .slide--cover .ph--photo { aspect-ratio: 1; max-height: none; width: min(100%, calc(100vh - 250px)); justify-self: end; }   /* the whole photo, never cropped */
 @media (min-width: 961px) { .slide--cover:has(.ph--photo) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; } }
 @media (min-width: 961px) { #m-bio .slide { width: min(1120px, 100% - 80px); } }   /* every About page is pulled in towards the middle, to the same width */
@@ -955,13 +957,17 @@ body::before {
 :is(#m-work, #m-projects, #m-values) .modal__kicker { font-size: 0.95rem; }
 .work__sum { display: flex; align-items: center; gap: 12px; margin-top: 20px; font-family: var(--font-cjk); font-size: 1.1rem; line-height: 1.4; }
 .work__intro { margin-top: 20px; line-height: var(--lh-text); }
+.work--both { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto 1fr; }
+.work__main { grid-column: 2; grid-row: 1 / span 2; }
+.work__h { margin-bottom: 18px; font-family: var(--font-cjk); font-size: 1rem; font-weight: 400; line-height: 1.4; color: var(--ink-mid); }
+.work__side .job { grid-template-columns: minmax(0, 1fr); }
 .jobs { list-style: none; margin: 0; padding: 0; }
 .job { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: 8px 32px; padding: 0 0 30px 34px; }
 .job::before { content: ""; position: absolute; left: 0; top: 0.5em; z-index: 1; width: 12px; height: 12px; background: var(--accent); box-shadow: 1px 1px 0 var(--accent-deep), 2px 2px 0 var(--accent-deep); }
 .job:not(:last-child)::after { content: ""; position: absolute; left: 5px; top: 0.5em; bottom: -0.5em; width: 2px; background: var(--line); }
 .job:last-child { padding-bottom: 0; }
 .job__date { grid-column: 1; font-size: 1rem; line-height: 1.6; color: var(--ink-dim); }
-.job__date, .axis__year, .axis__date { font-family: var(--font-pixel-cjk); }   /* small digits in Zpix: thinner strokes and open counters read more clearly than Press Start 2P (U, 2026-12-30) */
+.job__date, .axis__year, .axis__date { font-family: var(--font-cjk); font-variant-numeric: tabular-nums; }   /* years and dates in sans, like the names beside them (U, 2026-12-31) */
 .job__h { grid-column: 1; display: flex; flex-direction: column; gap: 4px; font-family: var(--font-pixel-cjk); font-size: 1.35rem; font-weight: 400; line-height: 1.4; }
 .job__h { font-family: var(--font-cjk); font-weight: 700; }   /* names and roles in sans, here and in the project list */
 :is(.job__h, .proj__name) > .job__role { font-weight: 400; }
@@ -1028,6 +1034,8 @@ body::before {
   .axis__item--l .axis__meta { flex-direction: column; align-items: flex-end; }
   .axis__meta .job__role { font-size: 0.9rem; line-height: 1.45; }
   .axis__date { font-size: 0.9rem; line-height: 1.3; white-space: nowrap; }
+  :root[lang="en"] .axis__meta .peek { font-size: 0.82rem; }   /* keeps the * on the same line as the title */
+  .axis__meta .peek__star { margin-right: 0; }
   :root[lang="en"] .axis__date { font-size: 0.78rem; }   /* month names are longer: keep them on one line */
 }
 
@@ -1274,6 +1282,8 @@ body::before {
   .tile--sm .ph { aspect-ratio: 1; }
   .modal__scroll { padding: 24px 20px 32px; }
   .work, .job { grid-template-columns: minmax(0, 1fr); }
+  .work__main { grid-column: 1; grid-row: auto; }
+  .work__side { order: 1; }   /* one column: work first, then education */
   .job { grid-template-rows: none; padding-left: 28px; }
   .job__list { grid-column: 1; grid-row: auto; }
   .proj { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; min-height: 78px; padding: 12px 14px; }

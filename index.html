@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=235" />
+  <link rel="stylesheet" href="style.css?v=236" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -211,6 +211,12 @@
             <h2 class="modal__title" id="m-bio-t">陳宥銘 Umin</h2>
             <p class="cover__role"><span class="id-tag">產品設計師(UI/UX)</span></p>
             <p class="case__p">哩賀！我具備跨 B2B／B2C 領域的設計經驗，涵蓋 AIoT 與金融產品，<b class="draw-line">擅長 <span>0-1 複雜數位產品設計與跨部門協作</span></b>，能將商業目標與使用者需求轉化為具可落地的方案。</p>
+            <!-- 跟聯絡我頁同一組按鈕 -->
+            <div class="chat__acts cover__acts">
+              <button type="button" class="btn btn--sq" data-modal="m-mail" aria-label="寫信給我" data-tip="寫信給我"><svg class="ico ico--mail" aria-hidden="true"><use href="#i-mail"/></svg></button>
+              <button type="button" class="btn btn--sq" data-confirm-external="https://www.linkedin.com/in/uminchen/" aria-label="LinkedIn" data-tip="LinkedIn"><svg class="ico ico--in" aria-hidden="true"><use href="#i-linkedin"/></svg></button>
+              <button type="button" class="btn btn--sq" data-confirm-external="https://drive.google.com/file/d/1Q_TpeZ9gcHv9qalKmh5Cq-OlqpNPk4ry/view?usp=drive_link" data-resume="data-confirm-external" aria-label="看履歷" data-tip="看履歷"><svg class="ico ico--doc" aria-hidden="true"><use href="#i-doc"/></svg></button>
+            </div>
           </div>
           <figure class="ph ph--wide ph--photo" data-name="hero-portrait.jpg">
             <figcaption class="ph__name">hero-portrait.jpg</figcaption>
@@ -442,31 +448,50 @@
     </div>
   </div>
 
-  <!-- 工作經歷（首頁「5+ 年產品設計經驗」點開） -->
+  <!-- 經歷：學習在左、工作在右（首頁「5+ 年產品設計經驗」點開） -->
   <div class="modal" id="m-work" hidden>
     <div class="modal__scrim" data-close></div>
     <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="m-work-t">
       <div class="modal__bar">
-        <div class="modal__name"><svg class="modal__ico" aria-hidden="true"><use href="#i-case"/></svg><span class="modal__kicker">工作經歷</span></div>
+        <div class="modal__name"><svg class="modal__ico" aria-hidden="true"><use href="#i-case"/></svg><span class="modal__kicker">經歷</span></div>
         <button class="btn-icon modal__close" aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
       <div class="modal__scroll" tabindex="0" role="region" aria-labelledby="m-work-t">
-        <div class="work">
+        <div class="work work--both">
           <div class="work__head">
-            <h2 class="modal__title" id="m-work-t">工作經歷</h2>
+            <h2 class="modal__title" id="m-work-t">經歷</h2>
             <p class="work__sum"><span class="pixel-num stat__num"><span data-years>5</span><sup class="stat__plus">+</sup></span> <span>年數位產品設計經驗</span></p>
           </div>
+          <section class="work__side">
+            <h3 class="work__h">學習經歷</h3>
+            <ol class="jobs">
+              <li class="job">
+                <p class="pixel-num job__date">2022</p>
+                <h4 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.uxtw.org/">UXTW 實戰營</button></span><span class="job__role">台灣使用者經驗設計協會</span></h4>
+              </li>
+              <li class="job">
+                <p class="pixel-num job__date">2020 - 2022</p>
+                <h4 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://icid.ncku.edu.tw/">成功大學</button></span><span class="job__role">碩士｜創意產業設計研究所 - 互動設計組</span></h4>
+              </li>
+              <li class="job">
+                <p class="pixel-num job__date">2014 - 2018</p>
+                <h4 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://id.nkust.edu.tw/">高雄科技大學</button></span><span class="job__role">學士｜工業設計系</span></h4>
+              </li>
+            </ol>
+          </section>
+          <section class="work__main">
+          <h3 class="work__h">工作經歷</h3>
           <ol class="jobs">
             <li class="job">
               <p class="pixel-num job__date">2026.08 - 2026.12</p>
-              <h3 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.esunsec.com.tw/">玉山證券</button></span><span class="job__role">產品經理</span></h3>
+              <h4 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.esunsec.com.tw/">玉山證券</button></span><span class="job__role">產品經理</span></h4>
               <ul class="job__list">
                 <li>主責股票下單與投顧引流功能，整合跨部門需求、2,000+ 筆用戶評論分析及產品發布流程，推動產品優化與每週版本更新。</li>
               </ul>
             </li>
             <li class="job">
               <p class="pixel-num job__date">2024.02 - 2026.06</p>
-              <h3 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.hisharp.com/zh-tw">昇銳智慧科技</button></span><span class="job__role">產品設計師</span></h3>
+              <h4 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.hisharp.com/zh-tw">昇銳智慧科技</button></span><span class="job__role">產品設計師</span></h4>
               <ul class="job__list">
                 <li>負責 0-1 AIoT 跨平台 B2B 產品（Web、Desktop、App）設計，推動 6 項產品落地。</li>
                 <li>規劃 LLM AI 功能並設計對話流程。</li>
@@ -476,26 +501,27 @@
             </li>
             <li class="job">
               <p class="pixel-num job__date">2023.02 - 2024.02</p>
-              <h3 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.supergeotek.com/tw/">崧旭資訊</button></span><span class="job__role">UI/UX 設計師</span></h3>
+              <h4 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.supergeotek.com/tw/">崧旭資訊</button></span><span class="job__role">UI/UX 設計師</span></h4>
               <ul class="job__list">
                 <li>負責 B2G 業務系統前後台與 GIS RWD 網頁設計，透過客戶需求訪談釐清情境，並提出相應的解決方案。</li>
               </ul>
             </li>
             <li class="job">
               <p class="pixel-num job__date">2022.02 - 2022.11</p>
-              <h3 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.tdri.org.tw/">台灣設計研究院 (TDRI)</button></span><span class="job__role">設計研究助理</span></h3>
+              <h4 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.tdri.org.tw/">台灣設計研究院 (TDRI)</button></span><span class="job__role">設計研究助理</span></h4>
               <ul class="job__list">
                 <li>中英文文獻分析、訪談資料分析。</li>
               </ul>
             </li>
             <li class="job">
               <p class="pixel-num job__date">2019.02 - 2020.07</p>
-              <h3 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.gian-tw.com/about">匠家具</button></span><span class="job__role">UI/UX 設計師</span></h3>
+              <h4 class="job__h"><span><button type="button" class="axis__link" data-confirm-external="https://www.gian-tw.com/about">匠家具</button></span><span class="job__role">UI/UX 設計師</span></h4>
               <ul class="job__list">
                 <li>品牌官網規劃、網站資訊架構與 UI 設計。</li>
               </ul>
             </li>
           </ol>
+          </section>
         </div>
       </div>
     </div>
