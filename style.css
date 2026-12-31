@@ -508,11 +508,11 @@ body::before {
 .step__h .phrases > span { display: inline-block; }
 
 .checklist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
-.checklist li { position: relative; padding-left: 24px; color: var(--ink); font-size: 1em; line-height: var(--lh-text); }
+.checklist li { position: relative; padding-left: 2.1em; color: var(--ink); font-size: 1em; line-height: var(--lh-text); }
 .checklist, .job__list, .proof { counter-reset: point; }
 .checklist li, .job__list li, .proof__soft { counter-increment: point; }
 .checklist li::before, .job__list li::before, .proof__soft::before {   /* the one list marker of the site: heavy pixel numbers in grey green (U, 2026-12-31; were diamonds) */
-  content: counter(point); position: absolute; left: 0; top: calc(0.8em / 0.72 - 0.5em); font-family: var(--font-pixel); font-size: 0.72em; font-weight: 400; line-height: 1; color: var(--ink-dim);
+  content: counter(point, decimal-leading-zero); position: absolute; left: 0; top: calc(0.8em / 0.72 - 0.5em); font-family: var(--font-pixel); font-size: 0.72em; font-weight: 400; line-height: 1; color: var(--ink-dim);
 }
 .proof:not(:has(.proof__soft ~ .proof__soft)) .proof__soft { padding-left: 0; }   /* a single line needs no number */
 .proof:not(:has(.proof__soft ~ .proof__soft)) .proof__soft::before { display: none; }
@@ -622,7 +622,7 @@ body::before {
 .proof__nums { display: flex; gap: 28px; margin: 12px 0 16px; padding: 0; list-style: none; }
 .proof__nums li { max-width: 160px; line-height: 1.45; text-wrap: balance; }
 .proof__nums strong { display: block; margin-bottom: 8px; font-family: var(--font-pixel); font-size: 1.15rem; font-weight: 400; line-height: 1; color: var(--accent); }
-.proof__soft { position: relative; margin: 6px 0 0; padding-left: 20px; }
+.proof__soft { position: relative; margin: 6px 0 0; padding-left: 2.1em; }
 /* the same card beside a home page project card */
 .proof.proof--card { position: fixed; display: block; z-index: 90; bottom: auto; box-sizing: border-box; min-width: 0; }
 .proof--card .proof__nums { flex-wrap: wrap; row-gap: 14px; }
@@ -841,7 +841,7 @@ body::before {
 @media (min-width: 961px) and (max-width: 1279px) { .stage .seg--feat { margin-bottom: 10px; border-radius: var(--radius-card); } .stage .views__bar { position: static; } }
 @media (min-width: 961px) { :root[lang="en"] .stage .seg--feat { margin-bottom: 10px; border-radius: var(--radius-card); } :root[lang="en"] .stage .views__bar { position: static; } :root[lang="en"] .seg--feat button { padding-inline: 10px; font-size: 0.85rem; } }
 /* numbered pixel map pins whose tip marks the spot (U, 2026-12-30), on the picture, the same numbers explained under the title (U, 2026-12-28) */
-.pin { position: relative; z-index: 0; flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0 0 7px 2px; font-family: var(--font-pixel); font-size: 0.7rem; line-height: 1; color: var(--on-accent); background: var(--accent-link); --gem: polygon(77.78% 0%, 77.78% 11.11%, 88.89% 11.11%, 88.89% 22.22%, 88.89% 22.22%, 88.89% 33.33%, 88.89% 33.33%, 88.89% 44.44%, 88.89% 44.44%, 88.89% 55.56%, 88.89% 55.56%, 88.89% 66.67%, 77.78% 66.67%, 77.78% 77.78%, 66.67% 77.78%, 66.67% 88.89%, 55.56% 88.89%, 55.56% 100%, 44.44% 100%, 44.44% 88.89%, 33.33% 88.89%, 33.33% 77.78%, 22.22% 77.78%, 22.22% 66.67%, 11.11% 66.67%, 11.11% 55.56%, 11.11% 55.56%, 11.11% 44.44%, 11.11% 44.44%, 11.11% 33.33%, 11.11% 33.33%, 11.11% 22.22%, 11.11% 22.22%, 11.11% 11.11%, 22.22% 11.11%, 22.22% 0%); clip-path: var(--gem); }
+.pin { position: relative; z-index: 0; flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0 0 7px 1px; font-family: var(--font-pixel); font-size: 0.62rem; letter-spacing: -1px; line-height: 1; color: var(--on-accent); background: var(--accent-link); --gem: polygon(77.78% 0%, 77.78% 11.11%, 88.89% 11.11%, 88.89% 22.22%, 88.89% 22.22%, 88.89% 33.33%, 88.89% 33.33%, 88.89% 44.44%, 88.89% 44.44%, 88.89% 55.56%, 88.89% 55.56%, 88.89% 66.67%, 77.78% 66.67%, 77.78% 77.78%, 66.67% 77.78%, 66.67% 88.89%, 55.56% 88.89%, 55.56% 100%, 44.44% 100%, 44.44% 88.89%, 33.33% 88.89%, 33.33% 77.78%, 22.22% 77.78%, 22.22% 66.67%, 11.11% 66.67%, 11.11% 55.56%, 11.11% 55.56%, 11.11% 44.44%, 11.11% 44.44%, 11.11% 33.33%, 11.11% 33.33%, 11.11% 22.22%, 11.11% 22.22%, 11.11% 11.11%, 22.22% 11.11%, 22.22% 0%); clip-path: var(--gem); }
 .pins { position: absolute; inset: 0; container-type: size; pointer-events: none; }
 .pins__in { position: absolute; inset: 0; margin: auto; width: min(100cqw, 100cqh * var(--r, 100)); height: min(100cqh, 100cqw / var(--r, 0.01)); }
 .pins .pin { position: absolute; width: 45px; height: 45px; margin: -40px 0 0 -22px; background: var(--bg); }   /* dark rim, so a number stands out on any screenshot */
@@ -984,7 +984,7 @@ body::before {
 :is(.job__h, .proj__name) > .job__role { font-weight: 400; }
 .job__role { font-size: 1rem; color: var(--ink-dim); }
 .job__list { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 8px; }
-.job__list li { position: relative; padding-left: 24px; line-height: var(--lh-text); }
+.job__list li { position: relative; padding-left: 2.1em; line-height: var(--lh-text); }
 .job__list li:empty { display: none; }   /* lines the English resume leaves out */
 .job__list li:is(:only-child, :first-child:has(+ :empty:last-child)) { padding-left: 0; }   /* a single line needs no number */
 .job__list li:is(:only-child, :first-child:has(+ :empty:last-child))::before { display: none; }
