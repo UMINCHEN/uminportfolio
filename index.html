@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=252" />
+  <link rel="stylesheet" href="style.css?v=253" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -1966,11 +1966,11 @@
             else c.btn.removeAttribute('aria-current');
           });
         }
-        // 手機左右滑換頁，跟按上一頁 / 下一頁一樣。照片上的橫拖是畫辨識框；螢幕最邊緣留給瀏覽器的返回手勢
+        // 手機左右滑換頁，跟按上一頁 / 下一頁一樣。螢幕最邊緣留給瀏覽器的返回手勢
         var from = null;
         scroll.addEventListener('touchstart', function (e) {
           var t = e.touches[0];
-          from = e.touches.length === 1 && !wide.matches && !e.target.closest('.ph--draw.has-img') && t.clientX > 24 && t.clientX < window.innerWidth - 24 ? { x: t.clientX, y: t.clientY, at: Date.now() } : null;
+          from = e.touches.length === 1 && !wide.matches && t.clientX > 24 && t.clientX < window.innerWidth - 24 ? { x: t.clientX, y: t.clientY, at: Date.now() } : null;
         }, { passive: true });
         scroll.addEventListener('touchcancel', function () { from = null; });
         scroll.addEventListener('touchend', function (e) {
@@ -2302,13 +2302,51 @@
       winEl.addEventListener('pointerup', endDrag);
       winEl.addEventListener('pointercancel', endDrag);
 
-      // 影像辨識框：在有我照片的地方拖曳就畫出來，大小照拖曳範圍，再畫一次會取代舊的
+      // 影像辨識框：在有我照片的地方，電腦用滑鼠拖曳畫出來，大小照拖曳範圍，再畫一次會取代舊的；
+      // 手機點一下照片就框住臉，滑動不會出現（滑動留給捲動和換頁）
+      var FACE = [0.3, 0.21, 0.575, 0.52];   // hero_portrait 裡臉的範圍（左、上、右、下，占原圖的比例），換照片時要一起改
       Array.prototype.forEach.call(document.querySelectorAll('.win__photo .ph, .ph--photo'), function (photo) {
-        var draw = null;
+        var draw = null, touch = false;
         photo.classList.add('ph--draw');
         photo.addEventListener('dragstart', function (e) { e.preventDefault(); });
+        function addBox() {
+          var old = photo.querySelector('.detect'), box = document.createElement('span');
+          if (old) old.remove();
+          box.className = 'detect';
+          box.setAttribute('aria-hidden', 'true');
+          box.innerHTML = '<span class="detect__tag">Designer:umin</span>';
+          return photo.appendChild(box);
+        }
+        function place(box, x, y, right, bottom) {
+          var w = photo.clientWidth, h = photo.clientHeight, tag = box.firstChild;
+          // 用百分比，照片縮放時框會跟著
+          box.style.left = x / w * 100 + '%';
+          box.style.top = y / h * 100 + '%';
+          box.style.width = (right - x) / w * 100 + '%';
+          box.style.height = (bottom - y) / h * 100 + '%';
+          // 標籤預設在左下；靠近照片邊緣時換邊，才不會被切掉
+          box.classList.toggle('detect--up', bottom + tag.offsetHeight > h);
+          box.classList.toggle('detect--in', bottom + tag.offsetHeight > h && y < tag.offsetHeight);
+          box.classList.toggle('detect--end', x + tag.offsetWidth > w);
+        }
+        function inside(v, max) { return Math.max(0, Math.min(max, v)); }
+        function placeFace(box) {   // 照片是裁切填滿的，換算成臉在畫面上的位置
+          var img = photo.querySelector('img'), w = photo.clientWidth, h = photo.clientHeight;
+          var size = Math.max(w / img.naturalWidth, h / img.naturalHeight), iw = img.naturalWidth * size, ih = img.naturalHeight * size;
+          var at = getComputedStyle(img).objectPosition.split(' ').map(parseFloat), dx = (w - iw) * at[0] / 100, dy = (h - ih) * at[1] / 100;
+          box.dataset.face = '1';
+          place(box, inside(dx + FACE[0] * iw, w), inside(dy + FACE[1] * ih, h), inside(dx + FACE[2] * iw, w), inside(dy + FACE[3] * ih, h));
+        }
+        photo.addEventListener('click', function () {
+          if (touch && photo.classList.contains('has-img')) placeFace(addBox());
+        });
+        window.addEventListener('resize', function () {   // 手機轉向時裁切會變，重新對準臉
+          var box = photo.querySelector('.detect[data-face]');
+          if (box && photo.clientWidth) placeFace(box);
+        });
         photo.addEventListener('pointerdown', function (e) {
-          if (e.button || draw || !photo.classList.contains('has-img')) return;
+          touch = e.pointerType !== 'mouse';
+          if (touch || e.button || draw || !photo.classList.contains('has-img')) return;
           draw = { id: e.pointerId, x: e.clientX, y: e.clientY, box: null };
           photo.setPointerCapture(e.pointerId);
         });
@@ -2316,29 +2354,13 @@
           if (!draw || e.pointerId !== draw.id) return;
           if (!draw.box) {
             if (Math.hypot(e.clientX - draw.x, e.clientY - draw.y) < 8) return;   // 只是點一下，不畫也不清掉舊的
-            var old = photo.querySelector('.detect');
-            if (old) old.remove();
-            draw.box = document.createElement('span');
-            draw.box.className = 'detect';
-            draw.box.setAttribute('aria-hidden', 'true');
-            draw.box.innerHTML = '<span class="detect__tag">Designer:umin</span>';
-            photo.appendChild(draw.box);
+            draw.box = addBox();
             photo.classList.add('is-drawing');
           }
           var area = photo.getBoundingClientRect(), left = area.left + photo.clientLeft, top = area.top + photo.clientTop;
-          var w = photo.clientWidth, h = photo.clientHeight, tag = draw.box.firstChild;
-          function inside(v, max) { return Math.max(0, Math.min(max, v)); }
+          var w = photo.clientWidth, h = photo.clientHeight;
           var x1 = inside(draw.x - left, w), x2 = inside(e.clientX - left, w), y1 = inside(draw.y - top, h), y2 = inside(e.clientY - top, h);
-          var x = Math.min(x1, x2), y = Math.min(y1, y2), right = Math.max(x1, x2), bottom = Math.max(y1, y2);
-          // 用百分比，照片縮放時框會跟著
-          draw.box.style.left = x / w * 100 + '%';
-          draw.box.style.top = y / h * 100 + '%';
-          draw.box.style.width = (right - x) / w * 100 + '%';
-          draw.box.style.height = (bottom - y) / h * 100 + '%';
-          // 標籤預設在左下；靠近照片邊緣時換邊，才不會被切掉
-          draw.box.classList.toggle('detect--up', bottom + tag.offsetHeight > h);
-          draw.box.classList.toggle('detect--in', bottom + tag.offsetHeight > h && y < tag.offsetHeight);
-          draw.box.classList.toggle('detect--end', x + tag.offsetWidth > w);
+          place(draw.box, Math.min(x1, x2), Math.min(y1, y2), Math.max(x1, x2), Math.max(y1, y2));
         });
         function stop(e) {
           if (!draw || e.pointerId !== draw.id) return;
