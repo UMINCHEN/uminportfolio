@@ -339,7 +339,7 @@ body::before {
 .win.is-min .win__photo { display: none; }
 .vip { flex: 1; min-height: 160px; display: flex; align-items: center; justify-content: center; }
 .vip[hidden] { display: none; }
-/* detection box: drawn by dragging on a photo of U; a new one replaces the old (U, 2026-12-26). On touch a tap frames the face (U, 2026-12-31) */
+/* detection box: drawn by dragging on a photo of U; a new one replaces the old (U, 2026-12-26). On touch a tap puts a face-sized box around the finger (U, 2026-12-31) */
 .ph--draw.has-img { cursor: crosshair; -webkit-user-select: none; user-select: none; }
 .ph--draw > img { -webkit-user-drag: none; }
 .detect { position: absolute; z-index: 1; border: 3px solid var(--detect); pointer-events: none; }

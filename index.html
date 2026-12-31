@@ -2303,8 +2303,8 @@
       winEl.addEventListener('pointercancel', endDrag);
 
       // 影像辨識框：在有我照片的地方，電腦用滑鼠拖曳畫出來，大小照拖曳範圍，再畫一次會取代舊的；
-      // 手機點一下照片就框住臉，滑動不會出現（滑動留給捲動和換頁）
-      var FACE = [0.3, 0.21, 0.575, 0.52];   // hero_portrait 裡臉的範圍（左、上、右、下，占原圖的比例），換照片時要一起改
+      // 手機點一下照片，就以點的位置為中心出現跟臉差不多大的框，每點一下換位置；滑動不會出現（滑動留給捲動和換頁）
+      var FACE = [0.275, 0.31];   // hero_portrait 裡臉的寬、高（占原圖的比例），換照片時要一起改
       Array.prototype.forEach.call(document.querySelectorAll('.win__photo .ph, .ph--photo'), function (photo) {
         var draw = null, touch = false;
         photo.classList.add('ph--draw');
@@ -2330,19 +2330,13 @@
           box.classList.toggle('detect--end', x + tag.offsetWidth > w);
         }
         function inside(v, max) { return Math.max(0, Math.min(max, v)); }
-        function placeFace(box) {   // 照片是裁切填滿的，換算成臉在畫面上的位置
-          var img = photo.querySelector('img'), w = photo.clientWidth, h = photo.clientHeight;
-          var size = Math.max(w / img.naturalWidth, h / img.naturalHeight), iw = img.naturalWidth * size, ih = img.naturalHeight * size;
-          var at = getComputedStyle(img).objectPosition.split(' ').map(parseFloat), dx = (w - iw) * at[0] / 100, dy = (h - ih) * at[1] / 100;
-          box.dataset.face = '1';
-          place(box, inside(dx + FACE[0] * iw, w), inside(dy + FACE[1] * ih, h), inside(dx + FACE[2] * iw, w), inside(dy + FACE[3] * ih, h));
-        }
-        photo.addEventListener('click', function () {
-          if (touch && photo.classList.contains('has-img')) placeFace(addBox());
-        });
-        window.addEventListener('resize', function () {   // 手機轉向時裁切會變，重新對準臉
-          var box = photo.querySelector('.detect[data-face]');
-          if (box && photo.clientWidth) placeFace(box);
+        photo.addEventListener('click', function (e) {
+          if (!touch || !photo.classList.contains('has-img')) return;
+          var img = photo.querySelector('img'), area = photo.getBoundingClientRect(), w = photo.clientWidth, h = photo.clientHeight;
+          var size = Math.max(w / img.naturalWidth, h / img.naturalHeight);   // 照片是裁切填滿的，換算成臉在畫面上的大小
+          var bw = Math.min(w, FACE[0] * img.naturalWidth * size), bh = Math.min(h, FACE[1] * img.naturalHeight * size);
+          var x = inside(e.clientX - area.left - photo.clientLeft - bw / 2, w - bw), y = inside(e.clientY - area.top - photo.clientTop - bh / 2, h - bh);   // 靠近邊緣時往內移，框不會被切掉
+          place(addBox(), x, y, x + bw, y + bh);
         });
         photo.addEventListener('pointerdown', function (e) {
           touch = e.pointerType !== 'mouse';
