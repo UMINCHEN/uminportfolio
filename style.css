@@ -343,6 +343,15 @@ body::before {
 @media (max-width: 960px) { .detect__tag { padding: 2px 6px; font-size: 0.75rem; } }
 /* the first screen says what I do; my photo moved to the contact page (U, 2027-01-02) */
 .win__pitch { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 20px clamp(20px, 2.4vw, 36px); container-type: inline-size; overflow: hidden; }
+/* logo at the top of the first screen; five clicks switch the theme, like UMIN in the header (U, 2027-01-02) */
+.win__logo { position: relative; flex: none; align-self: flex-start; width: 72px; height: 72px; margin-bottom: 14px; padding: 0; font-size: 1.7rem; background: none; border: 0; border-radius: var(--radius); cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.win__logo img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.win__logo::before, .win__logo::after { content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none; background: url("images/logo.png?v=3") 0 0 / 100% 100% no-repeat; }
+.win__logo.is-glitch { animation: glitch-shake 0.3s step-end; }
+.win__logo.is-glitch::before { animation: glitch-a 0.3s step-end; }
+.win__logo.is-glitch::after { animation: glitch-b 0.3s step-end; }
+@media (max-width: 960px), (max-height: 760px) { .win__logo { width: 56px; height: 56px; margin-bottom: 10px; } }
+@media (prefers-reduced-motion: reduce) { .win__logo.is-glitch, .win__logo.is-glitch::before, .win__logo.is-glitch::after { animation: none; } }
 .win__intro { margin: 20px 0 24px; font-size: clamp(1rem, 2.85cqw, 1.3rem); line-height: 1.7; }
 .win__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .win__tags li { padding: 3px 10px; border: 2px solid var(--line); border-radius: var(--radius-card); font-family: var(--font-pixel-cjk); font-size: clamp(0.95rem, 1.25vw, 1.15rem); line-height: 1.4; color: var(--ink-mid); }
@@ -429,7 +438,14 @@ body::before {
 /* who I am: name and job title in one name tag (gold frame, pixel star, pixel type) */
 .id-line { margin-top: 12px; line-height: 1; }
 .id-line .id-tag { font-size: clamp(0.8rem, 4.6cqw, 1.05rem); }
-@media (min-width: 961px) { .id-line .id-tag { padding: 6px 14px 6px 10px; font-size: clamp(1.05rem, 1.5vw, 1.35rem); } }
+/* desktop with a mouse: the tag follows the pointer, only inside the intro window (U, 2027-01-02); the one in the text stays for screen readers */
+.win__tag { display: none; position: absolute; z-index: 6; left: 0; top: 0; line-height: 1; pointer-events: none; visibility: hidden; }
+.win__tag.is-on { visibility: visible; }
+.win__tag .id-tag { padding: 6px 14px 6px 10px; font-size: 1.1rem; }
+@media (min-width: 961px) and (hover: hover) {
+  .win__tag { display: block; }
+  .id-line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 @media (max-width: 960px) { :root[lang="en"] .id-line .id-tag { font-size: min(1.05rem, 3.6cqw); } }
 .id-tag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 8px; border: 1px solid var(--accent); border-radius: var(--radius-card); background: var(--bg); color: var(--accent); font-family: var(--font-pixel-cjk); font-size: 1.05rem; line-height: 1.4; white-space: nowrap; }
 .id-tag::before { content: ""; flex: none; width: 1.1em; height: 1.1em; background: url('images/pixel-star.gif?v=3') center / contain no-repeat; image-rendering: pixelated; }
