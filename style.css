@@ -343,13 +343,10 @@ body::before {
 .win:has(.is-drawing) .win__tag { display: none; }   /* the name tag stays out of the way while drawing */
 @media (max-width: 960px) { .detect__tag { padding: 2px 6px; font-size: 0.75rem; } }
 /* the first screen says what I do; my photo moved to the contact page (U, 2027-01-02) */
-.win__pitch { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 2.4vh, 24px); padding: 20px clamp(20px, 2.4vw, 36px); border-bottom: 2px solid var(--line); container-type: size; overflow: hidden; }
+.win__pitch { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 2.4vh, 24px); padding: 20px clamp(20px, 2.4vw, 36px); container-type: size; overflow: hidden; }
 .pitch { font-family: var(--font-pixel-cjk); font-size: min(9.6cqw, 14cqh); line-height: 1.3; }
 .pitch__l { display: block; white-space: nowrap; }
-.pitch__key { position: relative; display: inline-block; margin: 0.14em 0 calc(0.14em + 1.5rem); padding: 0.06em 0.2em; color: var(--accent); }
-.pitch .detect { inset: 0; animation: detect-in 0.35s steps(7) 0.7s backwards; }
-@keyframes detect-in { from { clip-path: inset(-3px 100% 100% -3px); } to { clip-path: inset(-3px -3px -2rem -3px); } }
-@media (prefers-reduced-motion: reduce) { .pitch .detect { animation: none; } }
+.pitch__key { color: var(--accent); }
 :root[lang="en"] .pitch { font-size: min(7.6cqw, 14cqh); }
 .win__facts { display: flex; flex-wrap: wrap; gap: 2px 0; font-size: 1rem; line-height: 1.5; color: var(--ink-mid); }
 .win__facts > span + span::before { content: "｜"; }
@@ -1415,7 +1412,8 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
 [data-theme="win95"] .win__bar { background: #000080; color: #FFFFFF; border-bottom: 0; margin: 3px 3px 0; padding: 5px 8px; }
 [data-theme="win95"] .win__ctrl { gap: 4px; }
 [data-theme="win95"] .win__ctrl .ico { width: 20px; height: 20px; padding: 3px; color: #000000; background: #C0C0C0; border: 1px solid; border-color: var(--raised-bd); }
-[data-theme="win95"] .win__pitch { background: var(--paper); margin: 3px; border: 2px solid; border-color: var(--sunken-bd); }
+[data-theme="win95"] .win__pitch { margin: 3px 3px 0; background: var(--paper); border: 2px solid; border-color: var(--sunken-bd); border-bottom: 0; }   /* text and buttons share one sheet */
+[data-theme="win95"] .win__foot { margin: 0 3px 3px; background: var(--paper); border: 2px solid; border-color: var(--sunken-bd); border-top: 0; }
 [data-theme="win95"] .dash .ph { margin: 3px; border: 2px solid; border-color: var(--sunken-bd); }
 [data-theme="win95"] .ph { background-color: var(--paper); }
 [data-theme="win95"] .tile__cap { border-top: 0; }
