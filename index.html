@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=262" />
+  <link rel="stylesheet" href="style.css?v=263" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -430,8 +430,9 @@
           <p class="game__bar pixel-num"><span class="game__hi">HI <span class="game__best">00000</span></span><span class="game__score">00000</span></p>
           <div class="game__stage" tabindex="0" role="application" aria-label="遊戲畫面">
             <canvas></canvas>
-            <div class="game__msg" role="status"><p class="game__h">準備好了嗎?</p><span class="btn btn--primary game__cta">開始</span></div>
+            <div class="game__msg" role="status"><p class="game__h">準備好了嗎?</p><p class="game__result" hidden><span>分數</span> <span class="game__now">0</span>｜<span>最高</span> <span class="game__top">0</span></p><span class="btn btn--primary game__cta">開始</span></div>
           </div>
+          <div class="game__end" hidden></div>
           <p class="game__tip game__tip--keys"><span><kbd>空白鍵</kbd><kbd>↑</kbd>跳</span><span><kbd>↓</kbd>蹲</span></p>
           <p class="game__tip game__tip--touch"><span><kbd>點畫面</kbd>跳</span><span><kbd>往下滑</kbd>蹲</span></p>
         </div>
@@ -1316,8 +1317,8 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=159"></script>
-  <script src="game.js?v=1"></script>
+  <script src="i18n-en.js?v=160"></script>
+  <script src="game.js?v=2"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1342,6 +1343,13 @@
         end.innerHTML = '<div class="slide__text"><p class="modal__title">感謝閱讀!</p><p class="slide__hint">看看更多專案吧 <svg class="kaomoji" viewBox="0 0 35 11" style="width:2.917em" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h1v1h-1zM1 1h1v1h-1zM1 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM0 7h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM2 10h1v1h-1zM5 4h3v1h-3zM4 5h1v1h-1zM8 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM4 7h1v1h-1zM6 7h2v1h-2zM4 8h1v1h-1zM5 9h3v1h-3zM10 3h1v1h-1zM11 4h2v1h-2zM13 5h1v1h-1zM11 6h2v1h-2zM10 7h1v1h-1zM15 6h1v1h-1zM19 6h1v1h-1zM15 7h1v1h-1zM19 7h1v1h-1zM16 8h3v1h-3zM24 3h1v1h-1zM22 4h2v1h-2zM21 5h1v1h-1zM22 6h2v1h-2zM24 7h1v1h-1zM26 0h1v1h-1zM27 1h1v1h-1zM27 2h1v1h-1zM28 3h1v1h-1zM28 4h1v1h-1zM28 5h1v1h-1zM28 6h1v1h-1zM28 7h1v1h-1zM27 8h1v1h-1zM27 9h1v1h-1zM26 10h1v1h-1zM32 4h2v1h-2zM31 5h1v1h-1zM34 5h1v1h-1zM31 6h1v1h-1zM34 6h1v1h-1zM32 7h3v1h-3zM34 8h1v1h-1zM33 9h1v1h-1zM30 10h3v1h-3z"/></svg></p></div>';   // (๑>ᴗ<)ﻭ：Zpix 缺字，照它的像素格畫
         end.appendChild(card);
         m.querySelector('.modal__scroll').appendChild(end);
+      });
+
+      // 遊戲結束畫面的兩張專案卡片，也是複製首頁的
+      ['m-aiot', 'm-esun'].forEach(function (id) {
+        var card = document.querySelector('.dash [data-modal="' + id + '"]').cloneNode(true);
+        card.className = 'tile tile--wide';
+        document.querySelector('.game__end').appendChild(card);
       });
 
       // 語言：中文直接寫在 HTML，英文以「中文原文」為索引放在 i18n-en.js
