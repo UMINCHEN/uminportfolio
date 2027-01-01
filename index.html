@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=257" />
+  <link rel="stylesheet" href="style.css?v=258" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -99,7 +99,7 @@
   <!-- ============================================================ 頂列：名稱 + 五顆快捷按鈕 ============================================================ -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <h1 class="nav__h"><button type="button" class="nav__brand" id="brand" aria-label="UMIN"><span class="nav__logo"><img src="images/logo.png?v=3" alt="" width="46" height="46" /></span> <span class="nav__name">UMIN<i></i></span></button></h1>
+      <h1 class="nav__h"><button type="button" class="nav__brand" id="brand" aria-label="UMIN"><span class="nav__name">UMIN<i></i></span><span class="nav__pct" id="brandPct" aria-hidden="true"></span></button></h1>
       <div class="nav__tools">
         <!-- 中 / 英切換：英文字典在 i18n-en.js -->
         <button type="button" class="btn btn--sq" id="langToggle" aria-label="Switch to English" data-tip="Switch to English"><svg class="ico ico--lang ico--to-en" aria-hidden="true"><use href="#i-en"/></svg><svg class="ico ico--lang ico--to-zh" aria-hidden="true"><use href="#i-zh"/></svg></button>
@@ -115,32 +115,30 @@
 
     <!-- 左：介紹總覽 -->
     <section class="dash__col" aria-label="關於我">
-      <!-- 照片視窗可以拖動；.dock 是它原本的位置，拖回來會吸附 -->
+      <!-- 介紹視窗可以拖動；.dock 是它原本的位置，拖回來會吸附 -->
       <div class="dock" id="dock">
         <div class="win">
           <div class="win__bar">
             <span class="win__name">umin chen since 1996.exe</span>
-            <span class="win__ctrl"><button type="button" class="win__x" id="winMin" aria-expanded="true" aria-controls="winPhoto" aria-label="縮小照片"><svg class="ico" aria-hidden="true"><use href="#i-min"/></svg></button><button type="button" class="win__x" id="winMax" data-modal="m-bio" aria-label="放大，打開關於我"><svg class="ico" aria-hidden="true"><use href="#i-max"/></svg></button><button type="button" class="win__x" data-modal="m-photo" aria-label="關閉照片"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></span>
+            <span class="win__ctrl"><button type="button" class="win__x" id="winMin" aria-expanded="true" aria-controls="winPhoto" aria-label="縮小自我介紹"><svg class="ico" aria-hidden="true"><use href="#i-min"/></svg></button><button type="button" class="win__x" id="winMax" data-modal="m-bio" aria-label="放大，打開關於我"><svg class="ico" aria-hidden="true"><use href="#i-max"/></svg></button><button type="button" class="win__x" data-modal="m-photo" aria-label="關閉自我介紹"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></span>
           </div>
-          <div class="win__photo" id="winPhoto">
-            <figure class="ph" data-name="hero-portrait.jpg">
-              <figcaption class="ph__name">hero-portrait.jpg</figcaption>
-              <span class="ph__desc">形象照 / 工作照</span>
-            </figure>
+          <div class="win__pitch" id="winPhoto">
+            <p class="win__hi"><span>哩賀!</span> <span>我是 UMIN!</span></p>
+            <p class="id-line"><span class="id-tag">陳宥銘 | 產品設計師(UI/UX)</span></p>
+            <!-- 辨識框進場時框住中間那一行 -->
+            <p class="pitch"><span class="pitch__l">擅長 0-1</span> <span class="pitch__l"><span class="pitch__key">複雜數位產品設計<span class="detect" aria-hidden="true"><span class="detect__tag">Designer:umin</span></span></span></span> <span class="pitch__l">與跨部門協作</span></p>
+            <p class="win__facts"><span class="win__role">產品設計師(UI/UX)</span><span>B2B／B2C</span><span>AIoT 與金融產品</span></p>
           </div>
           <div class="win__foot">
-            <div class="win__id">
-              <p class="win__hi"><span>哩賀!</span> <span>我是 UMIN!</span></p>
-              <p class="id-line"><span class="id-tag">陳宥銘 | 產品設計師(UI/UX)</span></p>
-            </div>
             <button type="button" class="btn" data-modal="m-bio">關於我 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <a class="btn" href="https://drive.google.com/file/d/1Q_TpeZ9gcHv9qalKmh5Cq-OlqpNPk4ry/view?usp=drive_link" data-resume="href" target="_blank" rel="noopener">下載履歷 <svg class="ico ico--doc" aria-hidden="true"><use href="#i-doc"/></svg></a>
           </div>
           <!-- 有滑鼠的桌機：抬頭收起來，滑進這個視窗才跟著游標出現 -->
           <p class="win__tag" id="winTag" aria-hidden="true"><span class="id-tag">陳宥銘 | 產品設計師(UI/UX)</span></p>
         </div>
-        <!-- 照片視窗縮小或被拖開後才露出 -->
+        <!-- 介紹視窗縮小或被拖開後才露出 -->
         <div class="vip" id="vip" hidden>
-          <button type="button" class="btn" data-confirm-external="https://www.youtube.com/watch?v=dQw4w9WgXcQ&amp;list=RDdQw4w9WgXcQ&amp;start_radio=1" data-confirm-name="VIP特區">前往 VIP 特區 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="button" class="btn" data-modal="m-game">前往遊戲室 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
       </div>
       <div class="dash__row dash__row--stats">
@@ -408,14 +406,35 @@
               </div>
               <!-- 有滑鼠的電腦：抬頭跟著游標，原位的那個只留給螢幕閱讀器 -->
               <p class="chat__tag" id="chatTag" aria-hidden="true"><span class="id-tag">產品設計師(UI/UX)</span></p>
-              <div class="collage">
-                <div class="ph" data-name="about-contact-1.jpg"><span class="ph__name">about-contact-1.jpg</span></div>
-                <div class="ph" data-name="about-contact-2.jpg"><span class="ph__name">about-contact-2.jpg</span></div>
-                <div class="ph" data-name="about-contact-3.jpg"><span class="ph__name">about-contact-3.jpg</span></div>
-              </div>
+              <figure class="ph ph--photo collage" data-name="hero-portrait.jpg">
+                <figcaption class="ph__name">hero-portrait.jpg</figcaption>
+                <span class="ph__desc">形象照 / 工作照</span>
+              </figure>
             </div>
           </div>
         </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- 遊戲室：程式在 game.js -->
+  <div class="modal" id="m-game" hidden>
+    <div class="modal__scrim" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="m-game-t">
+      <div class="modal__bar">
+        <div class="modal__name"><svg class="modal__ico" aria-hidden="true"><use href="#i-game"/></svg><span class="modal__kicker" id="m-game-t">遊戲室</span></div>
+        <button class="btn-icon modal__close" aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="modal__scroll">
+        <div class="game">
+          <p class="game__bar pixel-num"><span class="game__hi">HI <span class="game__best">00000</span></span><span class="game__score">00000</span></p>
+          <div class="game__stage" tabindex="0" role="application" aria-label="遊戲畫面">
+            <canvas></canvas>
+            <div class="game__msg" role="status"><p class="game__h">準備好了嗎?</p><span class="btn btn--primary game__cta">開始</span></div>
+          </div>
+          <p class="game__tip game__tip--keys"><span><kbd>空白鍵</kbd><kbd>↑</kbd>跳</span><span><kbd>↓</kbd>蹲</span></p>
+          <p class="game__tip game__tip--touch"><span><kbd>點畫面</kbd>跳</span><span><kbd>往下滑</kbd>蹲</span></p>
+        </div>
       </div>
     </div>
   </div>
@@ -1285,11 +1304,11 @@
     </div>
   </div>
 
-  <!-- 點照片視窗的 X -->
+  <!-- 點介紹視窗的 X -->
   <div class="modal modal--confirm" id="m-photo" hidden>
     <div class="modal__scrim" data-close></div>
     <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="m-photo-t" aria-describedby="m-photo-d">
-      <h3 id="m-photo-t" class="confirm-box__title">帥哥的照片不能關掉!</h3>
+      <h3 id="m-photo-t" class="confirm-box__title">我的自我介紹不可以隨便關掉</h3>
       <p id="m-photo-d" class="confirm-box__desc">不過可以按「－」縮小。</p>
       <div class="confirm-box__actions">
         <button type="button" class="btn btn--primary" data-close data-focus>確認</button>
@@ -1297,7 +1316,8 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=156"></script>
+  <script src="i18n-en.js?v=157"></script>
+  <script src="game.js?v=1"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -1516,7 +1536,37 @@
       snack.querySelector('button').addEventListener('click', hideSnack);
       var clicks = 0, lastClick = 0;
       brand.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') glitch(); });
+      // 按住 UMIN 十秒：旁邊顯示 %，跑滿跳出 VIP 特區的確認彈窗；中途放開就歸零
+      var HOLD = 10000, pct = document.getElementById('brandPct'), held = false, holdRaf = 0, holdFrom = 0;
+      function holdStep(now) {
+        var p = Math.min(1, (now - holdFrom) / HOLD);
+        if (now - holdFrom > 300) {   // 一般點擊不顯示
+          held = true;
+          brand.classList.add('is-held');
+          brand.style.setProperty('--hold', p * 100 + '%');
+          pct.textContent = Math.floor(p * 100) + '%';
+        }
+        if (p < 1) { holdRaf = requestAnimationFrame(holdStep); return; }
+        holdEnd();
+        confirmLeave('https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1', '即將前往VIP特區');
+      }
+      function holdStart() {
+        cancelAnimationFrame(holdRaf);
+        held = false;
+        holdFrom = performance.now();
+        holdRaf = requestAnimationFrame(holdStep);
+      }
+      function holdEnd() {
+        cancelAnimationFrame(holdRaf);
+        brand.classList.remove('is-held');
+        pct.textContent = '';
+      }
+      brand.addEventListener('pointerdown', function (e) { if (!e.button) { brand.setPointerCapture(e.pointerId); holdStart(); } });
+      brand.addEventListener('keydown', function (e) { if (e.key === ' ' && !e.repeat) holdStart(); });
+      ['pointerup', 'pointercancel', 'keyup', 'blur'].forEach(function (n) { brand.addEventListener(n, holdEnd); });
+      brand.addEventListener('contextmenu', function (e) { e.preventDefault(); });   // 手機長按不跳系統選單
       brand.addEventListener('click', function () {
+        if (held) { held = false; return; }   // 長按放開不算點一下
         glitch();
         var now = Date.now();
         clicks = now - lastClick > 1500 ? 1 : clicks + 1;
@@ -2209,6 +2259,7 @@
         var closeBtn = m.querySelector('.modal__close, [data-focus]');
         if (m.deck) m.deck.open(back);
         else if (closeBtn) closeBtn.focus();
+        if (m.game) { m.returnFocus = winMin; m.game.open(); }   // 入口按鈕會跟著視窗歸位收起來，焦點回到縮小鈕
       }
       function closeModal(m) {
         if (!m.classList.contains('is-open')) return;
@@ -2216,6 +2267,7 @@
         hideTip();
         resetZoom();
         if (m.endDissolve) m.endDissolve();
+        if (m.game) m.game.close();
         m.classList.remove('is-open');
         Array.prototype.forEach.call(m.querySelectorAll('.detect'), function (box) { box.remove(); });
         if (typing && m.deck) typing();
@@ -2236,12 +2288,14 @@
         });
       });
 
+      document.getElementById('m-game').game = window.uminGame(document.getElementById('m-game'), translate);
+
       document.getElementById('nextGo').addEventListener('click', function () {
         closeModal(document.getElementById('m-next'));
         nextCard.click();
       });
 
-      // 照片視窗：縮小收起照片、露出 VIP 按鈕，再按一次還原；放大會還原並打開關於我
+      // 介紹視窗：縮小收起內容、露出遊戲室按鈕，再按一次還原；放大會還原並打開關於我
       var dock = document.getElementById('dock'), winEl = dock.querySelector('.win'), winMin = document.getElementById('winMin');
       var vip = document.getElementById('vip');
       function syncVip() { vip.hidden = !dock.classList.contains('is-float') && !winEl.classList.contains('is-min'); }
@@ -2253,7 +2307,7 @@
       winMin.addEventListener('click', function () { setMin(!winEl.classList.contains('is-min')); });
       document.getElementById('winMax').addEventListener('click', function () { setMin(false); });
 
-      // 拖動照片視窗：抓標題列（滑鼠也可以抓照片）。靠近原位時框線亮橘，放開就吸回去；打開別的頁面會歸位
+      // 拖動介紹視窗：抓標題列。靠近原位時框線亮橘，放開就吸回去；打開別的頁面會歸位
       var SNAP = 90, winX = 0, winY = 0, drag = null, homing = 0;
       function placeWin(x, y) {
         winX = x; winY = y;
@@ -2311,7 +2365,7 @@
       // 影像辨識框：在有我照片的地方，電腦用滑鼠拖曳畫出來，大小照拖曳範圍，再畫一次會取代舊的；
       // 手機點一下照片，就以點的位置為中心出現跟臉差不多大的框，每點一下換位置；滑動不會出現（滑動留給捲動和換頁）
       var FACE = [0.275, 0.31];   // hero_portrait 裡臉的寬、高（占原圖的比例），換照片時要一起改
-      Array.prototype.forEach.call(document.querySelectorAll('.win__photo .ph, .ph--photo'), function (photo) {
+      Array.prototype.forEach.call(document.querySelectorAll('.ph--photo'), function (photo) {
         var draw = null, touch = false;
         photo.classList.add('ph--draw');
         photo.addEventListener('dragstart', function (e) { e.preventDefault(); });
@@ -2375,15 +2429,22 @@
       window.addEventListener('resize', function () { if (window.innerWidth !== winW) { winW = window.innerWidth; dockWin(); } });
 
       var confirmUrlEl = document.getElementById('confirmUrl');
-      var confirmGo = document.getElementById('confirmGo');
+      var confirmGo = document.getElementById('confirmGo'), confirmTitle = document.getElementById('confirmTitle');
+      // 有自己的標題時只顯示標題，不露出網址
+      function confirmLeave(url, title) {
+        zhText.delete(confirmTitle.firstChild);
+        confirmTitle.textContent = title || '即將離開本站';
+        translate(confirmTitle);
+        document.getElementById('confirmDesc').hidden = !!title;
+        confirmUrlEl.textContent = url;
+        confirmGo.href = url;
+        openModal('m-confirm');
+      }
       Array.prototype.forEach.call(document.querySelectorAll('[data-confirm-external]'), function (el) {
         el.addEventListener('click', function () {
           var url = el.getAttribute('data-confirm-external');
           if (el.dataset.storeAndroid && /Android/i.test(navigator.userAgent)) url = el.dataset.storeAndroid;   // 前往商店：Android 開 Google Play，iPhone 和電腦開 App Store
-          var name = el.getAttribute('data-confirm-name');   // 有名稱就顯示名稱，不露出網址
-          confirmUrlEl.textContent = name && lang === 'en' ? EN[name] : name || url;
-          confirmGo.href = url;
-          openModal('m-confirm');
+          confirmLeave(url);
         });
       });
       confirmGo.addEventListener('click', function () {

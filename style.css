@@ -200,9 +200,7 @@ body::before {
 .ph__desc { font-size: 0.84rem; color: var(--ink-mid); }
 .ph.has-img::before, .ph.has-img > :not(img, .detect, .ph__zoom, .pins) { display: none; }
 .ph.has-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.win__photo .ph.has-img > img { object-position: center 80%; -webkit-user-drag: none; user-select: none; }
 .ph--wide.has-img > img { object-fit: contain; }   /* case-study screenshots are never cropped */
-@media (min-width: 961px) and (max-height: 760px) { .win__photo .ph.has-img > img { object-position: center 40%; } }   /* short screens: keep the face in frame */
 .ph.can-zoom { overflow: hidden; cursor: zoom-in; -webkit-user-select: none; user-select: none; }   /* UI screenshots only, never U's photos (2026-12-27) */
 .ph.can-zoom.is-zoomed { cursor: grab; touch-action: none; }
 .ph.can-zoom.is-zoomed:active { cursor: grabbing; }
@@ -226,16 +224,14 @@ body::before {
   -webkit-user-select: none; user-select: none; touch-action: manipulation;
 }
 /* bad-signal glitch on hover / click: the logo jumps sideways in hard steps while torn strips of it flash gold and green. Plays once. */
-.nav__logo, .nav__name { position: relative; }
-.nav__logo::before, .nav__logo::after,
+.nav__name { position: relative; }
 .nav__name::before, .nav__name::after { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
-.nav__logo::before, .nav__logo::after { content: ""; background: url("images/logo.png?v=3") 0 0 / 100% 100% no-repeat; }
 .nav__name::before, .nav__name::after { content: ""; }
 .nav__name::before { color: var(--accent); }
 .nav__name::after { color: #6FE3A1; }
-.nav__brand.is-glitch :is(.nav__logo, .nav__name) { animation: glitch-shake 0.3s step-end; }
-.nav__brand.is-glitch :is(.nav__logo, .nav__name)::before { animation: glitch-a 0.3s step-end; }
-.nav__brand.is-glitch :is(.nav__logo, .nav__name)::after { animation: glitch-b 0.3s step-end; }
+.nav__brand.is-glitch .nav__name { animation: glitch-shake 0.3s step-end; }
+.nav__brand.is-glitch .nav__name::before { animation: glitch-a 0.3s step-end; }
+.nav__brand.is-glitch .nav__name::after { animation: glitch-b 0.3s step-end; }
 @keyframes glitch-shake {
   0%, 100% { transform: none; }
   15% { transform: translateX(-0.07em); }
@@ -257,24 +253,21 @@ body::before {
   75%  { opacity: 1; clip-path: inset(35% 0 45% 0); transform: translateX(-0.12em); }
   100% { opacity: 0; }
 }
-.nav__logo img { display: block; width: 100%; height: 100%; }
-.nav__logo { flex: none; width: 0.97em; height: 0.97em; margin-top: 0.03em; }   /* as tall as the letters beside it; smooth scaling, since it is drawn below its pixel size */
-@media (max-width: 960px) {   /* the phone layout keeps the larger face */
-  .nav__brand { gap: 12px; }
-  .nav__logo { width: 50px; height: 50px; margin-top: 0; }
-}
 /* UMIN wordmark: slab letters cut into eight horizontal bars, drawn as a mask so the theme and the glitch can colour it.
-   Two drawings, so the bars land on whole pixels: 2px bars + 1px gaps (23px tall), and 1px + 1px on phones (15px tall).
-   The 1px top margin keeps an odd height off half pixels when it is centred. */
+   The bars land on whole pixels: 2px bars + 1px gaps, 23px tall. The 1px top margin keeps the odd height off half pixels when it is centred. */
 .nav__name {
   --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 95.5 23'%3E%3Cpath d='M0 0h10v2h-10zM13 0h10v2h-10zM0 3h10v2h-10zM13 3h10v2h-10zM3 6h5v2h-5zM15 6h5v2h-5zM3 9h5v2h-5zM15 9h5v2h-5zM3 12h5v2h-5zM15 12h5v2h-5zM3 15h5v2h-5zM15 15h5v2h-5zM3.5 18h16v2h-16zM6 21h11v2h-11zM25.5 0h8.5v2h-8.5zM44 0h8.5v2h-8.5zM25.5 3h9.5v2h-9.5zM43 3h9.5v2h-9.5zM28.5 6h7.5v2h-7.5zM42 6h7.5v2h-7.5zM28.5 9h8.5v2h-8.5zM41 9h8.5v2h-8.5zM28.5 12h5v2h-5zM34.5 12h9v2h-9zM44.5 12h5v2h-5zM28.5 15h5v2h-5zM35.5 15h7v2h-7zM44.5 15h5v2h-5zM25.5 18h8v2h-8zM36.7 18h4.6v2h-4.6zM44.5 18h8v2h-8zM25.5 21h8v2h-8zM37.9 21h2.2v2h-2.2zM44.5 21h8v2h-8zM55 0h14v2h-14zM55 3h14v2h-14zM59.5 6h5v2h-5zM59.5 9h5v2h-5zM59.5 12h5v2h-5zM59.5 15h5v2h-5zM55 18h14v2h-14zM55 21h14v2h-14zM71.5 0h8.5v2h-8.5zM85.5 0h10v2h-10zM71.5 3h10v2h-10zM85.5 3h10v2h-10zM74.5 6h8.5v2h-8.5zM87.5 6h5v2h-5zM74.5 9h10v2h-10zM87.5 9h5v2h-5zM74.5 12h5v2h-5zM80.3 12h12.2v2h-12.2zM74.5 15h5v2h-5zM81.8 15h10.7v2h-10.7zM71.5 18h11v2h-11zM83.5 18h9v2h-9zM71.5 21h11v2h-11zM85.1 21h7.4v2h-7.4z'/%3E%3C/svg%3E");
   flex: none; width: 95.5px; height: 23px; margin-top: 1px; line-height: 1; color: var(--ink-mid); -webkit-text-fill-color: transparent;
 }
 .nav__name i, .nav__name::before, .nav__name::after { background: currentColor; -webkit-mask: var(--mark) 0 0 / 100% 100% no-repeat; mask: var(--mark) 0 0 / 100% 100% no-repeat; }
 .nav__name i { position: absolute; inset: 0; }
-@media (max-width: 640px) {
-  .nav__name { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62.28 15'%3E%3Cpath d='M0 0h6.52v1h-6.52zM8.48 0h6.52v1h-6.52zM0 2h6.52v1h-6.52zM8.48 2h6.52v1h-6.52zM1.96 4h3.26v1h-3.26zM9.78 4h3.26v1h-3.26zM1.96 6h3.26v1h-3.26zM9.78 6h3.26v1h-3.26zM1.96 8h3.26v1h-3.26zM9.78 8h3.26v1h-3.26zM1.96 10h3.26v1h-3.26zM9.78 10h3.26v1h-3.26zM2.28 12h10.43v1h-10.43zM3.91 14h7.17v1h-7.17zM16.63 0h5.54v1h-5.54zM28.7 0h5.54v1h-5.54zM16.63 2h6.2v1h-6.2zM28.04 2h6.2v1h-6.2zM18.59 4h4.89v1h-4.89zM27.39 4h4.89v1h-4.89zM18.59 6h5.54v1h-5.54zM26.74 6h5.54v1h-5.54zM18.59 8h3.26v1h-3.26zM22.5 8h5.87v1h-5.87zM29.02 8h3.26v1h-3.26zM18.59 10h3.26v1h-3.26zM23.15 10h4.57v1h-4.57zM29.02 10h3.26v1h-3.26zM16.63 12h5.22v1h-5.22zM23.93 12h3v1h-3zM29.02 12h5.22v1h-5.22zM16.63 14h5.22v1h-5.22zM24.72 14h1.43v1h-1.43zM29.02 14h5.22v1h-5.22zM35.87 0h9.13v1h-9.13zM35.87 2h9.13v1h-9.13zM38.8 4h3.26v1h-3.26zM38.8 6h3.26v1h-3.26zM38.8 8h3.26v1h-3.26zM38.8 10h3.26v1h-3.26zM35.87 12h9.13v1h-9.13zM35.87 14h9.13v1h-9.13zM46.63 0h5.54v1h-5.54zM55.76 0h6.52v1h-6.52zM46.63 2h6.52v1h-6.52zM55.76 2h6.52v1h-6.52zM48.59 4h5.54v1h-5.54zM57.07 4h3.26v1h-3.26zM48.59 6h6.52v1h-6.52zM57.07 6h3.26v1h-3.26zM48.59 8h3.26v1h-3.26zM52.37 8h7.96v1h-7.96zM48.59 10h3.26v1h-3.26zM53.35 10h6.98v1h-6.98zM46.63 12h7.17v1h-7.17zM54.46 12h5.87v1h-5.87zM46.63 14h7.17v1h-7.17zM55.5 14h4.83v1h-4.83z'/%3E%3C/svg%3E"); width: 62.28px; height: 15px; }
-}
+/* hold UMIN for ten seconds: the letters fill up and the percentage runs beside them, then the VIP dialog opens (U, 2027-01-02) */
+.nav__brand { touch-action: none; -webkit-touch-callout: none; }
+.nav__brand.is-held .nav__name i { background: linear-gradient(90deg, var(--accent) var(--hold, 0%), currentColor 0); }
+.nav__pct { margin-left: 8px; font-family: var(--font-pixel); font-size: 0.8rem; line-height: 1; color: var(--accent); }
+.nav__pct:empty { display: none; }
+[data-theme="win95"] .nav__brand.is-held .nav__name i { background: linear-gradient(90deg, #FFFFFF var(--hold, 0%), #7FBFBF 0); }
+[data-theme="win95"] .nav__pct { color: #FFFFFF; }
 /* tooltips: our own instead of the browser's title, so they show the moment the pointer arrives */
 [data-tip] { position: relative; }
 [data-tip]::after { content: attr(data-tip); display: none; position: absolute; top: calc(100% + 10px); right: -2px; z-index: 5; padding: 7px 10px; font-family: var(--font-pixel-cjk); font-size: 0.85rem; line-height: 1.2; letter-spacing: 0.02em; white-space: nowrap; color: var(--ink); background: var(--surface); border: 2px solid var(--line); pointer-events: none; }
@@ -336,7 +329,7 @@ body::before {
 .win__x { position: relative; display: flex; padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 .win__x::after { content: ""; position: absolute; inset: -12px -5px; }   /* bigger tap area, no overlap with the next one */
 .win.is-min { flex: none; }
-.win.is-min .win__photo { display: none; }
+.win.is-min .win__pitch { display: none; }
 .vip { flex: 1; min-height: 160px; display: flex; align-items: center; justify-content: center; }
 .vip[hidden] { display: none; }
 /* detection box: drawn by dragging on a photo of U; a new one replaces the old (U, 2026-12-26). On touch a tap puts a face-sized box around the finger (U, 2026-12-31) */
@@ -349,10 +342,19 @@ body::before {
 .detect--end .detect__tag { left: auto; right: -3px; }
 .win:has(.is-drawing) .win__tag { display: none; }   /* the name tag stays out of the way while drawing */
 @media (max-width: 960px) { .detect__tag { padding: 2px 6px; font-size: 0.75rem; } }
-.win__photo { position: relative; flex: 1; min-height: 0; display: flex; border-bottom: 2px solid var(--line); }
-.win__foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 20px 12px; container-type: inline-size; }
+/* the first screen says what I do; my photo moved to the contact page (U, 2027-01-02) */
+.win__pitch { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 2.4vh, 24px); padding: 20px clamp(20px, 2.4vw, 36px); border-bottom: 2px solid var(--line); container-type: size; overflow: hidden; }
+.pitch { font-family: var(--font-pixel-cjk); font-size: min(9.6cqw, 14cqh); line-height: 1.3; }
+.pitch__l { display: block; white-space: nowrap; }
+.pitch__key { position: relative; display: inline-block; margin: 0.14em 0 calc(0.14em + 1.5rem); padding: 0.06em 0.2em; color: var(--accent); }
+.pitch .detect { inset: 0; animation: detect-in 0.35s steps(7) 0.7s backwards; }
+@keyframes detect-in { from { clip-path: inset(-3px 100% 100% -3px); } to { clip-path: inset(-3px -3px -2rem -3px); } }
+@media (prefers-reduced-motion: reduce) { .pitch .detect { animation: none; } }
+:root[lang="en"] .pitch { font-size: min(7.6cqw, 14cqh); }
+.win__facts { display: flex; flex-wrap: wrap; gap: 2px 0; font-size: 1rem; line-height: 1.5; color: var(--ink-mid); }
+.win__facts > span + span::before { content: "｜"; }
+.win__foot { flex: none; display: flex; align-items: center; gap: 14px; padding: 12px clamp(20px, 2.4vw, 36px) 14px; }
 .win__foot .btn { flex: none; }
-.win__id { display: grid; gap: 6px; min-width: 0; }
 .win__hi { font-family: var(--font-pixel-cjk); font-size: 1.55rem; line-height: 1.3; text-shadow: 1.5px 1.5px 0 var(--accent-shade); }
 
 /* ---- clickable tiles (press like .btn) ---- */
@@ -432,12 +434,11 @@ body::before {
 }
 
 /* who I am: name and job title in one name tag (gold frame, pixel star, pixel type) */
-/* on the home page the tag stays on one line: sized to the space left beside the button (--btn) for a text --em wide */
-.id-line { --em: 14.8; --btn: 185px; line-height: 1; }
-.id-line .id-tag { font-size: clamp(0.6rem, calc((100cqi - var(--btn) - 36px) / var(--em)), 1.05rem); }
-:root[lang="en"] .id-line { --em: 22.8; }
+.id-line { line-height: 1; }
+.id-line .id-tag { font-size: min(1.05rem, 5cqw); }
+:root[lang="en"] .id-line .id-tag { font-size: min(1.05rem, 3.6cqw); }
 /* desktop with a mouse: the bar keeps greeting and button; the tag follows the pointer, only inside the intro window.
-   The tag in the bar stays for screen readers. Everywhere else greeting and tag are stacked */
+   The tag in the window stays for screen readers. Everywhere else greeting and tag are stacked */
 .win__tag { display: none; position: absolute; z-index: 6; left: 0; top: 0; line-height: 1; pointer-events: none; visibility: hidden; }
 .win__tag.is-on { visibility: visible; }
 .win__tag .id-tag { padding: 6px 14px 6px 10px; font-size: 1.1rem; }
@@ -1199,6 +1200,22 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
 @media (max-width: 960px), (max-height: 740px) { .loop { --c: 5px; } }
 @media (min-width: 961px) and (min-height: 741px) and (max-height: 800px) { .loop { --c: 6px; } }
 
+/* game room: the logo runs, jumps and ducks (game.js draws it on a canvas, one cell = whole screen pixels) */
+.game { display: grid; gap: 14px; width: 100%; max-width: 1100px; margin: auto; }
+#m-game .modal__scroll { display: flex; }
+.game__bar { display: flex; justify-content: flex-end; gap: 24px; margin: 0; font-size: 0.9rem; color: var(--ink); }
+.game__hi { color: var(--ink-dim); }
+.game__stage { position: relative; overflow: hidden; border: 2px solid var(--line); border-radius: var(--radius-card); cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
+.game__stage canvas { display: block; image-rendering: pixelated; }
+.game__msg { position: absolute; inset: 0 0 24%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.game__msg[hidden] { display: none; }
+.game__h { margin: 0; font-family: var(--font-pixel-cjk); font-size: clamp(1.4rem, 3vw, 2.2rem); line-height: 1.3; }
+.game__tip { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; font-family: var(--font-pixel-cjk); font-size: 1rem; line-height: 1.5; color: var(--ink-mid); }
+.game__tip > span { display: flex; align-items: center; gap: 8px; }
+.game__tip kbd { padding: 2px 8px; font: inherit; font-size: 0.9em; color: var(--ink); background: var(--surface-2); border: 2px solid var(--line); border-radius: var(--radius-card); }
+.game__tip--touch { display: none; }
+@media (hover: none) { .game__tip--keys { display: none; } .game__tip--touch { display: flex; } }
+
 /* contact page: name and the header's icon buttons over one bubble from the logo, photos on the right */
 .how--chat { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: center; }
 .chat { display: grid; gap: 26px; justify-self: start; }
@@ -1240,15 +1257,13 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
   .how .chat__role { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
   .how .chat__sign .chat__name { line-height: 1; }
 }
-.collage { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 16px; height: min(560px, calc(100vh - 300px)); min-height: 280px; }
-.collage .ph { padding: 12px; min-height: 0; }
-.collage .ph:first-child { grid-row: 1 / 3; }
+.collage { justify-self: center; width: min(100%, 560px, calc(100vh - 300px)); min-width: 280px; aspect-ratio: 1; }   /* U's photo, whole */
 @media (max-width: 960px) {
   /* bubble, signature row, then the photos (U, 2026-12-26) */
   .slide:has(.how--chat) { min-height: 100%; grid-template-rows: minmax(0, 1fr); align-content: stretch; }
   .how--chat { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
   .chat { display: contents; }
-  .collage { order: 1; flex: 1 1 280px; max-height: 460px; }
+  .collage { order: 1; align-self: center; width: min(100%, 460px, max(240px, calc(100vh - 500px))); min-width: 0; }
 }
 @media (max-width: 640px) {
   .chat { gap: 20px; }
@@ -1257,7 +1272,6 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
   .chat__sign .id-tag { gap: 6px; padding-inline: 6px 8px; font-size: min(0.95rem, 3.9vw); }
   .chat__acts { gap: 10px; }
   :root[lang="en"] .chat__sign { flex-direction: column; align-items: center; text-align: center; }
-  .collage { height: auto; flex-basis: 170px; min-height: 170px; gap: 10px; }
 }
 @media (min-width: 641px) and (max-height: 690px) { .loop { --c: 4px; } .loop__list { font-size: 1rem; } .slide--how:has(.say) { gap: 11px; } .say { --face: 72px; } .say .say__bubble { padding-block: 8px; } }
 @media (max-width: 640px) {
@@ -1298,7 +1312,11 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
   .dash { display: flex; flex-direction: column; }
   .dash { overflow-x: clip; }
   .dock, .win, .tile, .dash__row--minor { flex: none; }
-  .win__photo { aspect-ratio: 1; }
+  .win__pitch { container-type: inline-size; gap: 16px; padding: 28px 20px; }   /* no fixed height here, so the type follows the width only */
+  .pitch, :root[lang="en"] .pitch { font-size: 9.6cqw; }
+  :root[lang="en"] .pitch { font-size: 7.6cqw; }
+  .win__role { display: none; }   /* the name tag above already says it */
+  .win__role + span::before { content: none !important; }
   .tile .ph { aspect-ratio: 16 / 9; }
   .tile--sm .ph { aspect-ratio: 1; }
   .modal__scroll { padding: 24px 20px 32px; }
@@ -1346,11 +1364,11 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
 @media (max-width: 520px) {
   :root { --dash-pad: 18px; }
   .nav__brand { gap: 6px; min-height: 0; padding-right: 4px; font-size: 1.15rem; }
-  .nav__logo { width: 43px; height: 43px; }
   .nav__tools { gap: 12px; }
   .btn--sq { width: 40px; height: 40px; }
-  .win__foot { flex-direction: column; align-items: stretch; padding: 14px 20px 16px; }
-  .win__foot .btn { justify-content: center; }
+  .win__foot .btn { flex: 1; justify-content: center; }
+  :root[lang="en"] .win__foot { gap: 10px; padding-inline: 14px; }
+  :root[lang="en"] .win__foot .btn { flex: 1 1 auto; padding-inline: 8px; font-size: 0.88rem; }
   .stat { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 12px; font-size: clamp(0.8rem, 4.3cqi, 1rem); letter-spacing: 0; }
   :root[lang="en"] .dash__row--stats { grid-template-columns: 1fr; }   /* phones: one stat per row so the label stays on one line */
   :root[lang="en"] .stat { flex-direction: row; align-items: center; }
@@ -1359,7 +1377,6 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
   .tile--sm .tile__cap { padding-left: 20px; padding-right: 20px; min-height: 0; }
   .deck__tab { gap: 6px; padding: 2px 2px 0; font-size: 0.8rem; }   /* letter and name on one line, to leave the screen to the content */
   :root[lang="en"] .deck__tab { gap: 3px; }
-  .id-line { --btn: 0px; }   /* the button sits below here */
   :root[lang="en"] .cover__role .id-tag { font-size: min(1.05rem, 4.2vw); }
   #m-bio .deck__tab { white-space: normal; text-align: center; }   /* longer names: wrap rather than run off a narrow phone */
   .modal--deck .modal__kicker { font-size: clamp(0.65rem, 3.1vw, 0.8rem); }   /* scales down so the name stays on one line */
@@ -1372,7 +1389,6 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
 @media (max-width: 380px) {
   .nav__inner { gap: 10px; }
   .nav__brand { font-size: 1rem; }
-  .nav__logo { width: 39px; height: 39px; }
   .nav__tools { gap: 10px; }
   .btn--sq { width: 36px; height: 36px; }
 }
@@ -1399,9 +1415,8 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
 [data-theme="win95"] .win__bar { background: #000080; color: #FFFFFF; border-bottom: 0; margin: 3px 3px 0; padding: 5px 8px; }
 [data-theme="win95"] .win__ctrl { gap: 4px; }
 [data-theme="win95"] .win__ctrl .ico { width: 20px; height: 20px; padding: 3px; color: #000000; background: #C0C0C0; border: 1px solid; border-color: var(--raised-bd); }
-[data-theme="win95"] .win__photo { margin: 3px; border: 2px solid; border-color: var(--sunken-bd); }
+[data-theme="win95"] .win__pitch { background: var(--paper); margin: 3px; border: 2px solid; border-color: var(--sunken-bd); }
 [data-theme="win95"] .dash .ph { margin: 3px; border: 2px solid; border-color: var(--sunken-bd); }
-[data-theme="win95"] .win__photo .ph { margin: 0; border: 0; }
 [data-theme="win95"] .ph { background-color: var(--paper); }
 [data-theme="win95"] .tile__cap { border-top: 0; }
 [data-theme="win95"] .nav__brand { border-radius: 0; }
@@ -1454,7 +1469,7 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
-  .nav__brand.is-glitch :is(.nav__logo, .nav__name), .nav__brand.is-glitch :is(.nav__logo, .nav__name)::before, .nav__brand.is-glitch :is(.nav__logo, .nav__name)::after { animation: none; }
+  .nav__brand.is-glitch .nav__name, .nav__brand.is-glitch .nav__name::before, .nav__brand.is-glitch .nav__name::after { animation: none; }
   .nav__brand:hover { filter: brightness(1.25); }
   .btn:hover, .btn:active, .btn-icon:hover, .btn-icon:active, .tile:hover, .tile:active, .stat--open:hover, .stat--open:active, .proj--open:hover, .proj--open:active { transform: none; }
 }
