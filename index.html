@@ -2278,7 +2278,7 @@
       function setupPull(m) {
         var panel = m.querySelector('.modal__panel'), scrim = m.querySelector('.modal__scrim');
         var small = window.matchMedia('(max-width: 960px)');
-        var from = null, on = false, busy = false, dist = 0;
+        var from = null, on = false, busy = false, dist = 0, edge = 0, back = false;   // back = 手指正在往回推
         function atTop(el) {
           for (; el && el !== m; el = el.parentElement) if (el.scrollTop > 0) return false;
           return true;
@@ -2313,6 +2313,8 @@
             if (e.cancelable) e.preventDefault(); else { from = null; return; }
             if (dy < 12) return;
             on = true;
+            edge = 0;
+            back = false;
             from.y = t.clientY;   // 從這裡開始算，不會跳一下
             dy = 0;
             hideTip();
@@ -2321,12 +2323,15 @@
           }
           e.preventDefault();
           place(Math.max(0, dy));
+          // edge 是這個方向到過最遠的位置；反方向超過 16px 才算轉向，手抖不算
+          if (back ? dist < edge : dist > edge) edge = dist;
+          else if (Math.abs(dist - edge) > 16) { back = !back; edge = dist; }
         }, { capture: true, passive: false });
         function end(e) {
           from = null;
           if (!on) return;
           e.stopPropagation();   // 不要又被當成左右滑換頁
-          if (e.type === 'touchend' && dist > Math.min(180, window.innerHeight * 0.22)) settle(window.innerHeight, function () { closeModal(m); clear(); });
+          if (e.type === 'touchend' && !back && dist > Math.min(180, window.innerHeight * 0.22)) settle(window.innerHeight, function () { closeModal(m); clear(); });
           else settle(0, clear);
         }
         m.addEventListener('touchend', end, true);
