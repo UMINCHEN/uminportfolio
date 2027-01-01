@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=260" />
+  <link rel="stylesheet" href="style.css?v=261" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -2273,6 +2273,66 @@
           x.addEventListener('click', function () { closeModal(m); });
         });
       });
+
+      // 手機：在頁面頂部往下長拖，整頁跟著手指往下；拖得夠遠放開就滑出去、關掉，不夠遠就彈回來（2027-01-02 指定）
+      function setupPull(m) {
+        var panel = m.querySelector('.modal__panel'), scrim = m.querySelector('.modal__scrim');
+        var small = window.matchMedia('(max-width: 960px)');
+        var from = null, on = false, busy = false, dist = 0;
+        function atTop(el) {
+          for (; el && el !== m; el = el.parentElement) if (el.scrollTop > 0) return false;
+          return true;
+        }
+        function place(y) {
+          dist = y;
+          panel.style.transform = 'translateY(' + y + 'px)';
+          scrim.style.opacity = 1 - Math.min(1, y / window.innerHeight);
+        }
+        function clear() {
+          m.classList.remove('is-pulled', 'is-settling');
+          panel.style.transform = scrim.style.opacity = '';
+          on = busy = false;
+        }
+        function settle(y, done) {
+          on = false;
+          busy = true;
+          m.classList.add('is-settling');
+          place(y);
+          window.setTimeout(done, reduceMotion.matches ? 0 : 280);
+        }
+        m.addEventListener('touchstart', function (e) {
+          if (on) { from = null; settle(0, clear); return; }   // 第二根手指放上來就取消
+          var t = e.touches[0];
+          from = !busy && e.touches.length === 1 && small.matches && !e.target.closest('.game__stage, .is-zoomed, .deck__menu') && atTop(e.target) ? { x: t.clientX, y: t.clientY } : null;
+        }, { capture: true, passive: true });
+        m.addEventListener('touchmove', function (e) {
+          if (!from) return;
+          var t = e.touches[0], dx = t.clientX - from.x, dy = t.clientY - from.y;
+          if (!on) {
+            if (dy <= 0 || Math.abs(dx) > dy) { from = null; return; }   // 往上捲或左右滑，照原本的
+            if (e.cancelable) e.preventDefault(); else { from = null; return; }
+            if (dy < 12) return;
+            on = true;
+            from.y = t.clientY;   // 從這裡開始算，不會跳一下
+            dy = 0;
+            hideTip();
+            if (m.endDissolve) m.endDissolve();
+            m.classList.add('is-pulled');
+          }
+          e.preventDefault();
+          place(Math.max(0, dy));
+        }, { capture: true, passive: false });
+        function end(e) {
+          from = null;
+          if (!on) return;
+          e.stopPropagation();   // 不要又被當成左右滑換頁
+          if (e.type === 'touchend' && dist > Math.min(180, window.innerHeight * 0.22)) settle(window.innerHeight, function () { closeModal(m); clear(); });
+          else settle(0, clear);
+        }
+        m.addEventListener('touchend', end, true);
+        m.addEventListener('touchcancel', end, true);
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('.modal:not(.modal--confirm)'), setupPull);
 
       document.getElementById('m-game').game = window.uminGame(document.getElementById('m-game'), translate);
 
