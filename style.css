@@ -340,19 +340,15 @@ body::before {
 .detect--up .detect__tag { top: auto; bottom: 100%; }
 .detect--in .detect__tag { bottom: 0; }
 .detect--end .detect__tag { left: auto; right: -3px; }
-.win:has(.is-drawing) .win__tag { display: none; }   /* the name tag stays out of the way while drawing */
 @media (max-width: 960px) { .detect__tag { padding: 2px 6px; font-size: 0.75rem; } }
 /* the first screen says what I do; my photo moved to the contact page (U, 2027-01-02) */
-.win__pitch { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 2.4vh, 24px); padding: 20px clamp(20px, 2.4vw, 36px); container-type: size; overflow: hidden; }
-.pitch { font-family: var(--font-pixel-cjk); font-size: min(9.6cqw, 14cqh); line-height: 1.3; }
-.pitch__l { display: block; white-space: nowrap; }
-.pitch__key { color: var(--accent); }
-:root[lang="en"] .pitch { font-size: min(7.6cqw, 14cqh); }
-.win__facts { display: flex; flex-wrap: wrap; gap: 2px 0; font-size: 1rem; line-height: 1.5; color: var(--ink-mid); }
-.win__facts > span + span::before { content: "｜"; }
+.win__pitch { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 20px clamp(20px, 2.4vw, 36px); container-type: inline-size; overflow: hidden; }
+.win__intro { margin: 20px 0 24px; font-size: clamp(1rem, 2.85cqw, 1.3rem); line-height: 1.7; }
+.win__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.win__tags li { padding: 3px 10px; border: 2px solid var(--line); border-radius: var(--radius-card); font-family: var(--font-pixel-cjk); font-size: clamp(0.95rem, 1.25vw, 1.15rem); line-height: 1.4; color: var(--ink-mid); }
 .win__foot { flex: none; display: flex; align-items: center; gap: 14px; padding: 12px clamp(20px, 2.4vw, 36px) 14px; }
 .win__foot .btn { flex: none; }
-.win__hi { font-family: var(--font-pixel-cjk); font-size: 1.55rem; line-height: 1.3; text-shadow: 1.5px 1.5px 0 var(--accent-shade); }
+.win__hi { font-family: var(--font-pixel-cjk); font-size: clamp(1.7rem, 3vw, 2.7rem); line-height: 1.3; text-shadow: 1.5px 1.5px 0 var(--accent-shade); }
 
 /* ---- clickable tiles (press like .btn) ---- */
 .tile {
@@ -431,19 +427,10 @@ body::before {
 }
 
 /* who I am: name and job title in one name tag (gold frame, pixel star, pixel type) */
-.id-line { line-height: 1; }
-.id-line .id-tag { font-size: min(1.05rem, 5cqw); }
-:root[lang="en"] .id-line .id-tag { font-size: min(1.05rem, 3.6cqw); }
-/* desktop with a mouse: the bar keeps greeting and button; the tag follows the pointer, only inside the intro window.
-   The tag in the window stays for screen readers. Everywhere else greeting and tag are stacked */
-.win__tag { display: none; position: absolute; z-index: 6; left: 0; top: 0; line-height: 1; pointer-events: none; visibility: hidden; }
-.win__tag.is-on { visibility: visible; }
-.win__tag .id-tag { padding: 6px 14px 6px 10px; font-size: 1.1rem; }
-@media (min-width: 961px) and (hover: hover) {
-  .win__tag { display: block; }
-  .id-line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .win__hi { font-size: clamp(1.4rem, 4.4cqi, 1.9rem); }
-}
+.id-line { margin-top: 12px; line-height: 1; }
+.id-line .id-tag { font-size: clamp(0.8rem, 4.6cqw, 1.05rem); }
+@media (min-width: 961px) { .id-line .id-tag { padding: 6px 14px 6px 10px; font-size: clamp(1.05rem, 1.5vw, 1.35rem); } }
+@media (max-width: 960px) { :root[lang="en"] .id-line .id-tag { font-size: min(1.05rem, 3.6cqw); } }
 .id-tag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 8px; border: 1px solid var(--accent); border-radius: var(--radius-card); background: var(--bg); color: var(--accent); font-family: var(--font-pixel-cjk); font-size: 1.05rem; line-height: 1.4; white-space: nowrap; }
 .id-tag::before { content: ""; flex: none; width: 1.1em; height: 1.1em; background: url('images/pixel-star.gif?v=3') center / contain no-repeat; image-rendering: pixelated; }
 /* neon: only the frame is lit, with a small soft glow outwards; the inside is a step lighter than the page. Dim for 0.7s, then snaps on like a switch (no fade) and stays on */
@@ -1309,11 +1296,7 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
   .dash { display: flex; flex-direction: column; }
   .dash { overflow-x: clip; }
   .dock, .win, .tile, .dash__row--minor { flex: none; }
-  .win__pitch { container-type: inline-size; gap: 16px; padding: 28px 20px; }   /* no fixed height here, so the type follows the width only */
-  .pitch, :root[lang="en"] .pitch { font-size: 9.6cqw; }
-  :root[lang="en"] .pitch { font-size: 7.6cqw; }
-  .win__role { display: none; }   /* the name tag above already says it */
-  .win__role + span::before { content: none !important; }
+  .win__pitch { padding: 28px 20px; }
   .tile .ph { aspect-ratio: 16 / 9; }
   .tile--sm .ph { aspect-ratio: 1; }
   .modal__scroll { padding: 24px 20px 32px; }

@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=259" />
+  <link rel="stylesheet" href="style.css?v=260" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -123,17 +123,15 @@
             <span class="win__ctrl"><button type="button" class="win__x" id="winMin" aria-expanded="true" aria-controls="winPhoto" aria-label="縮小自我介紹"><svg class="ico" aria-hidden="true"><use href="#i-min"/></svg></button><button type="button" class="win__x" id="winMax" data-modal="m-bio" aria-label="放大，打開關於我"><svg class="ico" aria-hidden="true"><use href="#i-max"/></svg></button><button type="button" class="win__x" data-modal="m-photo" aria-label="關閉自我介紹"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></span>
           </div>
           <div class="win__pitch" id="winPhoto">
-            <p class="win__hi"><span>哩賀!</span> <span>我是 UMIN!</span></p>
+            <p class="win__hi">哩賀! 我是 UMIN!</p>
             <p class="id-line"><span class="id-tag">陳宥銘 | 產品設計師(UI/UX)</span></p>
-            <p class="pitch"><span class="pitch__l">擅長 0-1</span> <span class="pitch__l"><span class="pitch__key">複雜數位產品設計</span></span> <span class="pitch__l">與跨部門協作</span></p>
-            <p class="win__facts"><span class="win__role">產品設計師(UI/UX)</span><span>B2B／B2C</span><span>AIoT 與金融產品</span></p>
+            <p class="win__intro"><span data-years>5</span> 年 B2B 與 B2C 數位產品設計經驗，擅長 0-1 複雜系統與跨平台體驗。</p>
+            <ul class="win__tags"><li>B2B &amp; B2C</li><li>AIoT</li><li>金融科技</li><li>網頁</li><li>桌面</li><li>手機</li></ul>
           </div>
           <div class="win__foot">
             <button type="button" class="btn" data-modal="m-bio">關於我 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             <a class="btn" href="https://drive.google.com/file/d/1Q_TpeZ9gcHv9qalKmh5Cq-OlqpNPk4ry/view?usp=drive_link" data-resume="href" target="_blank" rel="noopener">下載履歷 <svg class="ico ico--doc" aria-hidden="true"><use href="#i-doc"/></svg></a>
           </div>
-          <!-- 有滑鼠的桌機：抬頭收起來，滑進這個視窗才跟著游標出現 -->
-          <p class="win__tag" id="winTag" aria-hidden="true"><span class="id-tag">陳宥銘 | 產品設計師(UI/UX)</span></p>
         </div>
         <!-- 介紹視窗縮小或被拖開後才露出 -->
         <div class="vip" id="vip" hidden>
@@ -1315,7 +1313,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=157"></script>
+  <script src="i18n-en.js?v=158"></script>
   <script src="game.js?v=1"></script>
   <script>
     (function () {
@@ -1487,18 +1485,7 @@
       });
       window.addEventListener('pageshow', function (e) { if (e.persisted) scramble(); });
 
-      // 首頁抬頭跟著滑鼠，只在介紹視窗裡（樣式只在有滑鼠的桌機顯示）
-      var winTag = document.getElementById('winTag'), introWin = winTag.parentNode;
-      function hideTag() { winTag.classList.remove('is-on'); }
-      introWin.addEventListener('pointermove', function (e) {
-        if (e.pointerType !== 'mouse' || e.target.closest('button')) { hideTag(); return; }   // 滑到按鈕上就讓開
-        var box = introWin.getBoundingClientRect();
-        // 固定在滑鼠右邊，超出視窗也沒關係（2026-12-25 指定）
-        winTag.style.transform = 'translate(' + Math.round(e.clientX - box.left + 20) + 'px,' + Math.round(e.clientY - box.top - winTag.offsetHeight / 2) + 'px)';
-        winTag.classList.add('is-on');
-      });
-      introWin.addEventListener('pointerleave', hideTag);
-      // 聯絡我的抬頭也跟著滑鼠，感應範圍只有對話那一塊和圖片，上下的留白不算（2026-12-29 指定）；滑到三顆按鈕上會讓開
+      // 聯絡我的抬頭跟著滑鼠，感應範圍只有對話那一塊和圖片，上下的留白不算（2026-12-29 指定）；滑到三顆按鈕上會讓開
       var chatTag = document.getElementById('chatTag'), chatArea = chatTag.parentNode;
       var chatParts = chatArea.querySelectorAll('.chat, .collage');
       chatArea.addEventListener('pointermove', function (e) {
