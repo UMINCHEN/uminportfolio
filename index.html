@@ -823,6 +823,7 @@
                 <div class="feat__body">
                   <div class="view__note"><ol class="pinlist"><li><span class="pin" aria-hidden="true">01</span><span><b class="pinlist__h">設備列表</b>左側設備列表的勾勾與名稱錯開並搭配色底，清楚辨識狀態與對應窗格。</span></li><li><span class="pin" aria-hidden="true">02</span><span><b class="pinlist__h">監控窗格</b>靈感來自Figma布局，中央主瀏覽區以右鍵或底部工具列進階操作影像。</span></li><li><span class="pin" aria-hidden="true">03</span><span><b class="pinlist__h">事件列表與操作</b>右側為事件列表與操作區，可移動攝影機、備份與處理彈出的事件。</span></li></ol></div>
                   <div class="view__note" hidden><p class="case__p">考量到商業情境，管理系統盡量複用主機的版面配置，以最大幅度減少學習與教學成本，同時也考慮到同設備重複推播事件時的瀏覽樣式。</p></div>
+                  <div class="view__note" hidden></div>
                 </div>
               </div>
               <div class="feat">
@@ -855,7 +856,7 @@
             <div class="seg seg--feat" role="group" aria-label="切換功能"><button type="button" aria-pressed="true">監控主視窗</button><button type="button" aria-pressed="false">排程</button><button type="button" aria-pressed="false">設備管理</button><button type="button" aria-pressed="false">權限規劃</button><button type="button" aria-pressed="false">工地儀表板</button></div>
             <div class="views">
               <div class="views__bar">
-                <div class="seg seg--plat" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">主機</button><button type="button" aria-pressed="false">管理系統</button></div>
+                <div class="seg seg--plat" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">主機</button><button type="button" aria-pressed="false">管理系統</button><button type="button" aria-pressed="false">APP</button></div>
               </div>
               <div class="view">
                 <!-- 圖釘尖端指的位置是圖片的百分比（left / top），換上圖片後在這裡調 -->
@@ -863,6 +864,12 @@
               </div>
               <div class="view" hidden>
                 <figure class="ph ph--wide" data-name="work-aiot-monitor-system.jpg"><figcaption class="ph__name">work-aiot-monitor-system.jpg</figcaption><span class="ph__desc">監控主視窗：管理系統</span></figure>
+              </div>
+              <div class="view" hidden>
+                <div class="phones">
+                  <figure class="ph ph--wide" data-name="work-aiot-monitor-app-1.jpg"><figcaption class="ph__name">work-aiot-monitor-app-1.jpg</figcaption><span class="ph__desc">監控主視窗：APP</span></figure>
+                  <figure class="ph ph--wide" data-name="work-aiot-monitor-app-2.jpg"><figcaption class="ph__name">work-aiot-monitor-app-2.jpg</figcaption><span class="ph__desc">監控主視窗：APP</span></figure>
+                </div>
               </div>
             </div>
             <div class="views" hidden>
@@ -1314,7 +1321,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=166"></script>
+  <script src="i18n-en.js?v=167"></script>
   <script src="game.js?v=3"></script>
   <script>
     (function () {
@@ -2140,7 +2147,7 @@
         Array.prototype.forEach.call(tabs, function (t, i) { t.addEventListener('click', function () { keepScroll(slide, function () { show(i); }); }); });
         pick.addEventListener('change', function () { keepScroll(slide, function () { show(pick.selectedIndex); }); });
         // 主機 / 管理系統 / APP：前四個功能共用選到的平台，換分頁時停在同一個（2026-12-31 指定）
-        var plats = Array.prototype.map.call(slide.querySelectorAll('.seg--plat'), function (s) { return s.children; });   // 監控主視窗沒有 APP，選 APP 時它停在原本的平台
+        var plats = Array.prototype.map.call(slide.querySelectorAll('.seg--plat'), function (s) { return s.children; });
         var syncing = false;
         plats.forEach(function (seg) {
           Array.prototype.forEach.call(seg, function (t, i) {
