@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=266" />
+  <link rel="stylesheet" href="style.css?v=267" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -823,7 +823,6 @@
                 <div class="feat__body">
                   <div class="view__note"><ol class="pinlist"><li><span class="pin" aria-hidden="true">01</span><span><b class="pinlist__h">監控窗格</b>靈感來自Figma布局，中央主瀏覽區以右鍵或底部工具列進階操作影像。</span></li><li><span class="pin" aria-hidden="true">02</span><span><b class="pinlist__h">設備列表</b>左側設備列表的勾勾與名稱錯開並搭配色底，清楚辨識狀態與對應窗格。</span></li><li><span class="pin" aria-hidden="true">03</span><span><b class="pinlist__h">事件列表與操作</b>右側為事件列表與操作區，可移動攝影機、備份與處理彈出的事件。</span></li></ol></div>
                   <div class="view__note" hidden><p class="case__p">考量到商業情境，管理系統盡量複用主機的版面配置，以最大幅度減少學習與教學成本，同時也考慮到同設備重複推播事件時的瀏覽樣式。</p></div>
-                  <div class="view__note view__note--shots" hidden><ol class="pinlist"><li><span class="pin" aria-hidden="true">01</span><span>IP輸入</span></li><li><span class="pin" aria-hidden="true">02</span><span>卡片式顯示設備(icon)</span></li><li><span class="pin" aria-hidden="true">03</span><span>警報設定</span></li><li><span class="pin" aria-hidden="true">04</span><span>事件推播</span></li></ol></div>
                 </div>
               </div>
               <div class="feat">
@@ -834,7 +833,11 @@
                 </div>
               </div>
               <div class="feat">
-                <div class="feat__body"><p class="case__p">設計稿完成後，開發人員反應了效能上可能會有的瓶頸，以及設計與韌體底層邏輯不符的問題。我在一次次的討論中調整機制，在限制與設計之間取得平衡點。</p></div>
+                <div class="feat__body">
+                  <div class="view__note"><p class="case__p">設計稿完成後，開發人員反應了效能上可能會有的瓶頸，以及設計與韌體底層邏輯不符的問題。我在一次次的討論中調整機制，在限制與設計之間取得平衡點。</p></div>
+                  <div class="view__note" hidden><p class="case__p">設計稿完成後，開發人員反應了效能上可能會有的瓶頸，以及設計與韌體底層邏輯不符的問題。我在一次次的討論中調整機制，在限制與設計之間取得平衡點。</p></div>
+                  <div class="view__note" hidden><ol class="pinlist"><li><span class="pin" aria-hidden="true">01</span><span>IP輸入</span></li><li><span class="pin" aria-hidden="true">02</span><span>卡片式顯示設備(icon)</span></li><li><span class="pin" aria-hidden="true">03</span><span>警報設定</span></li><li><span class="pin" aria-hidden="true">04</span><span>事件推播</span></li></ol></div>
+                </div>
               </div>
               <div class="feat">
                 <div class="feat__body"><p class="case__p">以<button type="button" class="peek" data-tip-for="tip-permit" aria-describedby="tip-permit" aria-expanded="false">文件<svg class="ico peek__star" aria-hidden="true"><use href="#i-star"/></svg></button>降低複雜功能溝通成本。</p></div>
@@ -852,7 +855,7 @@
             <div class="seg seg--feat" role="group" aria-label="切換功能"><button type="button" aria-pressed="true">監控主視窗</button><button type="button" aria-pressed="false">排程</button><button type="button" aria-pressed="false">設備管理</button><button type="button" aria-pressed="false">權限規劃</button><button type="button" aria-pressed="false">工地儀表板</button></div>
             <div class="views">
               <div class="views__bar">
-                <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">主機</button><button type="button" aria-pressed="false">管理系統</button><button type="button" aria-pressed="false">APP</button></div>
+                <div class="seg seg--plat" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">主機</button><button type="button" aria-pressed="false">管理系統</button></div>
               </div>
               <div class="view">
                 <!-- 圖釘尖端指的位置是圖片的百分比（left / top），換上圖片後在這裡調 -->
@@ -861,18 +864,10 @@
               <div class="view" hidden>
                 <figure class="ph ph--wide" data-name="work-aiot-monitor-system.jpg"><figcaption class="ph__name">work-aiot-monitor-system.jpg</figcaption><span class="ph__desc">監控主視窗：管理系統</span></figure>
               </div>
-              <div class="view" hidden>
-                <div class="phones">
-                  <div class="shot"><figure class="ph ph--wide" data-name="work-aiot-monitor-app-ip.jpg"><figcaption class="ph__name">work-aiot-monitor-app-ip.jpg</figcaption><span class="ph__desc">IP輸入</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">01</span></span></span></figure><p class="shot__cap"><span class="pin" aria-hidden="true">01</span><span>IP輸入</span></p></div>
-                  <div class="shot"><figure class="ph ph--wide" data-name="work-aiot-monitor-app-cards.jpg"><figcaption class="ph__name">work-aiot-monitor-app-cards.jpg</figcaption><span class="ph__desc">卡片式顯示設備(icon)</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">02</span></span></span></figure><p class="shot__cap"><span class="pin" aria-hidden="true">02</span><span>卡片式顯示設備(icon)</span></p></div>
-                  <div class="shot"><figure class="ph ph--wide" data-name="work-aiot-monitor-app-alarm.jpg"><figcaption class="ph__name">work-aiot-monitor-app-alarm.jpg</figcaption><span class="ph__desc">警報設定</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">03</span></span></span></figure><p class="shot__cap"><span class="pin" aria-hidden="true">03</span><span>警報設定</span></p></div>
-                  <div class="shot"><figure class="ph ph--wide" data-name="work-aiot-monitor-app-push.jpg"><figcaption class="ph__name">work-aiot-monitor-app-push.jpg</figcaption><span class="ph__desc">事件推播</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">04</span></span></span></figure><p class="shot__cap"><span class="pin" aria-hidden="true">04</span><span>事件推播</span></p></div>
-                </div>
-              </div>
             </div>
             <div class="views" hidden>
               <div class="views__bar">
-                <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">主機</button><button type="button" aria-pressed="false">管理系統</button><button type="button" aria-pressed="false">APP</button></div>
+                <div class="seg seg--plat" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">主機</button><button type="button" aria-pressed="false">管理系統</button><button type="button" aria-pressed="false">APP</button></div>
               </div>
               <div class="view">
                 <figure class="ph ph--wide" data-name="work-aiot-schedule-host.jpg"><figcaption class="ph__name">work-aiot-schedule-host.jpg</figcaption><span class="ph__desc">排程：主機</span></figure>
@@ -889,7 +884,7 @@
             </div>
             <div class="views" hidden>
               <div class="views__bar">
-                <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">主機</button><button type="button" aria-pressed="false">管理系統</button><button type="button" aria-pressed="false">APP</button></div>
+                <div class="seg seg--plat" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">主機</button><button type="button" aria-pressed="false">管理系統</button><button type="button" aria-pressed="false">APP</button></div>
               </div>
               <div class="view">
                 <figure class="ph ph--wide" data-name="work-aiot-device-host.jpg"><figcaption class="ph__name">work-aiot-device-host.jpg</figcaption><span class="ph__desc">設備管理：主機</span></figure>
@@ -899,15 +894,16 @@
               </div>
               <div class="view" hidden>
                 <div class="phones">
-                  <figure class="ph ph--wide" data-name="work-aiot-device-app-1.jpg"><figcaption class="ph__name">work-aiot-device-app-1.jpg</figcaption><span class="ph__desc">設備管理：APP</span></figure>
-                  <figure class="ph ph--wide" data-name="work-aiot-device-app-2.jpg"><figcaption class="ph__name">work-aiot-device-app-2.jpg</figcaption><span class="ph__desc">設備管理：APP</span></figure>
-                  <figure class="ph ph--wide" data-name="work-aiot-device-app-3.jpg"><figcaption class="ph__name">work-aiot-device-app-3.jpg</figcaption><span class="ph__desc">設備管理：APP</span></figure>
+                  <figure class="ph ph--wide" data-name="work-aiot-device-app-ip.jpg"><figcaption class="ph__name">work-aiot-device-app-ip.jpg</figcaption><span class="ph__desc">IP輸入</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">01</span></span></span></figure>
+                  <figure class="ph ph--wide" data-name="work-aiot-device-app-cards.jpg"><figcaption class="ph__name">work-aiot-device-app-cards.jpg</figcaption><span class="ph__desc">卡片式顯示設備(icon)</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">02</span></span></span></figure>
+                  <figure class="ph ph--wide" data-name="work-aiot-device-app-alarm.jpg"><figcaption class="ph__name">work-aiot-device-app-alarm.jpg</figcaption><span class="ph__desc">警報設定</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">03</span></span></span></figure>
+                  <figure class="ph ph--wide" data-name="work-aiot-device-app-push.jpg"><figcaption class="ph__name">work-aiot-device-app-push.jpg</figcaption><span class="ph__desc">事件推播</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">04</span></span></span></figure>
                 </div>
               </div>
             </div>
             <div class="views" hidden>
               <div class="views__bar">
-                <div class="seg" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">主機</button><button type="button" aria-pressed="false">管理系統</button><button type="button" aria-pressed="false">APP</button></div>
+                <div class="seg seg--plat" role="group" aria-label="切換畫面"><button type="button" aria-pressed="true">主機</button><button type="button" aria-pressed="false">管理系統</button><button type="button" aria-pressed="false">APP</button></div>
               </div>
               <div class="view">
                 <div class="screens">
@@ -2122,14 +2118,14 @@
         Array.prototype.forEach.call(tabs, function (t, i) { t.addEventListener('click', function () { show(i); }); });
         pick.addEventListener('change', function () { show(pick.selectedIndex); });
         // 主機 / 管理系統 / APP：前四個功能共用選到的平台，換分頁時停在同一個（2026-12-31 指定）
-        var plats = Array.prototype.map.call(boxes, function (b) { return b.querySelectorAll('.views__bar .seg button'); }).filter(function (s) { return s.length === 3; });
+        var plats = Array.prototype.map.call(slide.querySelectorAll('.seg--plat'), function (s) { return s.children; });   // 監控主視窗沒有 APP，選 APP 時它停在原本的平台
         var syncing = false;
         plats.forEach(function (seg) {
           Array.prototype.forEach.call(seg, function (t, i) {
             t.addEventListener('click', function () {
               if (syncing) return;
               syncing = true;
-              plats.forEach(function (other) { if (other !== seg) other[i].click(); });
+              plats.forEach(function (other) { if (other !== seg && other[i]) other[i].click(); });
               syncing = false;
             });
           });

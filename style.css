@@ -918,17 +918,9 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
   .steps .steps__arrow, .steps li:nth-child(2) .steps__arrow { display: block; top: calc(100% + 13px); left: calc((100% - 34px) * 0.275 - 10px); width: 20px; height: 20px; transform: rotate(90deg); }
 }
 
-/* phone screens with their own words: beside the picture on phones, under the title on wider screens (U, 2026-12-31) */
-.shot { display: contents; }
-.shot__cap { display: none; }
 @media (max-width: 640px) {
-  .phones { gap: 8px; padding: 0; border: 0; }   /* no second frame around the screens */
-  .phones > .ph .ph__desc { display: none; }   /* too narrow for both lines of the placeholder */
-  .phones:has(.shot) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .shot { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); align-items: center; column-gap: 20px; }
-  .shot__cap { display: flex; align-items: flex-start; gap: 10px; margin: 0; line-height: var(--lh-text); color: var(--ink); }
-  .shot__cap > span:not(.pin) { padding-top: 4px; }
-  .shot .pins, .view__note--shots { display: none; }   /* the words sit right there, no need to point or to repeat them */
+  .phones { gap: 8px; padding: 0; border: 0; }   /* no second frame around the screens (U, 2026-12-31) */
+  .phones .ph__desc, .phones .ph:has(.pins) .ph__name { display: none; }   /* too narrow for both lines of the placeholder */
 }
 
 /* the A tab opens a small menu of its pages */
