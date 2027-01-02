@@ -837,7 +837,7 @@
                 <div class="feat__body">
                   <div class="view__note"><p class="case__p">設計稿完成後，開發人員反應了效能上可能會有的瓶頸，以及設計與韌體底層邏輯不符的問題。我在一次次的討論中調整機制，在限制與設計之間取得平衡點。</p></div>
                   <div class="view__note" hidden><p class="case__p">以主機的設定版面做延伸，在側導航中加上挑選設備並達成提示使用者當前正在修改哪一台主機。</p></div>
-                  <div class="view__note" hidden><ol class="pinlist"><li><span class="pin" aria-hidden="true">01</span><span>IP輸入</span></li><li><span class="pin" aria-hidden="true">02</span><span>卡片式顯示設備(icon)</span></li><li><span class="pin" aria-hidden="true">03</span><span>警報設定</span></li><li><span class="pin" aria-hidden="true">04</span><span>事件推播</span></li></ol></div>
+                  <div class="view__note" hidden><ol class="pinlist"><li><span class="pin" aria-hidden="true">01</span><span><b class="pinlist__h">新增設備</b>APP將<button type="button" class="peek" data-tip-for="tip-steps" aria-describedby="tip-steps" aria-expanded="false">步驟<svg class="ico peek__star" aria-hidden="true"><use href="#i-star"/></svg></button>切分得更細緻，並做更多增加易用性的設計。</span></li><li><span class="pin" aria-hidden="true">02</span><span><b class="pinlist__h">錄影設定</b>將原本設定事件前後錄影秒數的邏輯視覺化，操作更直覺。</span></li><li><span class="pin" aria-hidden="true">03</span><span><b class="pinlist__h">通知排程</b>預先提供預設選項，以及將整周列出，可自行針對周次開關。</span></li></ol></div>
                 </div>
               </div>
               <div class="feat">
@@ -901,10 +901,9 @@
               </div>
               <div class="view" hidden>
                 <div class="phones">
-                  <figure class="ph ph--wide" data-name="work-aiot-device-app-ip.jpg"><figcaption class="ph__name">work-aiot-device-app-ip.jpg</figcaption><span class="ph__desc">IP輸入</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">01</span></span></span></figure>
-                  <figure class="ph ph--wide" data-name="work-aiot-device-app-cards.jpg"><figcaption class="ph__name">work-aiot-device-app-cards.jpg</figcaption><span class="ph__desc">卡片式顯示設備(icon)</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">02</span></span></span></figure>
-                  <figure class="ph ph--wide" data-name="work-aiot-device-app-alarm.jpg"><figcaption class="ph__name">work-aiot-device-app-alarm.jpg</figcaption><span class="ph__desc">警報設定</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">03</span></span></span></figure>
-                  <figure class="ph ph--wide" data-name="work-aiot-device-app-push.jpg"><figcaption class="ph__name">work-aiot-device-app-push.jpg</figcaption><span class="ph__desc">事件推播</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">04</span></span></span></figure>
+                  <figure class="ph ph--wide" data-name="work-aiot-device-app-add.jpg"><figcaption class="ph__name">work-aiot-device-app-add.jpg</figcaption><span class="ph__desc">新增設備</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">01</span></span></span></figure>
+                  <figure class="ph ph--wide" data-name="work-aiot-device-app-record.jpg"><figcaption class="ph__name">work-aiot-device-app-record.jpg</figcaption><span class="ph__desc">錄影設定</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">02</span></span></span></figure>
+                  <figure class="ph ph--wide" data-name="work-aiot-device-app-notify.jpg"><figcaption class="ph__name">work-aiot-device-app-notify.jpg</figcaption><span class="ph__desc">通知排程</span><span class="pins" aria-hidden="true"><span class="pins__in"><span class="pin" style="left: max(14%, 26px); top: max(8%, 44px)">03</span></span></span></figure>
                 </div>
               </div>
             </div>
@@ -1268,6 +1267,10 @@
     <p class="tip__h">由我制定的文件</p>
     <p>競品功能分析、產品功能表、開發問題清單、權限規劃。</p>
   </div>
+  <div class="tip" id="tip-steps" role="tooltip" hidden>
+    <p class="tip__h">桌面版</p>
+    <p>主要使用者為設備商、裝機工程師，需要一次大量設定或更完整的資訊，APP使用者主要為客戶，因此著重在引導，讓使用者不看說明書也能完成設定。</p>
+  </div>
   <div class="tip" id="tip-products" role="tooltip" hidden>
     <p class="tip__h">推行上線的產品</p>
     <p>WEB、VMS、APP、IPfinder、NVR、IPC。</p>
@@ -1321,7 +1324,7 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=169"></script>
+  <script src="i18n-en.js?v=170"></script>
   <script src="game.js?v=3"></script>
   <script>
     (function () {
