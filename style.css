@@ -489,6 +489,8 @@ body::before {
 @media (max-width: 960px) { .modal--deck .modal__ico { width: 12px; height: 12px; } }
 .modal__kicker { font-family: var(--font-pixel-cjk); font-size: 0.72rem; color: var(--ink); letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 12px; }
 .modal__scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 36px 40px; }
+.modal--deck .modal__scroll { position: relative; }
+.hold { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }   /* holds the page height while switching tabs, so the scroll stays put (U, 2027-01-02) */
 .modal__title {
   display: flex; flex-direction: column; gap: 18px;
   font-family: var(--font-pixel-cjk);

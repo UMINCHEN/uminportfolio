@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=267" />
+  <link rel="stylesheet" href="style.css?v=268" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -2012,6 +2012,7 @@
           resetZoom();
           current = Math.max(0, Math.min(slides.length - 1, i));
           slides.forEach(function (slide, n) { slide.hidden = n !== current; });
+          if (scroll.hold) scroll.hold.style.top = 0;
           scroll.scrollTop = 0;
           setMenu(false);
           if (menu) Array.prototype.forEach.call(menu.children, function (item) {
@@ -2079,6 +2080,25 @@
       }
       Array.prototype.forEach.call(document.querySelectorAll('.modal--deck'), setupDeck);
 
+      // 切頁籤時卷軸停在原位（2027-01-02 指定）：換到比較短的內容時，瀏覽器會把卷軸往上推，所以先撐住頁面高度；往回捲就收掉
+      // （.hold 是一個看不見的點，撐住頁面高度，不影響排版）
+      function keepScroll(slide, change) {
+        var c = slide.closest('.modal__scroll'), top = c.scrollTop;
+        change();
+        if (!top) return;
+        if (!c.hold) {
+          c.hold = document.createElement('i');
+          c.hold.className = 'hold';
+          c.appendChild(c.hold);
+        }
+        c.hold.style.top = top + c.clientHeight - 1 + 'px';
+        c.scrollTop = top;
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('.modal--deck .modal__scroll'), function (c) {
+        c.addEventListener('scroll', function () {
+          if (c.hold) c.hold.style.top = Math.min(parseFloat(c.hold.style.top), Math.max(0, c.scrollTop + c.clientHeight - 1)) + 'px';
+        }, { passive: true });
+      });
       // 同一頁裡切換畫面（深色 / 淺色、桌面 / 手機…）。一頁有好幾個功能（.feat）時，各組 .views 只管自己的那一項
       function scopeOf(box) {
         var slide = box.closest('.slide'), feats = slide.querySelectorAll('.feat');
@@ -2091,7 +2111,9 @@
         var says = seg.closest('.slide').querySelectorAll('.say__bubble');   // 解決問題頁：兩個頁籤各有一句對話
         tabs.forEach(function (tab, i) {
           tab.addEventListener('click', function () {
-            tabs.forEach(function (t, n) { t.setAttribute('aria-pressed', String(n === i)); panes[n].hidden = n !== i; if (notes[n]) notes[n].hidden = n !== i; });
+            keepScroll(seg.closest('.slide'), function () {
+              tabs.forEach(function (t, n) { t.setAttribute('aria-pressed', String(n === i)); panes[n].hidden = n !== i; if (notes[n]) notes[n].hidden = n !== i; });
+            });
             if (says.length > 1 && says[i].hidden) {
               if (typing) typing();
               Array.prototype.forEach.call(says, function (s, n) { s.hidden = n !== i; });
@@ -2115,8 +2137,8 @@
           phrases.set(head, ['設計｜設計亮點：', name]);
           renderHeads();
         }
-        Array.prototype.forEach.call(tabs, function (t, i) { t.addEventListener('click', function () { show(i); }); });
-        pick.addEventListener('change', function () { show(pick.selectedIndex); });
+        Array.prototype.forEach.call(tabs, function (t, i) { t.addEventListener('click', function () { keepScroll(slide, function () { show(i); }); }); });
+        pick.addEventListener('change', function () { keepScroll(slide, function () { show(pick.selectedIndex); }); });
         // 主機 / 管理系統 / APP：前四個功能共用選到的平台，換分頁時停在同一個（2026-12-31 指定）
         var plats = Array.prototype.map.call(slide.querySelectorAll('.seg--plat'), function (s) { return s.children; });   // 監控主視窗沒有 APP，選 APP 時它停在原本的平台
         var syncing = false;
