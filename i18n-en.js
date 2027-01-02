@@ -205,7 +205,7 @@ window.UMIN_EN = {
   "規格": "Platforms",
   "語系": "Languages",
   "我的角色": "My role",
-  "我主責涵蓋6個產品的安防監控生態系，整合B2B桌面端、網頁與B2C App，功能包含多平台即時監控、事件處理、設備與各使用者權限管理。": "I led a 6-product security monitoring ecosystem that brings together B2B desktop, web and a B2C app. It covers live monitoring across platforms, event handling, and device and per-user permission management.",
+  "我主責涵蓋6個產品的安防監控生態系，整合B2B桌面端、網頁與App，功能包含多平台即時監控、事件處理、設備與各使用者權限管理。": "I led a 6-product security monitoring ecosystem that brings together B2B desktop, web and an app. It covers live monitoring across platforms, event handling, and device and per-user permission management.",
   "中 / 英 / 日": "Chinese / English / Japanese",
   "挑戰｜挑戰與核心決策": "Challenge｜Challenges and key decisions",
   "核心決策": "Key decisions",
