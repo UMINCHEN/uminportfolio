@@ -293,7 +293,7 @@ window.UMIN_EN = {
   "競品": "competitors",
   "競品UI": "Competitor UI",
   "排程擁有較複雜的操作邏輯，設計上優先參考了既有產品的操作模式並優化，將排程設定與事件觸發時的處置視覺化，同時符合韌體設計的限制。": "Schedules have more complex logic, so the design first drew on how existing products work and improved on it, making schedule settings and the response to triggered events visual, while staying within the limits of the firmware design.",
-  "管理系統層級較高，統一版面外，額外顯示想調整的設備列表。": "The management system sits at a higher level, so on top of the shared layout it also shows a list of the devices to adjust.",
+  "管理系統層級較高，與主機統一版面外，額外顯示可修改排程的設備列表。": "The management system sits at a higher level, so besides sharing the host's layout, it also shows the list of devices whose schedules can be edited.",
   "APP則參考了": "The app follows the direction of ",
   "的操作方向改為直式，並把開關都布局在拇指容易操作的範圍。": ", switching to a vertical layout with every toggle within easy reach of the thumb.",
   "以": "Used ",
