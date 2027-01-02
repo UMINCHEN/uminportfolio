@@ -342,7 +342,8 @@ body::before {
 .detect--end .detect__tag { left: auto; right: -3px; }
 @media (max-width: 960px) { .detect__tag { padding: 2px 6px; font-size: 0.75rem; } }
 /* the first screen says what I do; my photo moved to the contact page (U, 2027-01-02) */
-.win__pitch { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 20px clamp(20px, 2.4vw, 36px); container-type: inline-size; overflow: hidden; }
+/* words and buttons sit together in the middle: the two share the spare height, one above and one below (U, 2027-01-02) */
+.win__pitch { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px clamp(20px, 2.4vw, 36px); container-type: inline-size; overflow: hidden; }
 /* logo at the top of the first screen; five clicks switch the theme, like UMIN in the header (U, 2027-01-02) */
 .win__logo { position: relative; flex: none; align-self: flex-start; width: 72px; height: 72px; margin-bottom: 14px; padding: 0; font-size: 1.7rem; background: none; border: 0; border-radius: var(--radius); cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .win__logo img { display: block; width: 100%; height: 100%; pointer-events: none; }
@@ -355,7 +356,8 @@ body::before {
 .win__intro { margin: 20px 0 24px; font-size: clamp(1rem, 2.85cqw, 1.3rem); line-height: 1.7; }
 .win__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .win__tags li { padding: 3px 10px; border: 2px solid var(--line); border-radius: var(--radius-card); font-family: var(--font-pixel-cjk); font-size: clamp(0.95rem, 1.25vw, 1.15rem); line-height: 1.4; color: var(--ink-mid); }
-.win__foot { flex: none; display: flex; align-items: center; gap: 14px; padding: 12px clamp(20px, 2.4vw, 36px) 14px; }
+.win__foot { flex: 1 0 auto; display: flex; align-items: flex-start; gap: 14px; padding: 12px clamp(20px, 2.4vw, 36px) 20px; }
+.win.is-min .win__foot { padding-bottom: 12px; }
 .win__foot .btn { flex: none; }
 .win__hi { font-family: var(--font-pixel-cjk); font-size: clamp(1.7rem, 3vw, 2.7rem); line-height: 1.3; text-shadow: 1.5px 1.5px 0 var(--accent-shade); }
 
@@ -1332,7 +1334,8 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
   .dash { display: flex; flex-direction: column; }
   .dash { overflow-x: clip; }
   .dock, .win, .tile, .dash__row--minor { flex: none; }
-  .win__pitch { padding: 28px 20px; }
+  .win__pitch { padding: 24px 20px 20px; }
+  .win__foot { padding-bottom: 24px; }
   .tile .ph { aspect-ratio: 16 / 9; }
   .tile--sm .ph { aspect-ratio: 1; }
   .modal__scroll { padding: 24px 20px 32px; }
