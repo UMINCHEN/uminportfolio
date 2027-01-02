@@ -896,9 +896,9 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
   .steps .ph--wide { max-width: 320px; margin-inline: auto; }
 }
 @media (max-width: 960px) {
-  /* phone screens: two in a row, never a sideways slide (U, 2026-12-27) */
-  .phones { flex-wrap: wrap; gap: 12px; padding: 12px; }
-  .phones .ph--wide { flex: 0 1 calc(50% - 6px); max-width: 260px; }
+  /* phone screens: always one row, they shrink to fit and never slide sideways (U, 2027-01-02) */
+  .phones { gap: 12px; padding: 12px; }
+  .phones .ph--wide { flex: 0 1 calc(50% - 6px); min-width: 0; max-width: 260px; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 36px; }
   .steps li { justify-content: flex-start; }
   .slide :is(.phones, .steps) .ph--wide { width: 100%; aspect-ratio: 9 / 16; max-height: none; }
@@ -906,7 +906,6 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
   .steps li:nth-child(2) .steps__arrow { display: none; }   /* the row ends here, the next screen is below */
 }
 @media (min-width: 641px) and (max-width: 960px) {   /* tablets have room for one row */
-  .phones { flex-wrap: nowrap; }
   .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .steps li:nth-child(2) .steps__arrow { display: block; }
 }
@@ -923,7 +922,8 @@ svg.kaomoji { fill: currentColor; vertical-align: -0.1em; }
 .shot { display: contents; }
 .shot__cap { display: none; }
 @media (max-width: 640px) {
-  .phones { padding: 0; border: 0; }   /* no second frame around the screens */
+  .phones { gap: 8px; padding: 0; border: 0; }   /* no second frame around the screens */
+  .phones > .ph .ph__desc { display: none; }   /* too narrow for both lines of the placeholder */
   .phones:has(.shot) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .shot { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); align-items: center; column-gap: 20px; }
   .shot__cap { display: flex; align-items: flex-start; gap: 10px; margin: 0; line-height: var(--lh-text); color: var(--ink); }
