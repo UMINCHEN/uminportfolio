@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=263" />
+  <link rel="stylesheet" href="style.css?v=264" />
   <script>try { if (localStorage.getItem('umin-theme') === 'win95') document.documentElement.setAttribute('data-theme', 'win95'); } catch (e) {}</script>
 </head>
 <body>
@@ -420,21 +420,22 @@
   <!-- 遊戲室：程式在 game.js -->
   <div class="modal" id="m-game" hidden>
     <div class="modal__scrim" data-close></div>
-    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="m-game-t">
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-label="遊戲室">
       <div class="modal__bar">
-        <div class="modal__name"><svg class="modal__ico" aria-hidden="true"><use href="#i-game"/></svg><span class="modal__kicker" id="m-game-t">遊戲室</span></div>
         <button class="btn-icon modal__close" aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
       <div class="modal__scroll">
         <div class="game">
-          <p class="game__bar pixel-num"><span class="game__hi">HI <span class="game__best">00000</span></span><span class="game__score">00000</span></p>
           <div class="game__stage" tabindex="0" role="application" aria-label="遊戲畫面">
             <canvas></canvas>
-            <div class="game__msg" role="status"><p class="game__h">準備好了嗎?</p><p class="game__result" hidden><span>分數</span> <span class="game__now">0</span>｜<span>最高</span> <span class="game__top">0</span></p><span class="btn btn--primary game__cta">開始</span></div>
+            <div class="game__bar">
+              <p class="game__tip game__tip--keys"><span><kbd>空白鍵</kbd><kbd>↑</kbd>跳</span><span><kbd>↓</kbd>蹲</span></p>
+              <p class="game__tip game__tip--touch"><span><kbd>點畫面</kbd>跳</span><span><kbd>往下滑</kbd>蹲</span></p>
+              <p class="game__scores pixel-num"><span class="game__hi">HI <span class="game__best">00000</span></span><span class="game__score">00000</span></p>
+            </div>
+            <div class="game__msg" role="status"><p class="game__h">準備好了嗎?</p><span class="btn btn--primary game__cta">開始</span></div>
           </div>
           <div class="game__end" hidden></div>
-          <p class="game__tip game__tip--keys"><span><kbd>空白鍵</kbd><kbd>↑</kbd>跳</span><span><kbd>↓</kbd>蹲</span></p>
-          <p class="game__tip game__tip--touch"><span><kbd>點畫面</kbd>跳</span><span><kbd>往下滑</kbd>蹲</span></p>
         </div>
       </div>
     </div>
@@ -1317,8 +1318,8 @@
     </div>
   </div>
 
-  <script src="i18n-en.js?v=161"></script>
-  <script src="game.js?v=2"></script>
+  <script src="i18n-en.js?v=162"></script>
+  <script src="game.js?v=3"></script>
   <script>
     (function () {
       // 年資：2026-12-22 為 5 年，之後每滿一年自動 +1
@@ -2272,6 +2273,7 @@
         var closeBtn = m.querySelector('.modal__close, [data-focus]');
         if (m.deck) m.deck.open(back);
         else if (closeBtn) closeBtn.focus();
+        if (opener && opener.closest('.game__end')) m.returnFocus = document.querySelector('.game__stage');   // 看完專案回來，空白鍵可以直接繼續玩
         if (m.game) { m.returnFocus = winMin; m.game.open(); }   // 入口按鈕會跟著視窗歸位收起來，焦點回到縮小鈕
       }
       function closeModal(m) {

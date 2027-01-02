@@ -4,7 +4,7 @@ window.uminGame = function (modal, translate) {
   'use strict';
   var stage = modal.querySelector('.game__stage'), canvas = modal.querySelector('canvas'), ctx = canvas.getContext('2d');
   var msg = modal.querySelector('.game__msg'), title = modal.querySelector('.game__h'), cta = modal.querySelector('.game__cta');
-  var result = modal.querySelector('.game__result'), end = modal.querySelector('.game__end');
+  var end = modal.querySelector('.game__end');
   var scoreEl = modal.querySelector('.game__score'), bestEl = modal.querySelector('.game__best');
   var H = 150, GROUND = 130, HEAD = 29, LOW = 18, X = 22;   // 單位是像素格
   var W = 480, ink = {}, head = new Image();
@@ -113,11 +113,13 @@ window.uminGame = function (modal, translate) {
     draw();
     if (s.mode === 'run') raf = requestAnimationFrame(loop);
   }
-  function say(head, line, done) {
-    result.hidden = end.hidden = !done;
-    modal.classList.toggle('is-over', !!done);
+  function say(head, line) {
+    var done = !line;   // 結束時只有標題，不放按鈕；空白鍵或點畫面可以繼續
+    end.hidden = !done;
+    cta.hidden = done;
+    modal.classList.toggle('is-over', done);
     title.textContent = head;
-    cta.textContent = line;
+    cta.textContent = line || '';
     translate(msg);
     msg.hidden = false;
   }
@@ -134,9 +136,7 @@ window.uminGame = function (modal, translate) {
     s.endAt = performance.now();
     best = Math.max(best, Math.floor(s.dist / 10));
     try { localStorage.setItem('umin-game-best', best); } catch (e) {}
-    modal.querySelector('.game__now').textContent = Math.floor(s.dist / 10);
-    modal.querySelector('.game__top').textContent = best;
-    say('別一直玩，看看我的專案吧!', '再玩一次', true);
+    say('別只顧著玩遊戲! 看看我的專案吧!');
   }
   function press() {
     if (s.mode === 'run') { if (!s.y) { s.vy = 7.4; s.y = 0.01; } }
