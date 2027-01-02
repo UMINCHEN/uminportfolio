@@ -270,6 +270,7 @@ window.UMIN_EN = {
   "深色": "Dark",
   "淺色": "Light",
   "桌面": "Desktop",
+  "桌面程式": "Desktop",
   "手機": "Mobile",
   "網頁": "Web",
   "色票語意化": "Semantic color tokens",
