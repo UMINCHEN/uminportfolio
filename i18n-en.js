@@ -155,7 +155,7 @@ window.UMIN_EN = {
   "負責 0-1 AIoT 跨平台 B2B 產品（Web、Desktop、App）設計，推動 6 項產品落地。": "Led 0-1 cross-platform AIoT products across web, mobile, desktop, and collaborated closely with firmware and software teams.",
   "規劃 LLM AI 功能並設計對話流程。": "Designed AI-powered interaction patterns leveraging LLM capabilities.",
   "設計多設備、多層級權限與即時監控儀表板，整合高頻資料，優化資訊呈現與跨設備操作效率。": "",
-  "建立跨平台設計系統，將色票語意化、深淺模式與共用元件庫，統一 6 項產品設計規範，提升": "Developed scalable design systems to improve cross-platform consistency and bring a",
+  "建立跨平台設計系統，將色票語意化、深淺模式與共用元件庫，統一 6 項產品設計規範，提升 30% 開發效率。": "Developed scalable design systems to improve cross-platform consistency and bring a 30% increase in development efficiency.",
   "開發效率。": "increase in development efficiency.",
   "2023.02 - 2024.02": "Feb 2023 - Feb 2024",
   "崧旭資訊": "Supergeo",
